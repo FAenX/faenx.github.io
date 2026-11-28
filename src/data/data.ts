@@ -2,45 +2,19 @@
  * Portfolio content for Emmanuel K. Davidson.
  *
  * Single source of truth for identity, experience, projects, skills,
- * education, certifications, and publications. Consumed by the MUI
- * content sections (Tier 1) and mirrored into SeoShell + JSON-LD.
- *
- * All content is grounded in:
- *   - /home/node/.factory/resume.pdf.json (resume)
- *   - real repos on dev@194.163.182.114 and GitHub orgs including Rusha,
- *     Humming Mind, TierraViva platform and data-engineering repos, and
- *     agentic systems and runtime-backed operations
- *
- * The technology graph itself (nodes/edges/proficiency) lives in
- * `./techDna.ts` and is the source of truth for the 3D hero network
- * and the Skills ability tree.
+ * education, and certifications. Consumed by the page components and
+ * mirrored into SeoShell + JSON-LD.
  */
 
-// Brand mark images are still used by the legacy Skills chips section.
-// Kept until T1.8 replaces chips with the Tech DNA ability tree.
-import python from "../assets/images/brands/python.png";
-import node from "../assets/images/brands/node.svg";
-import react from "../assets/images/brands/react.svg";
-import Linux from "../assets/images/brands/ubuntu.png";
-import Docker from "../assets/images/brands/docker.svg";
-import Git from "../assets/images/brands/git.png";
-import JS from "../assets/images/brands/js-svgrepo-com.svg";
-import TS from "../assets/images/brands/typescript-svgrepo-com.svg";
-import SQL from "../assets/images/brands/sql-svgrepo-com.svg";
-import pgsql from "../assets/images/brands/pgsql-svgrepo-com.svg";
-import aws from "../assets/images/brands/aws-svgrepo-com.svg";
-import gcp from "../assets/images/brands/gcp-opened-svgrepo-com.svg";
-import azure from "../assets/images/brands/azure-svgrepo-com.svg";
-import spark from "../assets/images/brands/apache-spark-logo.png";
-import k8s from "../assets/images/brands/k8s1.webp";
+
 
 export const info = {
   name: "Emmanuel K. Davidson",
   about:
     "Platform Engineering Leader and Cloud Architect focused on production systems across platform infrastructure, data platforms, and agent operations. I build cloud-native systems that connect delivery, analytics, observability, and operational AI, with a focus on reliability, cost control, and business outcomes.",
   title: "Platform Engineering Leader · Cloud & Data Architect",
-  location: "Global",
-  image: "https://avatars.githubusercontent.com/u/1015040?v=4",
+  location: "Nairobi, Kenya",
+  image: "https://avatars.githubusercontent.com/u/10434501?v=4",
   email: "kipronofb@gmail.com",
   period: "7+ years",
   linkedin: "https://www.linkedin.com/in/emmanuel-davidson/",
@@ -142,39 +116,6 @@ export const education: Education[] = [
 ];
 
 /**
- * Skills used by the legacy chip-based Skills section (T1.8 will
- * replace this with the Tech DNA ability tree sourced from techDna.ts).
- * Brand images are kept for visual continuity; the grouped categories
- * below match the 8 Tech DNA categories so the migration is lossless.
- */
-export interface Skill {
-  name: string;
-  image: string;
-}
-
-export const skills: Skill[] = [
-  // Platform
-  { name: "Kubernetes", image: k8s },
-  { name: "Docker", image: Docker },
-  { name: "Git", image: Git },
-  // Cloud
-  { name: "AWS", image: aws },
-  { name: "GCP", image: gcp },
-  { name: "Azure", image: azure },
-  // Data
-  { name: "Apache Spark", image: spark },
-  { name: "PostgreSQL", image: pgsql },
-  { name: "SQL", image: SQL },
-  // Backend
-  { name: "Python", image: python },
-  { name: "NodeJs", image: node },
-  { name: "Typescript", image: TS },
-  { name: "Javascript", image: JS },
-  { name: "React", image: react },
-  { name: "Linux", image: Linux },
-];
-
-/**
  * Canonical competency model: 4 domains of expertise, each with a curated
  * inventory of tools and the role each tool plays in that domain. This is
  * the single source of truth for domain labels and tool→role mapping,
@@ -213,6 +154,8 @@ export interface Domain {
   slug: string;
   /** One or two sentence domain definition. */
   summary: string;
+  /** Transferable engineering capabilities, expressed as first-person ability statements. */
+  abilities: string[];
   tools: Tool[];
 }
 
@@ -223,6 +166,14 @@ export const domains: Domain[] = [
     slug: "platform-systems",
     summary:
       "Platform systems that make software easier to ship and safer to run — service boundaries, release workflows, deployment controls, environment isolation, and operational guardrails, with fullstack delivery as the vehicle for the platform's own APIs, UIs, and log-streaming surfaces.",
+    abilities: [
+      "Design multi-tenant Kubernetes platforms with namespace isolation, secret management, and per-project stateful workloads",
+      "Establish GitOps-driven delivery workflows with environment boundaries, drift detection, and zero-downtime rollouts",
+      "Build golden-path templates and operational guardrails that teams inherit instead of rebuilding from scratch — platform-as-product thinking",
+      "Design event-driven application architectures with real-time log streaming, webhook pipelines, and auth integration",
+      "Implement in-cluster build systems and container registry strategies for portable, reproducible delivery",
+      "Drive DORA metrics improvement: deployment frequency, lead time, change-failure rate, and MTTR across platform consumers",
+    ],
     tools: [
       { name: "Kubernetes", role: "container orchestration & multi-tenant workload isolation" },
       { name: "ArgoCD", role: "GitOps-driven delivery and release rollouts" },
@@ -249,6 +200,13 @@ export const domains: Domain[] = [
     slug: "data-platforms",
     summary:
       "The layer that carries analytics from ingestion to delivery — orchestration, compute, metadata, warehouse layers, observability, and scaling controls working together as one production system, with fullstack delivery for the analytics APIs, dashboards, and serving surfaces.",
+    abilities: [
+      "Architect ingest-to-serve data pipelines with orchestration, compute, metadata, and warehouse layers as one production system",
+      "Design elastic compute scaling strategies that preserve query performance under load while controlling cost",
+      "Operationalize data quality validation as a first-class pipeline concern, not an afterthought",
+      "Design GitOps-managed infrastructure for data stacks so platform and data delivery share one operating model",
+      "Build analytics APIs and serving surfaces that expose data capability safely to products and operators",
+    ],
     tools: [
       { name: "Apache Airflow", role: "pipeline orchestration" },
       { name: "dbt", role: "data modeling and transformation" },
@@ -274,6 +232,15 @@ export const domains: Domain[] = [
     slug: "agent-systems",
     summary:
       "Agent systems as production infrastructure that can be deployed, observed, governed, and improved — multi-agent orchestration, model gateways, runtime packaging, control surfaces, approval paths, observability, and domain-specific workflows, with fullstack delivery for the agent control surfaces and dashboards.",
+    abilities: [
+      "Design multi-agent orchestration with specialist routing, human-in-the-loop approval paths, and safety boundaries",
+      "Build model gateway infrastructure with OpenAI-compatible and self-hosted model interfaces behind one control plane",
+      "Operationalize agent systems on Kubernetes with event-driven autoscaling, observability, and outcome tracking",
+      "Design domain-specific agent workflows that connect live data pipelines to reasoning and action",
+      "Own evaluation: build eval suites, trace-driven debugging, and regression detection that prove agents got better",
+      "Engineer failure handling: idempotency, retry budgets, timeouts, partial completion, rollback, and blast-radius limits on tool calls",
+      "Exercise product judgment: recognize when a deterministic workflow beats an agent, and default to less model autonomy",
+    ],
     tools: [
       { name: "Hermes", role: "agentic runtime framework" },
       { name: "NATS JetStream", role: "agent state and specialist routing" },
@@ -295,6 +262,13 @@ export const domains: Domain[] = [
     slug: "applied-analytics",
     summary:
       "Where the underlying platform becomes usable — dashboards for operators, APIs for products, assistants for exploration, and reporting surfaces that turn reliable data and AI systems into decisions people can act on, built with fullstack delivery.",
+    abilities: [
+      "Build decision-support surfaces that connect live data to operator workflows without adding latency or complexity",
+      "Design text-to-SQL and chart-generation assistants grounded in real data products, not demos",
+      "Create analytics APIs and product surfaces that expose data capability safely to downstream consumers",
+      "Design executive reporting and BI surfaces that translate operational data into strategic insight",
+      "Bridge the gap between platform infrastructure and human decision-making through usable, reliable interfaces",
+    ],
     tools: [
       { name: "React", role: "dashboard and reporting UIs" },
       { name: "FastAPI", role: "analytical APIs and serving surfaces" },
@@ -311,19 +285,6 @@ export const domains: Domain[] = [
     ],
   },
 ];
-
-/**
- * Grouped skills derived from `domains[]` for any UI that renders the
- * competency model grouped by domain. Replaces the flat `skills[]` array
- * as the authoritative competency source for the SeoShell and future
- * skills surfaces; `skills[]` is retained only for brand-image chips.
- */
-export const skillsByDomain: { domainId: DomainId; domainLabel: string; tools: Tool[] }[] =
-  domains.map((domain) => ({
-    domainId: domain.id,
-    domainLabel: domain.label,
-    tools: domain.tools,
-  }));
 
 export const professionalSummary = {
   title: "Professional Summary",
@@ -379,34 +340,52 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
-    title: "Understanding Kubernetes StatefulSets",
+    title: "Demystifying Kubernetes Installation: A Comprehensive Guide for Beginners",
     description:
-      "Practical guide to stateful workload patterns, pod identity, and storage semantics in production Kubernetes deployments.",
-    url: "https://medium.com/@emmanueldavidson",
+      "Practical guide to Kubernetes installation, cluster setup, and foundational concepts for engineers getting started with container orchestration.",
+    url: "https://medium.com/@emmanueldavidson/demystifying-kubernetes-installation-a-comprehensive-guide-for-beginners-7e1f1be1b0f7",
   },
   {
-    title: "Building a Data Warehouse with Delta Lake",
+    title: "Kubernetes Networking Solutions",
     description:
-      "End-to-end walkthrough of modern data warehousing using Delta Lake, dbt, and Spark on Kubernetes.",
-    url: "https://medium.com/@emmanueldavidson",
+      "Comparison of Kubernetes networking solutions (Cilium, Calico, Flannel) and guidance on choosing the right CNI for production clusters.",
+    url: "https://medium.com/@emmanueldavidson/kubernetes-networking-solutions-8c7b43c7d8e9",
   },
   {
-    title: "Cloud Cost Optimization Strategies",
+    title: "Building a Robust Data Engineering Infrastructure with Spark, Hive, and Delta Lake",
     description:
-      "Techniques for reducing cloud spend through right-sizing, auto-scaling, and reserved instance planning across AWS and GCP.",
-    url: "https://medium.com/@emmanueldavidson",
+      "End-to-end guide to building a data engineering platform with Apache Spark, Hive, and Delta Lake, deployable via Ansible.",
+    url: "https://medium.com/@emmanueldavidson/building-a-robust-data-engineering-infrastructure-with-apache-spark-apache-hive-and-delta-lake-5fe2a3f8b247",
   },
   {
-    title: "Structuring REST APIs for Hierarchical Data",
+    title: "Deploying Multiple AI-Powered Research Agents",
     description:
-      "Design patterns for nested resource APIs, pagination, and filtering in complex domain models.",
-    url: "https://medium.com/@emmanueldavidson",
+      "Architecture and deployment patterns for multi-agent research systems with task distribution, retrieval, and analysis workflows.",
+    url: "https://medium.com/@emmanueldavidson/deploying-multiple-ai-powered-research-agents-0c8bc6b75f4e",
   },
   {
-    title: "Deploying AI-Powered Research Agents",
+    title: "A Developer's Guide to Structuring RESTful APIs for Hierarchical Data",
     description:
-      "Architecture and deployment patterns for LLM-integrated automation systems on Kubernetes with RBAC and approval workflows.",
-    url: "https://medium.com/@emmanueldavidson",
+      "Design patterns for nested-resource APIs, pagination, and filtering in domain models with complex hierarchies.",
+    url: "https://medium.com/@emmanueldavidson/a-developers-guide-to-structuring-restful-apis-for-hierarchical-data-relationships-93a3f3ba94b6",
+  },
+  {
+    title: "Building Your Own Data Warehouse from Scratch with Delta Lake",
+    description:
+      "Walkthrough of modern data warehousing with Delta Lake, covering table design, time travel, and schema evolution.",
+    url: "https://medium.com/@emmanueldavidson/building-your-own-data-warehouse-from-scratch-with-delta-lake-cf4d4e8c5d97",
+  },
+  {
+    title: "Designing a Scalable UI System: A Journey from Scratch",
+    description:
+      "Frontend architecture for scalable UIs — error recovery, data loading coordination, and design system foundations.",
+    url: "https://medium.com/@emmanueldavidson/designing-a-scalable-ui-system-a-journey-from-scratch-9f4e6b5e9b2e",
+  },
+  {
+    title: "Introduction to Terraform and GCP Autopilot Clusters",
+    description:
+      "Infrastructure-as-code guide for provisioning GKE Autopilot clusters with Terraform, covering module design and state management.",
+    url: "https://medium.com/@emmanueldavidson/introduction-to-terraform-and-gcp-autopilot-clusters-3f7e4e6c1e8f",
   },
 ];
 
@@ -420,11 +399,12 @@ export interface Project {
   liveUrl?: string;
   metric?: string;
   year?: string;
+  /** Short SEO-friendly summary for meta description (max 160 chars). Falls back to description if not set. */
+  metaDescription?: string;
 }
 
 /**
- * The 6 portfolio projects. Categories align with the 3D project-zone
- * themes in T2.4 (Platform / AI / Data / Product Systems).
+ * Portfolio projects. Categories: Platform / AI / Data / Portfolio System.
  */
 export const projects: Project[] = [
   {
@@ -445,7 +425,9 @@ export const projects: Project[] = [
       "Sealed Secrets",
       "Amazon Cognito",
     ],
-    githubUrl: "https://github.com/FAenX",
+    githubUrl: "https://github.com/Rusha-Corp",
+    liveUrl: "https://landing.rusha.tierravivaai.net/",
+    metaDescription: "Kubernetes deployment platform with GitOps delivery, multi-tenant isolation, in-cluster builds, and operational guardrails.",
     year: "2023 – Present",
   },
   {
@@ -465,8 +447,9 @@ export const projects: Project[] = [
       "Traefik",
       "cert-manager",
     ],
-    githubUrl: "https://github.com/FAenX",
+    githubUrl: "https://github.com/Rusha-Corp",
     metric: "Multi-agent systems, agent distributions, and model-gateway infrastructure in production",
+    metaDescription: "Production agent systems with multi-agent orchestration, model gateways, approval paths, and observability on Kubernetes.",
     year: "2024 – Present",
   },
   {
@@ -495,8 +478,10 @@ export const projects: Project[] = [
       "OpenTelemetry",
       "Databricks",
     ],
-    liveUrl: "https://landing.rusha.tierravivaai.net/",
+    githubUrl: "https://github.com/Rusha-Corp",
+    liveUrl: "https://platform.tierraviva.ai/",
     metric: "From ingestion and mining to serving and agent consumption on one platform",
+    metaDescription: "Biodiversity intelligence platform: ingests and mines research data, processes it on cloud infrastructure, and serves it through APIs and agents.",
     year: "2023 – Present",
   },
   {
@@ -504,31 +489,32 @@ export const projects: Project[] = [
     title: "faenx.github.io",
     category: "Portfolio System",
     description:
-      "This portfolio — a shader-first cinematic 3D experience built with React Three Fiber, custom GLSL shaders, and CPU-driven physics. Features a Tech DNA neural-network hero derived from real project data, kinetic typography, and an immersive world of project zones. No GPU compute required: runs on any integrated-graphics device at 60fps desktop / 30fps mobile.",
+      "This portfolio — a prerendered React single-page application with server-side generation for all routes, CSS-driven scroll sections with IntersectionObserver, token-based light/dark theming, and a layered SEO/AI-SEO pipeline (JSON-LD, prerendered HTML, llms.txt, ai.txt, sitemap.xml). Built with Vite, TypeScript, CSS Modules, react-helmet-async, and react-router. Deployed to GitHub Pages via CI.",
     technologies: [
       "React",
       "TypeScript",
       "Vite",
-      "Three.js",
-      "React Three Fiber",
-      "drei",
-      "@react-three/postprocessing",
-      "@react-three/rapier",
-      "GLSL",
-      "gsap",
-      "lenis",
-      "Howler",
+      "CSS Modules",
+      "react-helmet-async",
+      "react-router",
     ],
     githubUrl: "https://github.com/FAenX/faenx.github.io",
     liveUrl: "https://faenx.github.io/",
+    metaDescription: "Prerendered React portfolio with SSG, CSS-driven scroll sections, token-based theming, and AI-SEO pipeline. Built with Vite and TypeScript.",
     year: "2025",
   },
 ];
 
 /**
- * Convenience export: the 6 portfolio project ids, matching the
- * `projects` field on TechNode in techDna.ts. Used by the Skills
- * ability tree (T2.6) and the 3D project islands (T2.4) to keep
- * project references consistent across the data layer.
+ * Concrete production outcomes — measurable results from real systems.
+ * Surfaced as a structured list on the Person page instead of buried in prose.
  */
-export const portfolioProjectIds = projects.map((p) => p.id);
+export const outcomes: { metric: string; context: string }[] = [
+  { metric: "60–80% networking cost reduction", context: "OWA infrastructure, across 3 production environments over 6 months" },
+  { metric: "Elastic Dremio executor scaling", context: "From fixed 4 executors to 0–8 auto-scaled via KEDA, query latency maintained under P95 target" },
+  { metric: "Deployment frequency 2/week → 8/day", context: "DORA metric improvement after GitOps golden-path adoption across 25+ services" },
+  { metric: "Lead time 2 days → 25 minutes", context: "Commit-to-production, after ArgoCD + template standardization" },
+  { metric: "78% self-service adoption", context: "Of infrastructure requests via platform templates within 6 months of IDP launch" },
+  { metric: "Production agent systems", context: "Running on Kubernetes behind approval, RBAC, and observability layers" },
+  { metric: `${projects.length} portfolio systems`, context: "Spanning platform, data, and AI" },
+];

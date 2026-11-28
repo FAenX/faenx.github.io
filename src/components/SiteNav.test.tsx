@@ -21,10 +21,10 @@ test('marks the Home link active at /', () => {
   expect(projectsLink).not.toHaveAttribute('aria-current');
 });
 
-test('marks the Data Platforms link active at /data-platforms/', () => {
-  renderAt('/data-platforms/');
-  const dataLink = screen.getByText('Data Platforms').closest('a');
-  expect(dataLink).toHaveAttribute('aria-current', 'page');
+test('marks the Emmanuel link active at /emmanuel-davidson/', () => {
+  renderAt('/emmanuel-davidson/');
+  const emmanuelLink = screen.getByText('Emmanuel').closest('a');
+  expect(emmanuelLink).toHaveAttribute('aria-current', 'page');
   const homeLink = screen.getByText('Home').closest('a');
   expect(homeLink).not.toHaveAttribute('aria-current');
 });
@@ -36,10 +36,11 @@ test('renders a hamburger toggle button with menu aria-label', () => {
   expect(toggle).toHaveAttribute('aria-controls', 'nav-links');
 });
 
-test('renders all 8 nav links', () => {
+test('renders 4 nav links with monogram', () => {
   renderAt('/');
-  const labels = ['Home', 'Emmanuel', 'Platform Systems', 'Data Platforms', 'Agent Systems', 'Applied Analytics', 'Projects', 'Contact'];
+  const labels = ['Home', 'Emmanuel', 'Projects', 'Contact'];
   for (const label of labels) {
     expect(screen.getByText(label)).toBeTruthy();
   }
+  expect(screen.getByText('EKD')).toBeTruthy();
 }, 30000);

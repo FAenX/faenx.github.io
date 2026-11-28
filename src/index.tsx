@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import './index.css';
-import reportWebVitals from './reportWebVitals';
 import { AppRoutes } from './routes';
 
 const root = ReactDOM.createRoot(
@@ -18,5 +17,3 @@ root.render(
     </HelmetProvider>
   </React.StrictMode>
 );
-
-reportWebVitals();

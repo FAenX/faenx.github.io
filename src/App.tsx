@@ -1,6 +1,6 @@
 import './App.css';
 import SeoShell from './components/SeoShell';
-import BigNumberSections from './components/overlay/BigNumberSections';
+import HomeSections from './components/HomeSections';
 import SiteNav from './components/SiteNav';
 import PageMeta from './seo/PageMeta';
 import JsonLd from './seo/JsonLd';
@@ -9,24 +9,16 @@ function App() {
   return (
     <>
       <PageMeta
-        title="Emmanuel K. Davidson | Platform Engineering, Data Platform Engineering, Agent Systems, Applied Analytics"
-        description="Emmanuel K. Davidson is a Platform Engineering Leader and Cloud & Data Architect working across four domains: Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics. KCNA-certified, AWS Solutions Architect Associate, building production systems on Kubernetes, GitOps, analytics stacks, and agent operations."
+        title="Emmanuel K. Davidson | Platform Engineering Leader"
+        description="Platform engineering leader specializing in Kubernetes, GitOps, data platforms, and agent systems. KCNA and AWS Solutions Architect Associate."
         path="/"
         keywords={[
           "Emmanuel Davidson",
-          "Emmanuel K. Davidson",
-          "Platform Engineering",
-          "Data Platform Engineering",
-          "Agent Systems",
-          "Applied Analytics",
-          "Cloud & Data Architect",
-          "KCNA",
-          "Kubernetes and Cloud Native Associate",
-          "AWS Certified Solutions Architect Associate",
+          "platform engineering",
+          "cloud architect",
           "kubernetes",
           "gitops",
-          "spark",
-          "dremio",
+          "agent systems",
         ]}
       />
       <JsonLd
@@ -36,13 +28,11 @@ function App() {
           name: "Emmanuel K. Davidson",
           url: "https://faenx.github.io/",
           description:
-            "Portfolio of Emmanuel K. Davidson spanning four domains of expertise: Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics.",
+            "Portfolio of Emmanuel K. Davidson, a platform engineering leader and cloud architect working across platform systems, data platforms, and agent operations.",
         }}
       />
       <SiteNav />
-      <div className="app-ui">
-        <BigNumberSections />
-      </div>
+      <HomeSections />
       <SeoShell />
     </>
   );

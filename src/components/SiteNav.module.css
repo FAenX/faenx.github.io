@@ -5,9 +5,16 @@
   backdrop-filter: blur(18px);
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-border);
+  transition: box-shadow var(--transition-base);
 }
 
-/* Desktop (default): single inline row of links, no hamburger. */
+/* Stronger shadow when the page is scrolled */
+.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Desktop: single row — monogram | links | controls ─── */
+
 .bar {
   max-width: 1200px;
   margin: 0 auto;
@@ -15,19 +22,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: var(--nav-height);
+  gap: 20px;
 }
 
-.toggle {
-  display: none;
+.monogram {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
+.monogram:hover {
+  color: var(--text);
+}
+
+/* Nav links — inline on desktop, centered between monogram and controls */
 .inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 14px 20px;
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 20px;
 }
 
 .link {
@@ -37,21 +58,65 @@
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
 }
 
 .link:hover {
   color: var(--text);
 }
 
-/* Active-route indicator (all breakpoints). */
+/* Active-route indicator with underline */
 .active {
   color: var(--accent);
+  border-bottom-color: var(--accent);
 }
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.themeToggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Hamburger hidden on desktop */
+.toggle {
+  display: none;
+}
+
+/* ─── Mobile: hamburger + dropdown ─────────────────── */
 
 @media (max-width: 768px) {
   .bar {
     padding: 0 16px;
     min-height: var(--nav-height);
+    flex-wrap: wrap;
+  }
+
+  .themeToggle {
+    width: 36px;
+    height: 36px;
   }
 
   .toggle {
@@ -72,19 +137,22 @@
     border-color: var(--accent);
   }
 
+  /* Links collapse into a dropdown panel below the bar */
   .inner {
+    flex: 1 1 100%;
+    flex-basis: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0 16px;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.25s ease, padding 0.25s ease;
+    order: 3;
   }
 
   .inner.open {
     max-height: 440px;
-    padding: 8px 16px 16px;
+    padding: 8px 0 16px;
   }
 
   .link {
@@ -92,9 +160,17 @@
     padding: 12px 4px;
     border-bottom: 1px solid var(--hairline-soft);
     font-size: var(--text-sm);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--hairline-soft);
   }
 
-  .link:last-child {
-    border-bottom: none;
+  /* Remove the desktop underline indicator on mobile */
+  .link:hover {
+    border-bottom-color: var(--hairline-soft);
+  }
+
+  .active {
+    border-bottom-color: var(--accent);
   }
 }

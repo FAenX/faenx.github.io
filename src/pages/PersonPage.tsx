@@ -19,7 +19,16 @@ const personSchema = {
     email: info.email,
     jobTitle: info.title,
     sameAs: info.links.map((link) => link.href),
-    knowsAbout: personPage.keywords,
+    knowsAbout: [
+      "platform engineering",
+      "kubernetes",
+      "gitops",
+      "data platforms",
+      "agent systems",
+      "applied analytics",
+      "cloud architecture",
+      "observability",
+    ],
   },
 };
 
@@ -49,7 +58,7 @@ export default function PersonPage() {
             >
               Connect on LinkedIn
             </a>
-            <Link className={`${styles.button} ${styles.buttonSecondary}`} to="/projects/">
+            <Link className={`${styles.button} ${styles.buttonSecondary}`} to="/#projects">
               View projects
             </Link>
           </div>
@@ -79,11 +88,16 @@ export default function PersonPage() {
               <div key={entry.domainId} className={styles.domainEntry}>
                 <h3 className={styles.domainEntryTitle}>
                   {entry.domainLabel}
-                  <Link className={styles.domainEntryLink} to={`/${entry.expertiseSlug}/`}>
+                  <Link className={styles.domainEntryLink} to="/#expertise">
                     Explore →
                   </Link>
                 </h3>
                 <p className={styles.domainEntrySummary}>{entry.domainSummary}</p>
+                <ul className={styles.list}>
+                  {entry.abilities.map((ability) => (
+                    <li key={ability}>{ability}</li>
+                  ))}
+                </ul>
                 <div className={styles.toolsChipRow}>
                   {entry.tools.map((tool) => (
                     <span

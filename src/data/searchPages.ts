@@ -1,4 +1,4 @@
-import { experiences, info, projects, domains, type DomainId } from "./data";
+import { experiences, info, projects, domains, outcomes, type DomainId } from "./data";
 
 export type SearchPage = {
   slug: string;
@@ -25,7 +25,7 @@ export const expertisePages: SearchPage[] = [
     title: `Platform Systems | ${info.name}`,
     navLabel: "Platform Systems",
     description:
-      "Platform systems work by Emmanuel K. Davidson across GitOps, Kubernetes delivery, multi-tenant deployment platforms, contracts, integrations, and production operations.",
+      "Platform systems work by Emmanuel K. Davidson across GitOps, Kubernetes delivery, multi-tenancy, and production operations.",
     headline: "Infrastructure that makes delivery repeatable",
     intro:
       "I build platform systems that make software easier to ship and safer to run. The work covers service boundaries, release workflows, deployment standards, environment controls, and the operational guardrails that keep production change manageable.",
@@ -63,7 +63,7 @@ export const expertisePages: SearchPage[] = [
     title: `Data Platforms | ${info.name}`,
     navLabel: "Data Platforms",
     description:
-      "Big data platform work by Emmanuel K. Davidson across AWS, EKS, Spark, Dremio, Airflow, metadata services, analytics infrastructure, and reporting systems.",
+      "Big data platform work by Emmanuel K. Davidson across AWS, EKS, Spark, Dremio, Airflow, and analytics infrastructure.",
     headline: "Data platforms that turn raw inputs into usable intelligence",
     intro:
       "I work on data platforms as the layer that carries analytics from ingestion to delivery. That means orchestration, compute, metadata, warehouse layers, observability, and scaling controls working together as one production system.",
@@ -101,7 +101,7 @@ export const expertisePages: SearchPage[] = [
     title: `Agent Systems | ${info.name}`,
     navLabel: "Agent Systems",
     description:
-      "Agent systems work by Emmanuel K. Davidson across agentic frameworks, Kubernetes-based delivery, approval workflows, observability, operational automation, and AI-assisted execution.",
+      "Agent systems work by Emmanuel K. Davidson across agentic frameworks, Kubernetes delivery, approval workflows, and operational AI.",
     headline: "Agent systems built for real operations",
     intro:
       "I build agent systems as production infrastructure that can be deployed, observed, governed, and improved over time. The work spans multi-agent orchestration, model gateways, runtime packaging, control surfaces, approval paths, observability, and domain-specific workflows.",
@@ -139,7 +139,7 @@ export const expertisePages: SearchPage[] = [
     title: `Applied Analytics | ${info.name}`,
     navLabel: "Applied Analytics",
     description:
-      "Applied analytics work by Emmanuel K. Davidson across dashboards, text-to-SQL assistants, reporting systems, biodiversity data products, and decision support surfaces.",
+      "Applied analytics work by Emmanuel K. Davidson across dashboards, text-to-SQL assistants, reporting systems, and decision support surfaces.",
     headline: "Analytics surfaces built for real decisions",
     intro:
       "The last mile matters. I build interfaces and product surfaces that turn reliable infrastructure, data, and AI capability into reporting, exploration, charting, and decision support for real users.",
@@ -175,14 +175,19 @@ export const expertisePages: SearchPage[] = [
 
 export const personPage = {
   slug: "emmanuel-davidson",
-  title: `${info.name} | Platform Engineering, Data Platform Engineering, Agent Systems, Applied Analytics`,
+  title: `${info.name} | Platform Engineering Leader`,
   navLabel: "Emmanuel",
   description:
-    "Emmanuel K. Davidson builds platform infrastructure, biodiversity intelligence platforms, agent systems, and applied analytics products across architecture, engineering, DevOps, DevSecOps, FinOps, and AIOps.",
+    "Platform engineering leader and cloud architect building production systems across platform infrastructure, data platforms, and agent operations.",
   headline: `${info.name}`,
   intro:
-      "Platform Engineering Leader and Cloud & Data Architect working across four domains: Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics. Fullstack application engineering is the delivery vehicle across all four — the UIs, dashboards, and APIs each domain depends on.",
+      "I'm Emmanuel. I design and ship production systems — the infrastructure that other engineers build on, the data platforms that feed decisions, and the agent systems that automate operations. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
   sections: [
+    {
+      title: "How I got here",
+      body:
+        "I started building fintech and legal-tech backends in Nairobi, moved into data reliability and DevOps at scale, and then into platform architecture — designing the systems that other engineers deploy on. The throughline is the same: I build the layer underneath the product.",
+    },
     {
       title: "What I build now",
       body:
@@ -202,15 +207,23 @@ export const personPage = {
       ],
     },
     {
+      title: "Engineering approach",
+      body:
+        "How I think about building systems — the transferable engineering decisions, not the tools.",
+      bullets: [
+        "Multi-tenancy is a platform boundary, not an afterthought: isolate early, share deliberately, and make every tenant's blast radius visible",
+        "GitOps is the operating model, not just the deploy step: infrastructure, data, and agent configuration all live in Git with drift detection",
+        "Autoscaling decisions trade cost for performance explicitly — use KEDA with custom metrics so the scaling signal reflects the real workload, not a proxy",
+        "Observability is built into the platform, not bolted on: traces, metrics, and logs are available from the first deployment, not added after an incident",
+        "Agent systems need governance before capability: approval paths, RBAC, and audit trails are designed first, then the agent's tools are layered on",
+        "Cost-awareness is an engineering discipline: measure unit economics per workload, right-size continuously, and make cost visible to the team that owns the workload",
+      ],
+    },
+    {
       title: "What the work delivers",
       body:
-        "The work delivers lower operating cost, elastic analytics capacity, safer delivery systems, and AI-assisted workflows with approval and observability built in.",
-        bullets: [
-          "60–80% networking cost reduction on OWA infrastructure",
-          "Elastic Dremio executor scaling with query performance preserved",
-          "Production agent systems running on Kubernetes with approval controls",
-          `${info.period} experience across platform, data, and software systems`,
-        ],
+        "Concrete outcomes from production systems I have designed, built, and operated.",
+      bullets: outcomes.map((o) => `${o.metric} — ${o.context}`),
     },
     {
       title: "Where it has been built",
@@ -220,24 +233,11 @@ export const personPage = {
   relatedProjectIds: ["rusha", "tierraviva", "hermes"],
   keywords: [
     "Emmanuel Davidson",
-    "Emmanuel K. Davidson",
-    "Platform Engineering",
-    "Data Platform Engineering",
-    "Agent Systems",
-    "Applied Analytics",
-    "Cloud & Data Architect",
-    "platform engineer",
+    "platform engineering",
     "cloud architect",
-    "KCNA",
-    "Kubernetes and Cloud Native Associate",
-    "AWS Certified Solutions Architect Associate",
-    "architecture",
-    "engineering",
-    "devops",
-    "devsecops",
-    "finops",
-    "aiops",
-    "data platform engineer",
+    "kubernetes",
+    "gitops",
+    "data platforms",
     "agent systems",
   ],
 };
@@ -262,13 +262,14 @@ export const crawlProjects = projects.map((project) => ({
  * expertise pages or SeoShell.
  */
 export const domainsAndToolsCard = {
-  title: "Domains & Tools",
+  title: "Domains & Abilities",
   intro:
-    "My work breaks down into four domains of expertise. Each domain has a curated set of tools, and each tool has a specific role inside that domain. Fullstack application engineering shows up inside every domain as the delivery vehicle for the UIs, dashboards, and APIs that domain depends on.",
+    "My work breaks down into four domains of expertise. Each domain has transferable engineering abilities and a curated set of tools with specific roles. Fullstack application engineering shows up inside every domain as the delivery vehicle for the UIs, dashboards, and APIs that domain depends on.",
   entries: domains.map((domain) => ({
     domainId: domain.id,
     domainLabel: domain.label,
     domainSummary: domain.summary,
+    abilities: domain.abilities,
     expertiseSlug: domain.slug,
     tools: domain.tools,
   })),
@@ -277,8 +278,5 @@ export const domainsAndToolsCard = {
 export const staticRoutePaths = [
   "/",
   `/${personPage.slug}/`,
-  ...expertisePages.map((page) => `/${page.slug}/`),
-  "/contact/",
-  "/projects/",
   ...crawlProjects.map((project) => `/projects/${project.id}/`),
 ];

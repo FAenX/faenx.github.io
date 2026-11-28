@@ -49,7 +49,7 @@ async function main() {
   });
 
   try {
-    const [{ prerenderRoutes, renderUrl }, { expertisePages, personPage, crawlProjects }, { domains, info }] =
+    const [{ prerenderRoutes, renderUrl }, { personPage, crawlProjects }, { domains, info }] =
       await Promise.all([
         vite.ssrLoadModule("/src/ssg.tsx"),
         vite.ssrLoadModule("/src/data/searchPages.ts"),
@@ -74,8 +74,6 @@ async function main() {
     const sitemapRoutes = [
       "/",
       `/${personPage.slug}/`,
-      ...expertisePages.map((page) => `/${page.slug}/`),
-      "/projects/",
       ...crawlProjects.map((project) => `/projects/${project.id}/`),
     ];
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes
@@ -90,13 +88,9 @@ async function main() {
     // never drift from the canonical competency model. These replace the
     // hand-authored public/llms.txt and public/ai.txt files (now deleted).
     const site = "https://faenx.github.io";
-    const domainLandingPaths = domains.map((d) => `/${d.slug}/`);
     const coreLandingPaths = [
       "/",
       `/${personPage.slug}/`,
-      ...domainLandingPaths,
-      "/projects/",
-      "/contact/",
     ];
     const projectLandingPaths = crawlProjects.map((p) => `/projects/${p.id}/`);
 

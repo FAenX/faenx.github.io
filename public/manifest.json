@@ -1,7 +1,7 @@
 {
   "short_name": "Emmanuel Davidson",
-  "name": "Emmanuel Davidson | Cloud Architect & AWS Expert",
-  "description": "Emmanuel Davidson is an AWS Certified Solutions Architect, Cloud Expert, and Software Engineer specializing in Kubernetes, Docker, and big data solutions.",
+  "name": "Emmanuel K. Davidson | Platform Engineering, Data Platforms, Agent Systems",
+  "description": "Portfolio of Emmanuel K. Davidson, a Platform Engineering Leader and Cloud & Data Architect working across Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -9,13 +9,7 @@
       "type": "image/x-icon"
     },
     {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "logo512.png",
+      "src": "logo.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any maskable"
@@ -39,32 +33,14 @@
     {
       "name": "Contact Emmanuel",
       "short_name": "Contact",
-      "description": "Contact Emmanuel Davidson for consulting and remote work opportunities",
-      "url": "/#contact",
-      "icons": [{ "src": "contact-icon.png", "sizes": "192x192" }]
+      "description": "Connect with Emmanuel Davidson on LinkedIn",
+      "url": "/contact/"
     },
     {
       "name": "View Projects",
       "short_name": "Projects",
-      "description": "See Emmanuel Davidson's featured software engineering and cloud projects",
-      "url": "/#projects",
-      "icons": [{ "src": "projects-icon.png", "sizes": "192x192" }]
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshot1.png", 
-      "sizes": "1280x720",
-      "type": "image/png",
-      "platform": "wide",
-      "label": "Emmanuel Davidson's portfolio homepage"
-    },
-    {
-      "src": "screenshot2.png", 
-      "sizes": "1280x720",
-      "type": "image/png",
-      "platform": "wide",
-      "label": "Cloud architecture and software engineering projects"
+      "description": "See Emmanuel Davidson's platform, data, and AI projects",
+      "url": "/projects/"
     }
   ]
 }

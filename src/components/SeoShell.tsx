@@ -1,4 +1,4 @@
-import { info, experiences, education, professionalSummary, certifications, projects, publications, domains } from "../data";
+import { info, experiences, education, professionalSummary, certifications, projects, publications, domains } from "../data/data";
 
 /**
  * SeoShell - a visually-hidden semantic HTML layer that mirrors the
@@ -89,19 +89,26 @@ export default function SeoShell() {
         ))}
       </section>
 
-      {/* Skills — grouped by canonical domain, with each tool's role */}
+      {/* Domains — abilities and tools grouped by canonical domain */}
       <section id="seo-skills">
-        <h2>Domains of Expertise &amp; Tools</h2>
+        <h2>Domains of Expertise, Abilities &amp; Tools</h2>
         <p>
-          My work breaks down into four domains of expertise. Each domain has a curated set of
-          tools, and each tool has a specific role inside that domain. Fullstack application
-          engineering shows up inside every domain as the delivery vehicle for the UIs, dashboards,
-          and APIs that domain depends on.
+          My work breaks down into four domains of expertise. Each domain has transferable
+          engineering abilities and a curated set of tools with specific roles. Fullstack
+          application engineering shows up inside every domain as the delivery vehicle for the
+          UIs, dashboards, and APIs that domain depends on.
         </p>
         {domains.map((domain) => (
           <article key={domain.id} id={`seo-domain-${domain.id}`}>
             <h3>{domain.label}</h3>
             <p>{domain.summary}</p>
+            <h4>Abilities</h4>
+            <ul>
+              {domain.abilities.map((ability) => (
+                <li key={ability}>{ability}</li>
+              ))}
+            </ul>
+            <h4>Tools</h4>
             <ul>
               {domain.tools.map((tool) => (
                 <li key={tool.name}>
@@ -165,7 +172,7 @@ export default function SeoShell() {
 
       {/* Publications */}
       <section id="seo-publications">
-        <h2>Publications &amp; Thought Leadership</h2>
+        <h2>Publications</h2>
         <ul>
           {publications.map((pub) => (
             <li key={pub.title}>

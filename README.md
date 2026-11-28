@@ -1,46 +1,67 @@
-# Getting Started with Create React App
+# faenx.github.io
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portfolio website for **Emmanuel K. Davidson** — Platform Engineering Leader and Cloud & Data Architect.
 
-## Available Scripts
+Live at [https://faenx.github.io](https://faenx.github.io).
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- **React 19** + **TypeScript** (strict mode)
+- **Vite 8** for dev server and bundling
+- **React Router 8** for routing
+- **react-helmet-async** for SEO meta management
+- **CSS Modules** + token-based design system (`src/styles/variables.css`)
+- **Vitest** + **Testing Library** for tests
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Scripts
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server on port 3000 |
+| `npm run build` | Production build + SSG prerendering (`vite build && node scripts/ssg.mjs`) |
+| `npm run preview` | Preview the production build on port 4173 |
+| `npm test` | Run the test suite |
+| `npm run deploy` | Build and deploy to GitHub Pages (`gh-pages` branch) |
 
-### `npm test`
+## Build pipeline
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The build has two stages:
 
-### `npm run build`
+1. **Vite build** — bundles the React app into `build/` with hashed asset names and sourcemaps.
+2. **SSG prerendering** (`scripts/ssg.mjs`) — uses Vite's SSR module loading to prerender every route into static HTML via `react-dom/server` and `StaticRouter`. Also generates:
+   - `sitemap.xml` — all routes with lastmod dates
+   - `llms.txt` — AI-SEO surface for LLM crawlers
+   - `ai.txt` — AI crawler policy (explicit allow for GPTBot, ClaudeBot, PerplexityBot, etc.)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## SEO and AI-SEO
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Every page sets `<title>`, `<meta description>`, canonical URL, Open Graph, and Twitter Card tags via `react-helmet-async`.
+- JSON-LD structured data on every page (WebSite, ProfilePage, WebPage, CollectionPage, ContactPage, SoftwareApplication).
+- A visually-hidden `SeoShell` component on the home page mirrors all portfolio content as semantic HTML for crawlers and screen readers.
+- `robots.txt` and `ai.txt` explicitly allow AI search crawlers.
+- All prerendered HTML contains the full meta and JSON-LD in the `<head>`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Content model
 
-### `npm run eject`
+All portfolio content (identity, experience, projects, domains, certifications, education) lives in `src/data/data.ts` as a single source of truth. Page-specific content for expertise and person pages lives in `src/data/searchPages.ts`. Both are consumed by page components and the SEO layer, so content never drifts between visible pages and crawler-facing surfaces.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Deployment
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+CI runs via `.github/workflows/deploy.yml` — on every push to `main`, it builds the site and deploys to GitHub Pages. Manual deployment is also possible via `npm run deploy`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Project structure
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+  components/     Shared components (SiteNav, SeoShell, icons, BigNumberSections)
+  data/           Content source of truth (data.ts, searchPages.ts)
+  pages/          Route page components
+  seo/            PageMeta and JsonLd helpers
+  styles/         Design tokens (variables.css), reset, fonts
+  assets/         Self-hosted fonts
+  App.tsx         Home page
+  routes.tsx      Route definitions
+  index.tsx       App entry point
+scripts/
+  ssg.mjs         SSG prerendering + sitemap/llms.txt/ai.txt generation
+```

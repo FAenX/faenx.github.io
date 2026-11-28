@@ -24,7 +24,7 @@ export default function NotFoundPage() {
             <Link className={`${styles.button} ${styles.buttonPrimary}`} to="/">
               Back home
             </Link>
-            <Link className={`${styles.button} ${styles.buttonSecondary}`} to="/projects/">
+            <Link className={`${styles.button} ${styles.buttonSecondary}`} to="/#projects">
               Browse projects
             </Link>
           </div>

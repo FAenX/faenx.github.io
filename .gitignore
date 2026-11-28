@@ -23,3 +23,6 @@ decode2.cjs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+cv/
+.task-master.json

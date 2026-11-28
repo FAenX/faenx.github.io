@@ -18,7 +18,7 @@ export default function ProjectDetail() {
         <PageMeta
           title="Project not found | Emmanuel K. Davidson"
           description="The requested project page could not be found."
-          path="/projects/"
+          path="/#projects"
         />
         <SiteNav />
         <main className={styles.main}>
@@ -27,7 +27,7 @@ export default function ProjectDetail() {
               <h1 className={styles.notFoundTitle}>Project not found</h1>
               <button
                 className={`${styles.button} ${styles.buttonPrimary}`}
-                onClick={() => navigate("/projects/")}
+                onClick={() => navigate("/#projects")}
               >
                 <ArrowBackIcon size={18} /> Back to Projects
               </button>
@@ -39,11 +39,12 @@ export default function ProjectDetail() {
   }
 
   const projectPath = `/projects/${project.id}/`;
+  const metaDesc = project.metaDescription ?? project.description;
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: project.title,
-    description: project.description,
+    description: metaDesc,
     applicationCategory: project.category,
     keywords: project.technologies.join(", "),
     url: `https://faenx.github.io${projectPath}`,
@@ -55,7 +56,7 @@ export default function ProjectDetail() {
     <>
       <PageMeta
         title={`${project.title} | Emmanuel K. Davidson`}
-        description={project.description}
+        description={metaDesc}
         path={projectPath}
         keywords={[project.category, ...project.technologies]}
       />
@@ -66,7 +67,7 @@ export default function ProjectDetail() {
           <button
             className={styles.backButton}
             onClick={() => {
-              navigate("/projects/");
+              navigate("/#projects");
             }}
           >
             <ArrowBackIcon size={18} /> Back to Projects

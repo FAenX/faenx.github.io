@@ -6,13 +6,11 @@ import {
   certifications,
   education,
   publications,
-  skills,
   domains,
-  skillsByDomain,
   type Project,
 } from "./data";
 
-describe("portfolio data (T1.1)", () => {
+describe("portfolio data", () => {
   it("identity is Emmanuel K. Davidson, Platform Engineering Leader", () => {
     expect(info.name).toBe("Emmanuel K. Davidson");
     expect(info.title).toContain("Platform Engineering Leader");
@@ -20,14 +18,16 @@ describe("portfolio data (T1.1)", () => {
     expect(info.email).toBe("kipronofb@gmail.com");
   });
 
+  it("avatar URL uses the correct GitHub user ID", () => {
+    expect(info.image).toBe("https://avatars.githubusercontent.com/u/10434501?v=4");
+  });
+
   it("OWA role is Senior Software Engineer & Platform Architect, starts 2023", () => {
     const owa = experiences.find((e) => e.id === "one-world-analytics");
     expect(owa).toBeDefined();
     expect(owa!.title).toBe("Senior Software Engineer & Platform Architect");
     expect(owa!.date).toContain("2023");
-    // No stale "2020 - Present"
     expect(owa!.date).not.toMatch(/2020.*Present/);
-    // No stale "Lead Data Engineer"
     expect(owa!.title).not.toContain("Lead Data Engineer");
   });
 
@@ -49,6 +49,14 @@ describe("portfolio data (T1.1)", () => {
       expect(p, `project ${id} should exist`).toBeDefined();
       expect(p!.technologies.length).toBeGreaterThan(0);
       expect(p!.description.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("faenx project description is factual (no 3D/shader/physics claims)", () => {
+    const faenx = projects.find((p) => p.id === "faenx") as Project;
+    expect(faenx.description).not.toMatch(/shader|GLSL|Three\.js|physics|rapier|postprocessing|gsap|lenis|Howler|drei|Tech DNA|60fps|30fps/i);
+    for (const tech of faenx.technologies) {
+      expect(tech).not.toMatch(/Three\.js|GLSL|rapier|postprocessing|gsap|lenis|Howler|drei|React Three Fiber/i);
     }
   });
 
@@ -93,20 +101,14 @@ describe("portfolio data (T1.1)", () => {
     expect(uoe?.date).toContain("2016");
   });
 
-  it("has 5 Medium publications", () => {
-    expect(publications.length).toBe(5);
+  it("has publications with real article URLs (not bare profile links)", () => {
+    expect(publications.length).toBeGreaterThanOrEqual(6);
     for (const pub of publications) {
       expect(pub.title.length).toBeGreaterThan(0);
       expect(pub.description.length).toBeGreaterThan(0);
-      expect(pub.url).toContain("medium.com");
-    }
-  });
-
-  it("skills list is non-empty and uses brand images", () => {
-    expect(skills.length).toBeGreaterThan(0);
-    for (const s of skills) {
-      expect(s.name.length).toBeGreaterThan(0);
-      expect(s.image).toBeTruthy();
+      // Every URL must be a direct article link, not the bare Medium profile
+      expect(pub.url).toContain("medium.com/@emmanueldavidson/");
+      expect(pub.url.length).toBeGreaterThan("medium.com/@emmanueldavidson".length + 10);
     }
   });
 
@@ -127,7 +129,11 @@ describe("portfolio data (T1.1)", () => {
     ]);
     for (const domain of domains) {
       expect(domain.summary.length).toBeGreaterThan(0);
+      expect(domain.abilities.length).toBeGreaterThanOrEqual(3);
       expect(domain.tools.length).toBeGreaterThan(0);
+      for (const ability of domain.abilities) {
+        expect(ability.length).toBeGreaterThan(0);
+      }
       for (const tool of domain.tools) {
         expect(tool.name.length).toBeGreaterThan(0);
         expect(tool.role.length).toBeGreaterThan(0);
@@ -144,23 +150,7 @@ describe("portfolio data (T1.1)", () => {
     }
   });
 
-  it("skillsByDomain groups tools under the 4 canonical domain labels", () => {
-    expect(skillsByDomain.length).toBe(4);
-    expect(skillsByDomain.map((g) => g.domainLabel)).toEqual([
-      "Platform Engineering",
-      "Data Platform Engineering",
-      "Agent Systems",
-      "Applied Analytics",
-    ]);
-    for (const group of skillsByDomain) {
-      expect(group.tools.length).toBeGreaterThan(0);
-    }
-  });
-
   it("domain slugs form the canonical AI-SEO landing-page list", () => {
-    // Mirrors the landing-page list ssg.mjs derives from domains[] for
-    // build/llms.txt and build/ai.txt. If this assertion breaks, the
-    // generated AI-SEO files are out of sync with the canonical model.
     const domainSlugs = domains.map((d) => d.slug);
     expect(domainSlugs).toEqual([
       "platform-systems",
@@ -175,7 +165,6 @@ describe("portfolio data (T1.1)", () => {
       "/projects/",
       "/contact/",
     ];
-    // Sanity: no duplicate routes, all are slash-delimited paths.
     expect(new Set(coreLandingPaths).size).toBe(coreLandingPaths.length);
     for (const p of coreLandingPaths) {
       expect(p.startsWith("/")).toBe(true);
