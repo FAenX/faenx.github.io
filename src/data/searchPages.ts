@@ -181,7 +181,7 @@ export const personPage = {
     "Platform engineering leader and cloud architect building production systems across platform infrastructure, data platforms, and agent operations.",
   headline: `${info.name}`,
   intro:
-      "I'm Emmanuel. I design and ship production systems — the infrastructure that other engineers build on, the data platforms that feed decisions, and the agent systems that automate operations. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
+      "I'm Emmanuel. I build and operate the internal developer platform that other engineers deploy through — the data infrastructure that feeds decisions, and the agent systems that automate operations. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
   sections: [
     {
       title: "How I got here",

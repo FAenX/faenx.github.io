@@ -53,10 +53,9 @@ export default function HomeSections() {
         </p>
         <div className={styles.accentLine} />
         <p className={styles.heroProof}>
-          I build production systems across platform infrastructure, data platforms, and agent
-          operations. <strong>7+ years</strong> shipping cloud-native systems — deployment
-          frequency <strong>2/week → 8/day</strong>, lead time{" "}
-          <strong>2 days → 25 minutes</strong>.
+          I build and operate internal developer platforms that teams deploy through —
+          cutting lead time from <strong>2 days to 25 minutes</strong> and increasing
+          deploy frequency from <strong>2/week to 8/day</strong> across 25+ services.
         </p>
         <div className={styles.statsRow}>
           <span className={styles.statPill}>7+ years experience</span>

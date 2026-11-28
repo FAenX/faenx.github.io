@@ -11,7 +11,7 @@
 export const info = {
   name: "Emmanuel K. Davidson",
   about:
-    "Platform Engineering Leader and Cloud Architect focused on production systems across platform infrastructure, data platforms, and agent operations. I build cloud-native systems that connect delivery, analytics, observability, and operational AI, with a focus on reliability, cost control, and business outcomes.",
+    "I build and operate internal developer platforms that teams deploy through. My work spans platform engineering, data infrastructure, and agent operations — defined by a single principle: decompose complex problems into bounded, independently-evolvable components with clear ownership boundaries and explicit contracts between them.",
   title: "Platform Engineering Leader · Cloud & Data Architect",
   location: "Nairobi, Kenya",
   image: "https://avatars.githubusercontent.com/u/10434501?v=4",
@@ -50,13 +50,15 @@ export const experiences: ExperienceEntry[] = [
     date: "August 2023 – Present",
     id: "one-world-analytics",
     description: [
-      "Rusha Platform Architecture — Lead architect for Rusha, a production-grade deployment platform: designed NestJS API, React UI, and three microservices (API, build-service, deploy-service) with GitOps-driven deployments via ArgoCD and real-time gRPC/WebSocket log streaming.",
-      "Multi-Tenant Kubernetes Infrastructure — Implemented multi-tenant namespace isolation with project-level shared stateful services, Sealed Secrets for secret management, Cognito auth with automatic token refresh, and HMAC-verified webhook pipelines for GitHub App integration.",
+      "Rusha Platform — Lead architect for Rusha, a production-grade deployment platform: designed golden-path templates and deployment guardrails that teams inherited instead of rebuilding from scratch, GitOps-driven deployments, and real-time updates across the build and deploy lifecycle.",
+      "Multi-Tenant Kubernetes Infrastructure — Implemented multi-tenant namespace isolation with self-service provisioning, vault-based secrets management, OIDC authentication with automatic token refresh, default-deny network policies, and HMAC-verified webhook pipelines for GitHub App integration.",
       "TierraViva AI Platform — Built a biodiversity intelligence platform that ingests and mines policy, biodiversity, patent, and research data, processes it on cloud-native analytics infrastructure, and serves the results through reporting interfaces and agent-ready workflows.",
       "Dremio Elastic Auto-Scaling — Designed and implemented two-tier executor auto-scaling (small/large) using KEDA, Kubernetes StatefulSets, and a custom metrics exporter with graceful scale-down, reducing infrastructure costs while maintaining query performance.",
       "LLM Automation Platform — Built production agent systems using agent runtimes and orchestration frameworks, combining LLM reasoning with live data pipelines, Kubernetes-native scheduling, Slack approval flows, and RBAC-gated operations.",
       "MLOps Enablement — Partnered with data scientists to productionize ML models, supporting training, deployment, monitoring, and lifecycle management on Databricks and custom AI platforms.",
       "Full DevOps Ownership — Implemented CI/CD pipelines (GitHub Actions), infrastructure automation (Terraform, Ansible), container registry management (GHCR), production observability (Grafana, Prometheus, Jaeger, OpenTelemetry), and zero-downtime GitOps deployments.",
+      "Platform as Product — Treated the platform as an internal product with adoption metrics, starter templates, and developer onboarding paths. 78% self-service adoption within 6 months of launch.",
+      "Cost & Infrastructure Efficiency — Reduced networking costs 60–80% across production environments through autoscaling, resource rightsizing, and elastic query executor management.",
       "Business Intelligence & Stakeholder Reporting — Delivered executive dashboards and data visualizations supporting strategic decision-making across engineering and business leadership.",
     ],
   },
@@ -122,7 +124,7 @@ export const education: Education[] = [
  * consumed by the expertise pages, the Person page "Domains & Tools" card,
  * and the SeoShell grouped skills section.
  *
- * Fullstack delivery tools (React, NestJS, FastAPI, TypeScript, WebSocket)
+ * Fullstack delivery tools (React, NestJS, FastAPI, Next.js, Solidity, TypeScript)
  * are marked `fullstack: true` and listed inside every domain where they are
  * used to build that domain's UIs, dashboards, or APIs. This keeps fullstack
  * application engineering visible as a cross-cutting capability rather than
@@ -179,8 +181,10 @@ export const domains: Domain[] = [
       { name: "ArgoCD", role: "GitOps-driven delivery and release rollouts" },
       { name: "KEDA", role: "event-driven autoscaling for stateful and event-driven workloads" },
       { name: "Docker", role: "containerization for portable builds" },
-      { name: "Sealed Secrets", role: "encrypted secret management in Git" },
-      { name: "Amazon Cognito", role: "auth and token refresh for platform APIs" },
+      { name: "OpenBao", role: "vault-based secret management" },
+      { name: "External Secrets Operator", role: "sync secrets from vault to Kubernetes" },
+      { name: "Keycloak", role: "OIDC authentication and token refresh" },
+      { name: "Cilium", role: "network policy enforcement and service mesh" },
       { name: "Traefik + cert-manager", role: "ingress and TLS automation" },
       { name: "Kaniko", role: "in-cluster image builds" },
       { name: "GitHub Actions", role: "CI/CD pipelines" },
@@ -188,7 +192,7 @@ export const domains: Domain[] = [
       { name: "Ansible", role: "configuration automation" },
       { name: "GitHub Container Registry (GHCR)", role: "container registry" },
       {
-        name: "NestJS · React · TypeScript · gRPC · WebSocket",
+        name: "NestJS · React · Next.js · TypeScript",
         role: "fullstack delivery (APIs, UIs, log streaming)",
         fullstack: true,
       },
@@ -220,7 +224,7 @@ export const domains: Domain[] = [
       { name: "Amazon EKS", role: "Kubernetes-managed analytics infrastructure" },
       { name: "ArgoCD (GitOps)", role: "infrastructure-as-code delivery for the data stack" },
       {
-        name: "FastAPI · React · TypeScript · WebSocket",
+        name: "FastAPI · React · Solidity · TypeScript",
         role: "fullstack delivery (analytics APIs, dashboards, serving surfaces)",
         fullstack: true,
       },
@@ -272,7 +276,7 @@ export const domains: Domain[] = [
     tools: [
       { name: "React", role: "dashboard and reporting UIs" },
       { name: "FastAPI", role: "analytical APIs and serving surfaces" },
-      { name: "WebSocket", role: "live data streaming surfaces" },
+      { name: "D3.js", role: "data visualization and chart rendering" },
       { name: "Power BI", role: "executive BI reporting" },
       { name: "Grafana", role: "operational dashboards" },
       { name: "dbt", role: "modeled analytics layers" },
@@ -289,7 +293,7 @@ export const domains: Domain[] = [
 export const professionalSummary = {
   title: "Professional Summary",
   description:
-    "Platform Engineering Leader and Cloud & Data Architect working across four domains: Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics. I build and run production systems that connect Kubernetes and GitOps delivery, analytics stacks, agent operations, and applied AI, turning infrastructure and data capability into reliable products and measurable outcomes.",
+    "I build and operate internal developer platforms that teams deploy through. My work spans platform engineering, data infrastructure, and agent operations — defined by a single principle: decompose complex problems into bounded, independently-evolvable components with clear ownership boundaries and explicit contracts between them.",
 };
 
 export interface Certification {
@@ -417,13 +421,12 @@ export const projects: Project[] = [
       "NestJS",
       "React",
       "TypeScript",
-      "gRPC",
-      "WebSocket",
       "Kubernetes",
       "ArgoCD",
       "Kaniko",
-      "Sealed Secrets",
-      "Amazon Cognito",
+      "OpenBao",
+      "Keycloak",
+      "Cilium",
     ],
     githubUrl: "https://github.com/Rusha-Corp",
     liveUrl: "https://landing.rusha.tierravivaai.net/",
@@ -468,7 +471,6 @@ export const projects: Project[] = [
       "FastAPI",
       "React",
       "TypeScript",
-      "WebSocket",
       "Hermes Runtime",
       "KEDA",
       "StatefulSets",
