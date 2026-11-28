@@ -64,7 +64,7 @@ export const experiences: ExperienceEntry[] = [
   },
   {
     label: "The Jitu",
-    title: "Software Engineer III (Architecture Ownership & DevOps)",
+    title: "Software Engineer III (Architecture & DevOps)",
     date: "June 2021 – June 2023",
     id: "the-jitu",
     description: [
@@ -179,6 +179,7 @@ export const domains: Domain[] = [
     tools: [
       { name: "Kubernetes", role: "container orchestration & multi-tenant workload isolation" },
       { name: "ArgoCD", role: "GitOps-driven delivery and release rollouts" },
+      { name: "Helm", role: "package management and templated deployments" },
       { name: "KEDA", role: "event-driven autoscaling for stateful and event-driven workloads" },
       { name: "Docker", role: "containerization for portable builds" },
       { name: "OpenBao", role: "vault-based secret management" },
@@ -476,6 +477,7 @@ export const projects: Project[] = [
       "StatefulSets",
       "Grafana",
       "Prometheus",
+      "Loki",
       "Jaeger",
       "OpenTelemetry",
       "Databricks",
