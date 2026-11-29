@@ -123,7 +123,7 @@ export const expertisePages: SearchPage[] = [
           "Rusha-Corp and TierraViva work includes self-registering multi-agent systems, GitOps-backed agent configuration, proxy and gateway infrastructure, biodiversity navigation profiles, deep research agents, and analytical assistants grounded in live data products.",
       },
     ],
-    relatedProjectIds: ["hermes"],
+    relatedProjectIds: ["tierraviva"],
     keywords: [
       "agent systems",
       "ai agents",
@@ -181,7 +181,7 @@ export const personPage = {
     "Platform engineering leader and cloud architect building production systems across platform infrastructure, data platforms, and agent operations.",
   headline: `${info.name}`,
   intro:
-      "I'm Emmanuel. I build and operate the internal developer platform that other engineers deploy through — the data infrastructure that feeds decisions, and the agent systems that automate operations. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
+      "I'm Emmanuel. I build and operate cloud-native platforms, data infrastructure, and AI-enabled automation across four domains: platform engineering, data platforms, agent systems, and applied analytics. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
   sections: [
     {
       title: "How I got here",
@@ -191,7 +191,7 @@ export const personPage = {
     {
       title: "What I build now",
       body:
-        "My current work spans Rusha platform systems, TierraViva AI as a biodiversity intelligence platform, agent systems with orchestration and gateway infrastructure, and applied analytics products that put live data in front of operators and decision-makers.",
+        "My current work spans TierraViva AI as a biodiversity intelligence platform with built-in agent systems at One World Analytics, Rusha as a personal multi-tenant deployment platform, Task Master as a personal governance automation project, and applied analytics products that put live data in front of operators and decision-makers.",
     },
     {
       title: "What I bring to a team",
@@ -230,7 +230,7 @@ export const personPage = {
       body: experiences.map((exp) => `${exp.label}: ${exp.title} (${exp.date})`).join(" · "),
     },
   ],
-  relatedProjectIds: ["rusha", "tierraviva", "hermes"],
+  relatedProjectIds: ["rusha", "tierraviva", "task-master"],
   keywords: [
     "Emmanuel Davidson",
     "platform engineering",

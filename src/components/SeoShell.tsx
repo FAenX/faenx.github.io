@@ -66,9 +66,11 @@ export default function SeoShell() {
               <strong>Category:</strong> {p.category}
             </p>
             <p>{p.description}</p>
-            <p>
-              <strong>Technologies:</strong> {p.technologies.join(", ")}
-            </p>
+            {p.technologies.length > 0 && (
+              <p>
+                <strong>Technologies:</strong> {p.technologies.join(", ")}
+              </p>
+            )}
             {p.githubUrl && (
               <p>
                 <a href={p.githubUrl} rel="noopener">

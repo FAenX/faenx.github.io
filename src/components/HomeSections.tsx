@@ -107,16 +107,18 @@ export default function HomeSections() {
                 <p className={styles.projectBody}>
                   {project.metaDescription ?? project.description}
                 </p>
-                <div className={styles.techChips}>
-                  {project.technologies.slice(0, 5).map((tech) => (
-                    <span key={tech} className={styles.chip}>
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 5 && (
-                    <span className={styles.chip}>+{project.technologies.length - 5}</span>
-                  )}
-                </div>
+                {project.technologies.length > 0 && (
+                  <div className={styles.techChips}>
+                    {project.technologies.slice(0, 5).map((tech) => (
+                      <span key={tech} className={styles.chip}>
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 5 && (
+                      <span className={styles.chip}>+{project.technologies.length - 5}</span>
+                    )}
+                  </div>
+                )}
               </article>
             </Link>
           ))}

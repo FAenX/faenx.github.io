@@ -41,13 +41,12 @@ describe("portfolio data", () => {
     expect(touch?.date).toContain("2021");
   });
 
-  it("top-level portfolio projects are present with non-empty tech stacks", () => {
-    const expectedIds = ["rusha", "hermes", "tierraviva", "faenx"];
+  it("top-level portfolio projects are present with capability descriptions", () => {
+    const expectedIds = ["rusha", "tierraviva", "task-master", "faenx"];
     expect(projects.length).toBe(4);
     for (const id of expectedIds) {
       const p = projects.find((proj) => proj.id === id) as Project | undefined;
       expect(p, `project ${id} should exist`).toBeDefined();
-      expect(p!.technologies.length).toBeGreaterThan(0);
       expect(p!.description.length).toBeGreaterThan(0);
     }
   });
@@ -55,9 +54,6 @@ describe("portfolio data", () => {
   it("faenx project description is factual (no 3D/shader/physics claims)", () => {
     const faenx = projects.find((p) => p.id === "faenx") as Project;
     expect(faenx.description).not.toMatch(/shader|GLSL|Three\.js|physics|rapier|postprocessing|gsap|lenis|Howler|drei|Tech DNA|60fps|30fps/i);
-    for (const tech of faenx.technologies) {
-      expect(tech).not.toMatch(/Three\.js|GLSL|rapier|postprocessing|gsap|lenis|Howler|drei|React Three Fiber/i);
-    }
   });
 
   it("no stale Rusha Spark / Hive Metastore leftovers", () => {
@@ -68,12 +64,31 @@ describe("portfolio data", () => {
     }
   });
 
-  it("TierraViva is represented as one platform-level project", () => {
+  it("TierraViva is represented as one platform-level project with agents", () => {
     const tierraviva = projects.find((p) => p.id === "tierraviva");
     expect(tierraviva?.description).toContain("ingests and mines");
     expect(tierraviva?.description).toContain("agents");
     expect(projects.find((p) => p.id === "owa-airflow")).toBeUndefined();
     expect(projects.find((p) => p.id === "humboldt")).toBeUndefined();
+  });
+
+  it("standalone Agentic Systems project is removed, agents live in TierraViva", () => {
+    expect(projects.find((p) => p.id === "hermes")).toBeUndefined();
+    const tierraviva = projects.find((p) => p.id === "tierraviva") as Project;
+    expect(tierraviva.description).toContain("agent");
+  });
+
+  it("Task Master is a personal governance project", () => {
+    const taskMaster = projects.find((p) => p.id === "task-master") as Project;
+    expect(taskMaster).toBeDefined();
+    expect(taskMaster.category).toBe("Governance");
+    expect(taskMaster.description).toContain("governance");
+  });
+
+  it("Rusha is a personal project, not attributed to One World Analytics", () => {
+    const rusha = projects.find((p) => p.id === "rusha") as Project;
+    expect(rusha).toBeDefined();
+    expect(rusha.description).toContain("Personal project");
   });
 
   it("certifications list AWS SAA + Google Data Analytics + KCNA", () => {
@@ -172,15 +187,15 @@ describe("portfolio data", () => {
     }
   });
 
-  it("domain-serving projects declare which domain(s) they serve", () => {
-    const domainProjects = ["rusha", "hermes", "tierraviva"];
+  it("domain-serving projects exist and have capability descriptions", () => {
+    const domainProjects = ["rusha", "tierraviva", "task-master"];
     for (const id of domainProjects) {
       const project = projects.find((p) => p.id === id) as Project | undefined;
       expect(project, `project ${id} should exist`).toBeDefined();
       expect(
-        project!.description,
-        `project ${id} should declare which domain(s) it serves`
-      ).toMatch(/Serves the .* domain/);
+        project!.description.length,
+        `project ${id} should have a capability description`
+      ).toBeGreaterThan(0);
     }
   });
 });

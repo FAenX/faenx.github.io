@@ -78,12 +78,16 @@ export default function ProjectDetail() {
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}>{project.description}</p>
 
-            <h2 className={styles.sectionTitle}>Technologies</h2>
-            <div className={styles.chips}>
-              {project.technologies.map((tech) => (
-                <span key={tech} className={styles.chip}>{tech}</span>
-              ))}
-            </div>
+            {project.technologies.length > 0 && (
+              <>
+                <h2 className={styles.sectionTitle}>Technologies</h2>
+                <div className={styles.chips}>
+                  {project.technologies.map((tech) => (
+                    <span key={tech} className={styles.chip}>{tech}</span>
+                  ))}
+                </div>
+              </>
+            )}
 
             <div className={styles.actions}>
               {project.githubUrl && (

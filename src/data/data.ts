@@ -11,7 +11,7 @@
 export const info = {
   name: "Emmanuel K. Davidson",
   about:
-    "I build and operate internal developer platforms that teams deploy through. My work spans platform engineering, data infrastructure, and agent operations — defined by a single principle: decompose complex problems into bounded, independently-evolvable components with clear ownership boundaries and explicit contracts between them.",
+    "Senior Software Engineer and Platform Architect building production-grade cloud-native platforms, data infrastructure, and AI-enabled automation. My work spans four domains: Platform Engineering — multi-tenant deployment platforms with GitOps delivery, golden-path templates, and self-service onboarding. Data Platform Engineering — ingest-to-serve pipelines with elastic compute scaling and data quality as a first-class concern. Agent Systems — multi-agent orchestration with human-in-the-loop approval paths, running inside production data platforms. Applied Analytics — decision-support surfaces, dashboards, and APIs that turn reliable data into decisions people can act on. Security architecture — zero-trust networking, hierarchical RBAC, and secrets lifecycle management — woven through every domain above.",
   title: "Platform Engineering Leader · Cloud & Data Architect",
   location: "Nairobi, Kenya",
   image: "https://avatars.githubusercontent.com/u/10434501?v=4",
@@ -50,15 +50,14 @@ export const experiences: ExperienceEntry[] = [
     date: "August 2023 – Present",
     id: "one-world-analytics",
     description: [
-      "Rusha Platform — Lead architect for Rusha, a production-grade deployment platform: designed golden-path templates and deployment guardrails that teams inherited instead of rebuilding from scratch, GitOps-driven deployments, and real-time updates across the build and deploy lifecycle.",
-      "Multi-Tenant Kubernetes Infrastructure — Implemented multi-tenant namespace isolation with self-service provisioning, vault-based secrets management, OIDC authentication with automatic token refresh, default-deny network policies, and HMAC-verified webhook pipelines for GitHub App integration.",
-      "TierraViva AI Platform — Built a biodiversity intelligence platform that ingests and mines policy, biodiversity, patent, and research data, processes it on cloud-native analytics infrastructure, and serves the results through reporting interfaces and agent-ready workflows.",
-      "Dremio Elastic Auto-Scaling — Designed and implemented two-tier executor auto-scaling (small/large) using KEDA, Kubernetes StatefulSets, and a custom metrics exporter with graceful scale-down, reducing infrastructure costs while maintaining query performance.",
-      "LLM Automation Platform — Built production agent systems using agent runtimes and orchestration frameworks, combining LLM reasoning with live data pipelines, Kubernetes-native scheduling, Slack approval flows, and RBAC-gated operations.",
-      "MLOps Enablement — Partnered with data scientists to productionize ML models, supporting training, deployment, monitoring, and lifecycle management on Databricks and custom AI platforms.",
-      "Full DevOps Ownership — Implemented CI/CD pipelines (GitHub Actions), infrastructure automation (Terraform, Ansible), container registry management (GHCR), production observability (Grafana, Prometheus, Jaeger, OpenTelemetry), and zero-downtime GitOps deployments.",
-      "Platform as Product — Treated the platform as an internal product with adoption metrics, starter templates, and developer onboarding paths. 78% self-service adoption within 6 months of launch.",
-      "Cost & Infrastructure Efficiency — Reduced networking costs 60–80% across production environments through autoscaling, resource rightsizing, and elastic query executor management.",
+      "TierraViva AI Platform — Lead architect for a biodiversity intelligence platform that ingests and mines policy, biodiversity, patent, and research data, processes it on cloud-native analytics infrastructure, and serves the results through reporting interfaces and agent-ready workflows.",
+      "Agent Systems — Built production multi-agent orchestration inside TierraViva, combining LLM reasoning with live data pipelines, Kubernetes-native scheduling, Slack approval flows, and RBAC-gated operations for research, monitoring, and governance tasks.",
+      "Elastic Auto-Scaling — Designed and implemented two-tier executor auto-scaling with graceful scale-down, reducing infrastructure costs while maintaining query performance under load.",
+      "Data Quality & Reliability — Operationalized data quality validation as a first-class pipeline concern, with standardized validation frameworks improving reliability across analytics workflows.",
+      "MLOps Enablement — Partnered with data scientists to productionize ML models, supporting training, deployment, monitoring, and lifecycle management.",
+      "Full DevOps Ownership — Owned CI/CD pipelines, infrastructure automation, container registry management, production observability, and zero-downtime GitOps deployments.",
+      "Platform as Product — Treated internal infrastructure as a product with adoption metrics, starter templates, and developer onboarding paths. 78% self-service adoption within 6 months of launch.",
+      "Cost & Infrastructure Efficiency — Reduced networking costs 60–80% across production environments through autoscaling, resource rightsizing, and elastic executor management.",
       "Business Intelligence & Stakeholder Reporting — Delivered executive dashboards and data visualizations supporting strategic decision-making across engineering and business leadership.",
     ],
   },
@@ -294,7 +293,7 @@ export const domains: Domain[] = [
 export const professionalSummary = {
   title: "Professional Summary",
   description:
-    "I build and operate internal developer platforms that teams deploy through. My work spans platform engineering, data infrastructure, and agent operations — defined by a single principle: decompose complex problems into bounded, independently-evolvable components with clear ownership boundaries and explicit contracts between them.",
+    "Senior Software Engineer and Platform Architect building production-grade cloud-native platforms, data infrastructure, and AI-enabled automation across four domains: platform engineering, data platform engineering, agent systems, and applied analytics — with security architecture woven through every domain.",
 };
 
 export interface Certification {
@@ -409,7 +408,8 @@ export interface Project {
 }
 
 /**
- * Portfolio projects. Categories: Platform / AI / Data / Portfolio System.
+ * Portfolio projects. Categories: Platform / Data / Governance / Portfolio System.
+ * Described by capability, not tech stack — tools are implementation details.
  */
 export const projects: Project[] = [
   {
@@ -417,94 +417,48 @@ export const projects: Project[] = [
     title: "Rusha",
     category: "Platform",
     description:
-      "Production platform system for building, validating, deploying, and operating software on Kubernetes. Combines GitOps-driven delivery, event-driven application architecture, multi-tenant namespace isolation, in-cluster builds, deployment templates, shared operational guardrails, and VCS integration across API, UI, and service layers. Serves the Platform Engineering domain.",
-    technologies: [
-      "NestJS",
-      "React",
-      "TypeScript",
-      "Kubernetes",
-      "ArgoCD",
-      "Kaniko",
-      "OpenBao",
-      "Keycloak",
-      "Cilium",
-    ],
-    githubUrl: "https://github.com/Rusha-Corp",
+      "Personal project — a multi-tenant deployment platform for building, validating, deploying, and operating software on Kubernetes. Combines GitOps-driven delivery, event-driven application architecture, multi-tenant isolation, in-cluster builds, deployment templates, shared operational guardrails, and VCS integration across API, UI, and service layers.",
+    technologies: [],
+    githubUrl: "https://github.com/FAenX/rusha-ui",
     liveUrl: "https://landing.rusha.tierravivaai.net/",
-    metaDescription: "Kubernetes deployment platform with GitOps delivery, multi-tenant isolation, in-cluster builds, and operational guardrails.",
-    year: "2023 – Present",
-  },
-  {
-    id: "hermes",
-    title: "Agentic Systems",
-    category: "AI",
-    description:
-      "Production agent systems spanning multi-agent orchestration, domain-specific research agents, runtime-backed workflows, profile distributions, and model-gateway infrastructure. The work includes Kubernetes-based deployments, NATS-backed specialist routing, OpenAI-compatible and Ollama-facing gateway layers, approval paths, observability, and domain workflows for biodiversity, policy, and analytical operations, with Hermes used as one runtime within that stack. Serves the Agent Systems domain.",
-    technologies: [
-      "Python",
-      "LLM (OpenAI, Ollama)",
-      "NATS JetStream",
-      "Kubernetes",
-      "KEDA",
-      "Docker",
-      "Slack API",
-      "Traefik",
-      "cert-manager",
-    ],
-    githubUrl: "https://github.com/Rusha-Corp",
-    metric: "Multi-agent systems, agent distributions, and model-gateway infrastructure in production",
-    metaDescription: "Production agent systems with multi-agent orchestration, model gateways, approval paths, and observability on Kubernetes.",
-    year: "2024 – Present",
+    metaDescription: "Personal project: multi-tenant Kubernetes deployment platform with GitOps delivery, golden-path templates, and operational guardrails.",
+    year: "2022 – Present",
   },
   {
     id: "tierraviva",
     title: "TierraViva AI",
     category: "Data",
     description:
-      "Biodiversity intelligence platform that ingests and mines policy, biodiversity, patent, and research data, processes it through GitOps-managed cloud data infrastructure, serves it through APIs and web interfaces, and makes it available to agents for analysis, navigation, reporting, and decision support. Its implementation spans document and research corpora, ETL and orchestration systems, Spark and analytics infrastructure, serving layers, and agent-consumable knowledge workflows. Serves the Data Platform Engineering and Applied Analytics domains.",
-    technologies: [
-      "Apache Airflow",
-      "Apache Spark",
-      "Amazon EKS",
-      "dbt",
-      "Delta Lake",
-      "Dremio",
-      "FastAPI",
-      "React",
-      "TypeScript",
-      "Hermes Runtime",
-      "KEDA",
-      "StatefulSets",
-      "Grafana",
-      "Prometheus",
-      "Loki",
-      "Jaeger",
-      "OpenTelemetry",
-      "Databricks",
-    ],
+      "One World Analytics — a biodiversity intelligence platform that ingests and mines policy, biodiversity, patent, and research data, processes it through cloud-native data infrastructure, serves it through APIs and web interfaces, and runs its own agents for analysis, navigation, reporting, and decision support. Agent capabilities include multi-agent orchestration with human-in-the-loop approval paths, domain-specific research and monitoring agents, and model-gateway infrastructure — all operating inside the platform.",
+    technologies: [],
     githubUrl: "https://github.com/Rusha-Corp",
     liveUrl: "https://platform.tierraviva.ai/",
     metric: "From ingestion and mining to serving and agent consumption on one platform",
-    metaDescription: "Biodiversity intelligence platform: ingests and mines research data, processes it on cloud infrastructure, and serves it through APIs and agents.",
+    metaDescription: "Biodiversity intelligence platform with data pipelines, analytics APIs, and built-in agent systems for research and governance.",
     year: "2023 – Present",
+  },
+  {
+    id: "task-master",
+    title: "Task Master",
+    category: "Governance",
+    description:
+      "Personal project — a governance automation platform for policy enforcement and audit trails. Designed to bring the same discipline to organizational governance that platform engineering brings to infrastructure: bounded enforcement domains, explicit policy contracts, traceable decision paths, and audit-ready compliance surfaces.",
+    technologies: [],
+    githubUrl: "",
+    metric: "Governance automation with policy enforcement and audit-ready compliance",
+    metaDescription: "Governance automation platform: policy enforcement, audit trails, and compliance surfaces.",
+    year: "2025 – Present",
   },
   {
     id: "faenx",
     title: "faenx.github.io",
     category: "Portfolio System",
     description:
-      "This portfolio — a prerendered React single-page application with server-side generation for all routes, CSS-driven scroll sections with IntersectionObserver, token-based light/dark theming, and a layered SEO/AI-SEO pipeline (JSON-LD, prerendered HTML, llms.txt, ai.txt, sitemap.xml). Built with Vite, TypeScript, CSS Modules, react-helmet-async, and react-router. Deployed to GitHub Pages via CI.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "CSS Modules",
-      "react-helmet-async",
-      "react-router",
-    ],
+      "This portfolio — a prerendered React single-page application with server-side generation for all routes, CSS-driven scroll sections with IntersectionObserver, token-based light/dark theming, and a layered SEO/AI-SEO pipeline (JSON-LD, prerendered HTML, llms.txt, ai.txt, sitemap.xml). Deployed to GitHub Pages via CI.",
+    technologies: [],
     githubUrl: "https://github.com/FAenX/faenx.github.io",
     liveUrl: "https://faenx.github.io/",
-    metaDescription: "Prerendered React portfolio with SSG, CSS-driven scroll sections, token-based theming, and AI-SEO pipeline. Built with Vite and TypeScript.",
+    metaDescription: "Prerendered React portfolio with SSG, CSS-driven scroll sections, token-based theming, and AI-SEO pipeline.",
     year: "2025",
   },
 ];
@@ -514,11 +468,11 @@ export const projects: Project[] = [
  * Surfaced as a structured list on the Person page instead of buried in prose.
  */
 export const outcomes: { metric: string; context: string }[] = [
-  { metric: "60–80% networking cost reduction", context: "OWA infrastructure, across 3 production environments over 6 months" },
-  { metric: "Elastic Dremio executor scaling", context: "From fixed 4 executors to 0–8 auto-scaled via KEDA, query latency maintained under P95 target" },
+  { metric: "60–80% networking cost reduction", context: "One World Analytics infrastructure, across 3 production environments over 6 months" },
+  { metric: "Elastic executor scaling", context: "From fixed compute to auto-scaled tiers with graceful scale-down, query latency maintained under P95 target" },
   { metric: "Deployment frequency 2/week → 8/day", context: "DORA metric improvement after GitOps golden-path adoption across 25+ services" },
-  { metric: "Lead time 2 days → 25 minutes", context: "Commit-to-production, after ArgoCD + template standardization" },
-  { metric: "78% self-service adoption", context: "Of infrastructure requests via platform templates within 6 months of IDP launch" },
-  { metric: "Production agent systems", context: "Running on Kubernetes behind approval, RBAC, and observability layers" },
-  { metric: `${projects.length} portfolio systems`, context: "Spanning platform, data, and AI" },
+  { metric: "Lead time 2 days → 25 minutes", context: "Commit-to-production, after GitOps + template standardization" },
+  { metric: "78% self-service adoption", context: "Of infrastructure requests via platform templates within 6 months of launch" },
+  { metric: "Production agent systems", context: "Running inside TierraViva AI behind approval, RBAC, and observability layers" },
+  { metric: `${projects.length} portfolio systems`, context: "Spanning platform, data, governance, and portfolio" },
 ];
