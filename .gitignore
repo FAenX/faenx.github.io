@@ -4,12 +4,15 @@ ssh
 /node_modules
 /.pnp
 .pnp.js
+.superpowers/
+.factory/
 
 # testing
 /coverage
 
 # production
 /build
+.astro/
 
 # misc
 .DS_Store

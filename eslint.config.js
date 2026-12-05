@@ -1,43 +1,60 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
-import reactRefreshPlugin from "eslint-plugin-react-refresh";
+import astroPlugin from "eslint-plugin-astro";
 import globals from "globals";
 
+const tsBase = tseslint.configs.recommended[0];
+
 export default [
-  { ignores: ["build/**", "node_modules/**", "config/**", "scripts/**", "public/**"] },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
   {
-    files: ["src/**/*.{js,jsx,ts,tsx}"],
+    ignores: [
+      "build/**",
+      "node_modules/**",
+      ".astro/**",
+      "public/**",
+      "src/env.d.ts",
+    ],
+  },
+  ...astroPlugin.configs["flat/recommended"],
+  // typescript-eslint: JS rules + parser scoped to .ts files
+  {
+    files: ["**/*.ts"],
+    ...tseslint.configs.recommended[1],
+    languageOptions: tsBase.languageOptions,
+  },
+  // typescript-eslint: TS rules + plugin scoped to .ts files
+  {
+    files: ["**/*.ts"],
+    plugins: tsBase.plugins,
+    ...tseslint.configs.recommended[2],
+  },
+  // eslint recommended + custom rules for our TS source
+  {
+    files: ["src/**/*.ts"],
+    ...js.configs.recommended,
     languageOptions: {
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-        ecmaVersion: 2021,
-        sourceType: "module",
-      },
+      ...tsBase.languageOptions,
       globals: {
-        ...globals.browser,
-        ...globals.jest,
+        ...globals.node,
       },
     },
-    plugins: {
-      react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-      "react-refresh": reactRefreshPlugin,
-    },
-    settings: { react: { version: 'detect' } },
     rules: {
-      ...reactPlugin.configs.recommended.rules,
-      ...reactHooksPlugin.configs.recommended.rules,
-      "react/react-in-jsx-scope": "off",
-      "react/prop-types": "off",
-      "react/no-unescaped-entities": "off",
       "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
       "@typescript-eslint/no-explicit-any": "off",
-      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+    },
+  },
+  // Relax rules for inline scripts inside .astro files
+  {
+    files: ["**/*.astro", "**/*.astro/**"],
+    rules: {
+      "no-var": "off",
+      "no-undef": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
+      "prefer-rest-params": "off",
     },
   },
 ];

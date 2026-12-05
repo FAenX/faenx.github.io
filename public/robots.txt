@@ -20,4 +20,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://faenx.github.io/sitemap.xml
+Sitemap: https://faenx.github.io/sitemap-index.xml

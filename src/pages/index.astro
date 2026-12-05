@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeSections from '../components/HomeSections.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Emmanuel K. Davidson",
+  url: "https://faenx.github.io/",
+  description: "Portfolio of Emmanuel K. Davidson, a platform engineer and architect working across platform systems, data platforms, and agent operations.",
+};
+---
+
+<Base
+  title="Emmanuel K. Davidson | Platform Engineer & Architect"
+  description="Platform engineer and architect specializing in Kubernetes, GitOps, data platforms, and agent systems. KCNA and AWS Solutions Architect Associate."
+  path="/"
+  keywords={["Emmanuel Davidson", "platform engineering", "cloud architect", "kubernetes", "gitops", "agent systems"]}
+  jsonLd={jsonLd}
+  markdownUrl="/index.md"
+>
+  <main>
+    <HomeSections />
+  </main>
+</Base>

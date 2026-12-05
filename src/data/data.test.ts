@@ -30,8 +30,10 @@ describe("portfolio data", () => {
     expect(owa!.title).not.toContain("Lead Data Engineer");
   });
 
-  it("has 3 experiences with correct timeline", () => {
-    expect(experiences.length).toBe(3);
+  it("has 4 experiences with correct timeline", () => {
+    expect(experiences.length).toBe(4);
+    const rushaCorp = experiences.find((e) => e.id === "rusha-corp");
+    expect(rushaCorp?.title).toContain("Founder");
     const jitu = experiences.find((e) => e.id === "the-jitu");
     expect(jitu?.date).toContain("2021");
     expect(jitu?.date).toContain("2023");
@@ -41,8 +43,8 @@ describe("portfolio data", () => {
   });
 
   it("top-level portfolio projects are present with capability descriptions", () => {
-    const expectedIds = ["rusha", "tierraviva", "task-master", "faenx"];
-    expect(projects.length).toBe(4);
+    const expectedIds = ["rusha", "tierraviva", "faenx"];
+    expect(projects.length).toBe(3);
     for (const id of expectedIds) {
       const p = projects.find((proj) => proj.id === id) as Project | undefined;
       expect(p, `project ${id} should exist`).toBeDefined();
@@ -65,8 +67,8 @@ describe("portfolio data", () => {
 
   it("TierraViva is represented as one platform-level project with agents", () => {
     const tierraviva = projects.find((p) => p.id === "tierraviva");
-    expect(tierraviva?.description).toContain("ingests and mines");
-    expect(tierraviva?.description).toContain("agents");
+    expect(tierraviva?.description).toContain("biodiversity intelligence");
+    expect(tierraviva?.description).toContain("agent");
     expect(projects.find((p) => p.id === "owa-airflow")).toBeUndefined();
     expect(projects.find((p) => p.id === "humboldt")).toBeUndefined();
   });
@@ -77,17 +79,18 @@ describe("portfolio data", () => {
     expect(tierraviva.description).toContain("agent");
   });
 
-  it("Task Master is a personal governance project", () => {
-    const taskMaster = projects.find((p) => p.id === "task-master") as Project;
-    expect(taskMaster).toBeDefined();
-    expect(taskMaster.category).toBe("Governance");
-    expect(taskMaster.description).toContain("governance");
+  it("Task Master is folded into Rusha, not a separate project", () => {
+    expect(projects.find((p) => p.id === "task-master")).toBeUndefined();
+    const rusha = projects.find((p) => p.id === "rusha") as Project;
+    expect(rusha.description).toContain("Task Master");
   });
 
-  it("Rusha is a personal project, not attributed to One World Analytics", () => {
+  it("Rusha is owned by Rusha-Corp, not attributed to One World Analytics", () => {
     const rusha = projects.find((p) => p.id === "rusha") as Project;
     expect(rusha).toBeDefined();
-    expect(rusha.description).toContain("Personal project");
+    expect(rusha.description).toContain("Rusha-Corp");
+    expect(rusha.description).not.toContain("Personal project");
+    expect(rusha.githubUrl).toBe("https://github.com/Rusha-Corp");
   });
 
   it("certifications list AWS SAA + Google Data Analytics + KCNA", () => {
@@ -126,7 +129,7 @@ describe("portfolio data", () => {
     }
   });
 
-  it("defines the 4 canonical domains with tool inventories", () => {
+  it("defines the 4 canonical domains with skill inventories", () => {
     const expectedIds = [
       "platform-engineering",
       "data-platform-engineering",
@@ -144,23 +147,61 @@ describe("portfolio data", () => {
     for (const domain of domains) {
       expect(domain.summary.length).toBeGreaterThan(0);
       expect(domain.abilities.length).toBeGreaterThanOrEqual(3);
-      expect(domain.tools.length).toBeGreaterThan(0);
+      expect(domain.skills.length).toBeGreaterThanOrEqual(5);
       for (const ability of domain.abilities) {
         expect(ability.length).toBeGreaterThan(0);
       }
-      for (const tool of domain.tools) {
-        expect(tool.name.length).toBeGreaterThan(0);
-        expect(tool.role.length).toBeGreaterThan(0);
+      for (const skill of domain.skills) {
+        expect(skill.length).toBeGreaterThan(0);
       }
     }
   });
 
-  it("every domain has at least one fullstack delivery tool", () => {
+  it("no banned tool names in experience, project prose, domain skills, or diagrams", () => {
+    const banned = [
+      "Airflow", "Spark", "Delta Lake", "Dremio", "dbt", "KEDA",
+      "Hermes", "NATS", "Slack", "FastAPI", "React", "Next.js",
+      "NestJS", "ArgoCD", "Kaniko", "OpenBao", "ESO",
+      "Keycloak", "Cilium", "Traefik", "cert-manager", "Great Expectations",
+      "Glue", "PostgreSQL", "Helm", "Terraform", "Ansible",
+      "GitHub Actions", "GHCR", "Power BI", "Azure", "Grafana",
+      "Databricks", "D3", "Solidity", "Ollama", "OpenAI",
+      "Trivy", "Redis", "Docker",
+    ];
+    const bannedRe = new RegExp("\\b(" + banned.join("|") + ")\\b", "i");
+
+    // Check experience descriptions
+    for (const exp of experiences) {
+      for (const desc of exp.description) {
+        expect(desc, `experience ${exp.id} should not name tools: ${desc}`).not.toMatch(bannedRe);
+      }
+    }
+
+    // Check project prose fields (skip faenx which mentions Astro — the site itself)
+    for (const project of projects) {
+      if (project.id === "faenx") continue;
+      expect(project.description, `project ${project.id} description`).not.toMatch(bannedRe);
+      if (project.approach) expect(project.approach, `project ${project.id} approach`).not.toMatch(bannedRe);
+      if (project.problem) expect(project.problem, `project ${project.id} problem`).not.toMatch(bannedRe);
+      if (project.metaDescription) expect(project.metaDescription, `project ${project.id} metaDescription`).not.toMatch(bannedRe);
+      if (project.projectOutcomes) {
+        for (const outcome of project.projectOutcomes) {
+          expect(outcome, `project ${project.id} outcome`).not.toMatch(bannedRe);
+        }
+      }
+      if (project.diagram) {
+        expect(project.diagram, `project ${project.id} diagram`).not.toMatch(bannedRe);
+      }
+    }
+
+    // Check domain abilities and skills
     for (const domain of domains) {
-      expect(
-        domain.tools.some((t) => t.fullstack === true),
-        `domain ${domain.id} should have a fullstack delivery tool`
-      ).toBe(true);
+      for (const ability of domain.abilities) {
+        expect(ability, `domain ${domain.id} ability`).not.toMatch(bannedRe);
+      }
+      for (const skill of domain.skills) {
+        expect(skill, `domain ${domain.id} skill`).not.toMatch(bannedRe);
+      }
     }
   });
 
@@ -187,7 +228,7 @@ describe("portfolio data", () => {
   });
 
   it("domain-serving projects exist and have capability descriptions", () => {
-    const domainProjects = ["rusha", "tierraviva", "task-master"];
+    const domainProjects = ["rusha", "tierraviva"];
     for (const id of domainProjects) {
       const project = projects.find((p) => p.id === id) as Project | undefined;
       expect(project, `project ${id} should exist`).toBeDefined();

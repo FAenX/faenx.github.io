@@ -246,6 +246,13 @@
   font-size: var(--text-sm);
 }
 
+.projectArchLink {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .techChips {
   display: flex;
   flex-wrap: wrap;

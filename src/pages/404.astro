@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import styles from '../pages/SearchPages.module.css';
+---
+
+<Base
+  title="Page not found | Emmanuel K. Davidson"
+  description="The page you requested could not be found."
+  path="/404.html"
+>
+  <main>
+    <section class={styles.hero}>
+      <p class={styles.eyebrow}>404</p>
+      <h1 class={styles.title}>Page not found</h1>
+      <p class={styles.intro}>
+        The requested page does not exist. Use the links below to continue exploring the
+        portfolio.
+      </p>
+      <div class={styles.cta}>
+        <a class={`${styles.button} ${styles.buttonPrimary}`} href="/">Back home</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href="/#projects">Browse projects</a>
+      </div>
+    </section>
+  </main>
+</Base>

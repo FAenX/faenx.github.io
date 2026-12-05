@@ -33,7 +33,7 @@ jobs:
 
       - name: Install and Build
         run: |
-          npm ci
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Setup Pages

@@ -1,0 +1,221 @@
+---
+import { info, projects, domains, outcomes, publications, certifications } from '../data/data';
+import { personPage } from '../data/searchPages';
+import styles from '../components/HomeSections.module.css';
+
+const featuredProjects = projects.slice(0, 3);
+const domainCards = domains.map((domain, idx) => ({
+  ...domain,
+  index: idx + 1,
+  topAbilities: domain.abilities.slice(0, 3),
+  topSkills: domain.skills.slice(0, 5),
+}));
+const aboutSection = personPage.sections.find((s) => s.title === 'How I got here');
+const topCerts = certifications.filter((c) => c.title.includes('KCNA') || c.title.includes('AWS'));
+---
+
+<div class={styles.wrapper}>
+  <section class={`${styles.container} ${styles.hero}`} id="top">
+    <div class={styles.heroLayout}>
+      <div class={styles.heroText}>
+        <p class={styles.eyebrow}>{info.name}</p>
+        <h1 class={styles.heroTitle}>I build the internal platforms product teams ship on</h1>
+        <p class={styles.heroRole}>{info.title}</p>
+        <div class={styles.accentLine} />
+        <p class={styles.heroProof}>
+          I build and operate cloud-native platforms, data infrastructure, and agent systems,
+          cutting lead time from <strong>2 days to 25 minutes</strong> and increasing
+          deploy frequency from <strong>2/week to 8/day</strong>.
+        </p>
+        <p class={styles.heroAvailability}>
+          Open to platform engineering, data platform, and agent systems roles<br />
+          {info.location} (UTC+3)
+        </p>
+        <div class={styles.heroCerts}>
+          {topCerts.map((c) => (
+            <span class={styles.certText}>
+              {c.title.split(':')[0].split(' — ')[0]}
+              {c.credlyBadgeId && (
+                <a
+                  href={`https://www.credly.com/badges/${c.credlyBadgeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={styles.certVerifyLink}
+                >verify</a>
+              )}
+            </span>
+          ))}
+        </div>
+        <div class={styles.cta}>
+          <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>Email me</a>
+          <a class={`${styles.button} ${styles.buttonSecondary} ${styles.resumeBtn}`} href="/resume.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Resume
+          </a>
+          <a class={styles.textLink} href="#projects">View projects →</a>
+        </div>
+      </div>
+      <div class={styles.heroPhoto}>
+        <img src={info.image} alt="Emmanuel K. Davidson" width="240" height="240" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="projects">
+    <h2 class={styles.sectionTitle}>Selected projects</h2>
+    <p class={styles.sectionIntro}>
+      Production systems I have designed, built, and operated, from platform infrastructure
+      to data platforms and agent systems.
+    </p>
+    <div class={styles.projectsGrid}>
+      {featuredProjects.map((project) => (
+        <a class={styles.projectLink} href={`/projects/${project.id}/`}>
+          <article class={styles.card}>
+            <p class={styles.projectMeta}>
+              {project.category}{project.year ? ` · ${project.year}` : ''}
+            </p>
+            <h3 class={styles.projectTitle}>{project.title}</h3>
+            <p class={styles.projectBody}>{project.metaDescription ?? project.description}</p>
+            {project.diagram && (
+              <p class={styles.projectArchLink}>View architecture →</p>
+            )}
+          </article>
+        </a>
+      ))}
+    </div>
+    <div class={styles.viewAllRow}>
+      <a class={styles.viewAllLink} href="/emmanuel-davidson/#project-evidence">View all projects →</a>
+    </div>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="about">
+    <h2 class={styles.sectionTitle}>About</h2>
+    <div class={styles.aboutGrid}>
+      <div class={styles.aboutTextCol}>
+        <p class={styles.aboutText}>{personPage.intro}</p>
+        {aboutSection && (
+          <p class={`${styles.aboutText} ${styles.aboutHighlight}`}>{aboutSection.body}</p>
+        )}
+        <p>
+          <a class={styles.aboutLink} href="/emmanuel-davidson/">More about Emmanuel →</a>
+        </p>
+      </div>
+      <aside class={styles.aboutSidebar}>
+        <div class={styles.aboutFactCard}>
+          <h3 class={styles.aboutFactTitle}>Quick facts</h3>
+          <dl class={styles.factList}>
+            <div class={styles.factRow}>
+              <dt>Location</dt>
+              <dd>{info.location}</dd>
+            </div>
+            <div class={styles.factRow}>
+              <dt>Experience</dt>
+              <dd>{info.period}</dd>
+            </div>
+            <div class={styles.factRow}>
+              <dt>Certifications</dt>
+              <dd>{topCerts.map(c => c.title.split(':')[0].split(' — ')[0]).join(', ')}</dd>
+            </div>
+            <div class={styles.factRow}>
+              <dt>Domains</dt>
+              <dd>{domains.length} engineering domains</dd>
+            </div>
+            <div class={styles.factRow}>
+              <dt>Publications</dt>
+              <dd>{publications.length} technical articles</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="expertise">
+    <h2 class={styles.sectionTitle}>Domains of expertise</h2>
+    <p class={styles.sectionIntro}>Four domains with transferable engineering abilities and capability tags.</p>
+    <div class={styles.domainsList}>
+      {domainCards.map((domain) => (
+        <div class={styles.domainEntry}>
+          <h3 class={styles.domainLabel}>
+            <span class={styles.domainNumber}>{String(domain.index).padStart(2, '0')}</span>
+            {domain.label}
+          </h3>
+          <p class={styles.domainSummary}>{domain.summary}</p>
+          <ul class={styles.domainAbilities}>
+            {domain.topAbilities.map((ability) => <li>{ability}</li>)}
+          </ul>
+          <div class={styles.domainTools}>
+            {domain.topSkills.map((skill) => (
+              <span class={styles.chip}>{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="outcomes">
+    <h2 class={styles.sectionTitle}>What the work delivers</h2>
+    <p class={styles.sectionIntro}>Concrete outcomes from production systems I have designed, built, and operated.</p>
+    <table class={styles.outcomesTable}>
+      <thead>
+        <tr><th>Metric</th><th>Context</th></tr>
+      </thead>
+      <tbody>
+        {outcomes.map((outcome) => (
+          <tr class={outcome.dora ? styles.outcomeRowDora : undefined}>
+            <td class={styles.outcomeMetricCell}>{outcome.metric}</td>
+            <td class={styles.outcomeContextCell}>{outcome.context}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="publications">
+    <h2 class={styles.sectionTitle}>Publications</h2>
+    <p class={styles.sectionIntro}>Technical writing on Kubernetes, data engineering, agent systems, and API design.</p>
+    <ul class={styles.pubPlainList}>
+      {publications.map((pub) => (
+        <li class={styles.pubPlainItem}>
+          <a href={pub.url} target="_blank" rel="noopener noreferrer" class={styles.pubPlainLink}>{pub.title}</a>
+          <span class={styles.pubPlainDesc}> — {pub.description}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class={`${styles.container} ${styles.section}`} id="contact">
+    <h2 class={styles.sectionTitle}>Contact</h2>
+    <p class={styles.contactAvailability}>Currently open to platform engineering, data platform, and agent systems roles.</p>
+    <div class={styles.contactGrid}>
+      <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
+      <a class={styles.contactLink} href={info.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class={styles.contactLink} href={info.links.find((l) => l.name === 'GitHub')?.href} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class={styles.contactLink} href={info.medium} target="_blank" rel="noopener noreferrer">Medium</a>
+      <a class={`${styles.button} ${styles.buttonSecondary} ${styles.resumeBtn}`} href="/resume.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Resume
+      </a>
+    </div>
+  </section>
+
+  <footer class={`${styles.container} ${styles.footer}`}>
+    <p>{info.name} · {info.location} · Built with Astro</p>
+  </footer>
+
+  <button class={styles.scrollTop} id="scroll-top" aria-label="Scroll to top" style="display:none">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+</div>

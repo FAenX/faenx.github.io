@@ -1,0 +1,185 @@
+---
+import { personPage } from '../data/searchPages';
+import styles from '../components/SiteNav.module.css';
+
+const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: `/${personPage.slug}/`, label: personPage.navLabel },
+  { to: '/#projects', label: 'Projects' },
+  { to: '/#contact', label: 'Contact' },
+];
+
+const anchorLinks = navLinks.filter((l) => l.to.startsWith('/#'));
+const path = Astro.url.pathname;
+---
+
+<nav class={styles.nav} id="site-nav" aria-label="Primary">
+  <div class={styles.bar}>
+    <a class={styles.monogram} href="/" aria-label="Emmanuel K. Davidson — Home">EKD</a>
+    <div id="nav-links" class={styles.inner}>
+      {navLinks.map((link) => {
+        const isActive = link.to === '/'
+          ? path === '/' && !anchorLinks.some(l => l.to.slice(2) === 'projects')
+          : link.to.startsWith('/#')
+            ? false
+            : path === link.to;
+        return (
+          <a
+            class={`${styles.link} ${isActive ? styles.active : ''}`}
+            href={link.to}
+            aria-current={isActive ? 'page' : undefined}
+            data-nav-link={link.to}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </div>
+    <div class={styles.rightControls}>
+      <button
+        type="button"
+        class={styles.themeToggle}
+        id="theme-toggle"
+        aria-label="Switch to light mode"
+      >
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class={styles.toggle}
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Open menu"
+      >
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<script is:inline define:vars={{ openClass: styles.open, scrolledClass: styles.scrolled, activeClass: styles.active }}>
+  (function() {
+    var nav = document.getElementById('site-nav');
+    var toggle = document.getElementById('menu-toggle');
+    var links = document.getElementById('nav-links');
+    var themeToggle = document.getElementById('theme-toggle');
+    var iconSun = themeToggle.querySelector('.icon-sun');
+    var iconMoon = themeToggle.querySelector('.icon-moon');
+    var iconMenu = toggle.querySelector('.icon-menu');
+    var iconClose = toggle.querySelector('.icon-close');
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function updateThemeIcons() {
+      var dark = isDark();
+      iconSun.style.display = dark ? '' : 'none';
+      iconMoon.style.display = dark ? 'none' : '';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    updateThemeIcons();
+
+    themeToggle.addEventListener('click', function() {
+      var next = !isDark();
+      document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
+      localStorage.setItem('mode', next ? 'dark' : 'light');
+      updateThemeIcons();
+    });
+
+    toggle.addEventListener('click', function() {
+      var open = links.classList.toggle(openClass);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      iconMenu.style.display = open ? 'none' : '';
+      iconClose.style.display = open ? '' : 'none';
+    });
+
+    // Close menu on link click
+    links.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        links.classList.remove(openClass);
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        iconMenu.style.display = '';
+        iconClose.style.display = 'none';
+      });
+    });
+
+    // Scroll shadow
+    var scrolled = false;
+    window.addEventListener('scroll', function() {
+      var s = window.scrollY > 10;
+      if (s !== scrolled) {
+        scrolled = s;
+        nav.classList.toggle(scrolledClass, s);
+      }
+    }, { passive: true });
+
+    // Scroll-spy for Projects/Contact on homepage
+    var pathname = window.location.pathname;
+    if (pathname === '/') {
+      var navLinkEls = links.querySelectorAll('[data-nav-link]');
+      var sectionIds = ['projects', 'contact'];
+      var observer = new IntersectionObserver(function(entries) {
+        var visible = entries
+          .filter(function(e) { return e.isIntersecting; })
+          .sort(function(a, b) { return b.intersectionRatio - a.intersectionRatio; })[0];
+        if (visible && visible.target.id) {
+          navLinkEls.forEach(function(el) {
+            var isActive = el.getAttribute('data-nav-link') === '/#' + visible.target.id;
+            el.classList.toggle(activeClass, isActive);
+            if (isActive) el.setAttribute('aria-current', 'page');
+            else el.removeAttribute('aria-current');
+          });
+        }
+      }, { threshold: [0.3, 0.6], rootMargin: '-20% 0px -60% 0px' });
+
+      sectionIds.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    // Scroll to top button
+    var scrollTopBtn = document.getElementById('scroll-top');
+    if (scrollTopBtn) {
+      var showBtn = false;
+      window.addEventListener('scroll', function() {
+        var s = window.scrollY > 600;
+        if (s !== showBtn) {
+          showBtn = s;
+          scrollTopBtn.style.display = s ? '' : 'none';
+        }
+      }, { passive: true });
+      scrollTopBtn.addEventListener('click', function() {
+        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+    }
+  })();
+</script>

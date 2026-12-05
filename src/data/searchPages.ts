@@ -44,7 +44,7 @@ export const expertisePages: SearchPage[] = [
       {
         title: "Where I’ve built this",
         body:
-          "Rusha shows this approach clearly: a platform for designing, validating, deploying, and operating software on Kubernetes, with reusable delivery paths, environment isolation, and shared visibility into change.",
+          "Rusha shows this approach clearly: a platform at Rusha-Corp for designing, validating, deploying, and operating software on Kubernetes, with reusable delivery paths, environment isolation, and shared visibility into change. Task Master and an LLM gateway run as platform tenants.",
       },
     ],
     relatedProjectIds: ["rusha"],
@@ -63,7 +63,7 @@ export const expertisePages: SearchPage[] = [
     title: `Data Platforms | ${info.name}`,
     navLabel: "Data Platforms",
     description:
-      "Big data platform work by Emmanuel K. Davidson across AWS, EKS, Spark, Dremio, Airflow, and analytics infrastructure.",
+      "Big data platform work by Emmanuel K. Davidson across cloud-native analytics infrastructure, pipeline orchestration, and elastic scaling.",
     headline: "Data platforms that turn raw inputs into usable intelligence",
     intro:
       "I work on data platforms as the layer that carries analytics from ingestion to delivery. That means orchestration, compute, metadata, warehouse layers, observability, and scaling controls working together as one production system.",
@@ -73,8 +73,8 @@ export const expertisePages: SearchPage[] = [
         body:
           "The work spans ingest, transform, model, serve, observe, and scale. It connects orchestration, compute, metadata, and serving into one operating layer for analytical workloads.",
         bullets: [
-          "Spark on Kubernetes and EKS-based compute orchestration",
-          "Dremio, dbt, Delta Lake, metadata, and warehouse layers",
+          "Distributed compute on Kubernetes and cloud-managed infrastructure",
+          "Lakehouse storage, data modeling, metadata, and warehouse layers",
           "GitOps-managed infrastructure on AWS",
           "Cost, performance, and reliability tuning for analytics systems",
         ],
@@ -89,9 +89,9 @@ export const expertisePages: SearchPage[] = [
     keywords: [
       "data platform engineer",
       "big data platform",
-      "spark on kubernetes",
-      "dremio",
-      "airflow on eks",
+      "lakehouse architecture",
+      "elastic query scaling",
+      "pipeline orchestration",
       "analytics infrastructure",
     ],
   },
@@ -101,7 +101,7 @@ export const expertisePages: SearchPage[] = [
     title: `Agent Systems | ${info.name}`,
     navLabel: "Agent Systems",
     description:
-      "Agent systems work by Emmanuel K. Davidson across agentic frameworks, Kubernetes delivery, approval workflows, and operational AI.",
+      "Agent systems work by Emmanuel K. Davidson across multi-agent orchestration, model gateways, approval workflows, and operational AI.",
     headline: "Agent systems built for real operations",
     intro:
       "I build agent systems as production infrastructure that can be deployed, observed, governed, and improved over time. The work spans multi-agent orchestration, model gateways, runtime packaging, control surfaces, approval paths, observability, and domain-specific workflows.",
@@ -111,16 +111,16 @@ export const expertisePages: SearchPage[] = [
         body:
           "Agent systems need orchestration, runtime control, approvals, tool access, and observability around behavior in production. The work covers the stack needed to make automation safe, visible, portable, and useful in real operations.",
         bullets: [
-          "Agent workflows deployed on Kubernetes and other production infrastructure environments",
+          "Agent workflows deployed on production infrastructure",
           "Multi-agent orchestration, specialist routing, and domain-specific research agents",
-          "OpenAI-compatible and Ollama-facing gateway layers, plus runtime control surfaces",
+          "Model gateway layers with OpenAI-compatible and self-hosted interfaces",
           "Observability, approval loops, health checks, and outcome tracking",
         ],
       },
       {
         title: "Where I’ve built this",
         body:
-          "Rusha-Corp and TierraViva work includes self-registering multi-agent systems, GitOps-backed agent configuration, proxy and gateway infrastructure, biodiversity navigation profiles, deep research agents, and analytical assistants grounded in live data products.",
+          "TierraViva work includes multi-agent orchestration with specialist routing, human-in-the-loop approvals, and a compatible model gateway interface. Rusha-Corp hosts a model gateway as an adoption test tenant on the Rusha platform.",
       },
     ],
     relatedProjectIds: ["tierraviva"],
@@ -181,7 +181,7 @@ export const personPage = {
     "Platform engineer and architect building production systems across platform infrastructure, data platforms, and agent operations.",
   headline: `${info.name}`,
   intro:
-      "I'm Emmanuel. I build and operate cloud-native platforms, data infrastructure, and AI-enabled automation across four domains: platform engineering, data platforms, agent systems, and applied analytics. I work end to end: architecture, backend, frontend, and DevOps.",
+      "I'm Emmanuel. I build the internal platforms that product teams ship on. My work covers platform engineering, data platforms, agent systems, and applied analytics. I work end to end: architecture, backend, frontend, and DevOps.",
   sections: [
     {
       title: "How I got here",
@@ -191,7 +191,7 @@ export const personPage = {
     {
       title: "What I build now",
       body:
-        "My current work spans TierraViva AI as a biodiversity intelligence platform with built-in agent systems at One World Analytics, Rusha as a personal multi-tenant deployment platform, Task Master as a personal governance automation project, and applied analytics products that put live data in front of operators and decision-makers.",
+        "My current work spans TierraViva AI as a biodiversity intelligence platform with built-in agent systems at One World Analytics, Rusha as a multi-tenant deployment platform at Rusha-Corp with Task Master running as a platform tenant, and applied analytics products that put live data in front of operators and decision-makers.",
     },
     {
       title: "What I bring to a team",
@@ -213,7 +213,7 @@ export const personPage = {
       bullets: [
         "Multi-tenancy is a platform boundary, not an afterthought: isolate early, share deliberately, and make every tenant's blast radius visible",
         "GitOps is the operating model, not just the deploy step: infrastructure, data, and agent configuration all live in Git with drift detection",
-        "Autoscaling decisions trade cost for performance explicitly — use KEDA with custom metrics so the scaling signal reflects the real workload, not a proxy",
+        "Autoscaling decisions trade cost for performance explicitly — scale on workload metrics so the scaling signal reflects the real load, not a proxy",
         "Observability is built into the platform, not bolted on: traces, metrics, and logs are available from the first deployment, not added after an incident",
         "Agent systems need governance before capability: approval paths, RBAC, and audit trails are designed first, then the agent's tools are layered on",
         "Cost-awareness is an engineering discipline: measure unit economics per workload, right-size continuously, and make cost visible to the team that owns the workload",
@@ -230,7 +230,7 @@ export const personPage = {
       body: experiences.map((exp) => `${exp.label}: ${exp.title} (${exp.date})`).join(" · "),
     },
   ],
-  relatedProjectIds: ["rusha", "tierraviva", "task-master"],
+  relatedProjectIds: ["rusha", "tierraviva"],
   keywords: [
     "Emmanuel Davidson",
     "platform engineering",
@@ -255,23 +255,23 @@ export const crawlProjects = projects.map((project) => ({
 }));
 
 /**
- * Consolidated "Domains & Tools" card data for the Person page. Lists all 4
- * canonical domains with a one-line summary and the enriched tool chips
- * ("Tool — role"), and links out to each expertise page. Built from the
+ * Consolidated "Domains & Skills" card data for the Person page. Lists all 4
+ * canonical domains with a one-line summary and capability chips,
+ * and links out to each expertise page. Built from the
  * canonical `domains[]` source of truth so it never drifts from the
  * expertise pages or SeoShell.
  */
-export const domainsAndToolsCard = {
+export const domainsAndSkillsCard = {
   title: "Domains & Abilities",
   intro:
-    "My work breaks down into four domains of expertise. Each domain has transferable engineering abilities and a curated set of tools with specific roles.",
+    "My work breaks down into four domains of expertise. Each domain has transferable engineering abilities and a curated set of capability tags.",
   entries: domains.map((domain) => ({
     domainId: domain.id,
     domainLabel: domain.label,
     domainSummary: domain.summary,
     abilities: domain.abilities,
     expertiseSlug: domain.slug,
-    tools: domain.tools,
+    skills: domain.skills,
   })),
 };
 

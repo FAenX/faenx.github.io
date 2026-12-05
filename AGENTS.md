@@ -1,0 +1,126 @@
+# Emmanuel K. Davidson — Portfolio Site
+
+This repo is the personal portfolio of Emmanuel K. Davidson, deployed at https://faenx.github.io. It is built with Astro (no client-side JavaScript), generates AI-agent-friendly markdown copies of every page, and deploys to GitHub Pages via CI.
+
+## Working on this repo
+
+### Commands
+
+```bash
+npm run dev      # local dev server
+npm run build    # builds static site to build/
+npm run check    # astro check (TypeScript + Astro type checking)
+npm run test     # vitest unit tests
+npm run preview  # preview the built site
+```
+
+### Project layout
+
+```
+src/
+  data/
+    data.ts          # content source of truth: identity, experience, projects, domains, publications, certifications
+    searchPages.ts   # person page content, expertise pages, static route list
+    markdownGen.ts   # generates .md copies, llms.txt, llms-full.txt from the same data
+  layouts/
+    Base.astro       # HTML head, SEO meta, JSON-LD, theme script, GA, markdown alternate links
+  components/
+    SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy
+    HomeSections.astro  # homepage sections (hero, projects, about, domains, outcomes, publications, contact)
+  pages/
+    index.astro              # home page
+    emmanuel-davidson/index.astro  # about / person page
+    projects/[id].astro      # project detail pages
+    404.astro                # not found
+    index.md.ts              # home page markdown copy endpoint
+    emmanuel-davidson.md.ts  # person page markdown copy endpoint
+    projects/[id].md.ts      # project page markdown copy endpoints
+    llms.txt.ts              # llms.txt (llmstxt.org format)
+    llms-full.txt.ts         # all pages in one file
+    ai.txt.ts                # AI crawler policy
+  styles/
+    variables.css   # design tokens (earth/ochre palette, light/dark themes)
+    reset.css       # CSS reset
+    fonts.css       # ChivoMono font-face declarations
+public/
+  robots.txt, manifest.json, resume.pdf, logo.svg, logo.png, favicon.ico, BingSiteAuth.xml
+docs/
+  writing.md                         # writing guide: how to write without the AI sound
+  anti_ai_website_design_directive.md # design directive for the site
+build/                               # build output (gitignored)
+```
+
+### Content source of truth
+
+All content lives in `src/data/data.ts`. The page components, the markdown copies, and the llms.txt files all import from this file, so they cannot drift from each other. To change any text on the site, edit `data.ts` or `searchPages.ts`.
+
+### Guides to follow
+
+- `docs/writing.md` — the writing guide for all copy. Specifics over filler. No contrast framing. No inflated significance. No em-dash domain descriptions. Vary sentence length. Name things directly.
+- `docs/anti_ai_website_design_directive.md` — the design directive. Earth/ochre palette. Dark bg #0f1412, accent #d9a441. Light bg #f6f4ef, accent #8a5a12. Single main and h1 per page. Dense, scannable layout.
+
+### Rules
+
+- Never invent claims, metrics, or experiences that are not in `data.ts` or confirmed by the owner.
+- The following metrics were removed because they are unconfirmed: "78% self-service adoption within 6 months", "25+ services", "3 environments in 6 months", "P95 latency target". Do not add them back without explicit confirmation.
+- Never read, print, or expose `cv/job_site_credentials.md`. It contains sensitive data.
+- The site ships zero JavaScript. All interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by a single inline script in SiteNav.astro. Do not add client-side frameworks.
+- CSS Modules are used for component styles. The existing `.module.css` files are reused unchanged by the Astro components. Do not rewrite them unless a style is actually broken.
+- Describe skills, not tools. Tool names appear only in the CV Technologies line and the LinkedIn skills list. Kubernetes and AWS may appear as platform context. Publication titles and certification names are proper names, not tool claims.
+
+## Evidence sources
+
+Every claim on this site and in the CV is traceable to one of these sources:
+
+| Source | What it backs |
+|---|---|
+| [FAenX](https://github.com/FAenX) — personal GitHub account, [profile README](https://github.com/FAenX/FAenX), [faenx.github.io](https://github.com/FAenX/faenx.github.io), [rusha-ui](https://github.com/FAenX/rusha-ui), early `rusha_*` repos | Personal work and Rusha's early history |
+| [Rusha-Corp](https://github.com/Rusha-Corp) — [starters](https://github.com/Rusha-Corp/starters), [base-image-react](https://github.com/Rusha-Corp/base-image-react), [base-image-python](https://github.com/Rusha-Corp/base-image-python), [dremio-keda-exporter](https://github.com/Rusha-Corp/dremio-keda-exporter) (archived), [rusha_spark](https://github.com/Rusha-Corp/rusha_spark), [rusha_airflow](https://github.com/Rusha-Corp/rusha_airflow), [rusha_hive_metastore](https://github.com/Rusha-Corp/rusha_hive_metastore), [contract-engineering-skills](https://github.com/Rusha-Corp/contract-engineering-skills), [task-master](https://github.com/Rusha-Corp/task-master) | Rusha platform: golden-path templates, base images, KEDA exporter, data stack infrastructure, contract-driven engineering protocol, Task Master |
+| [tierravivaai](https://github.com/tierravivaai) — [cali-fund-allocation-model](https://github.com/tierravivaai/cali-fund-allocation-model), [inverted-un-scale](https://github.com/tierravivaai/inverted-un-scale), [gbif_occurrence_source](https://github.com/tierravivaai/gbif_occurrence_source), [linguistic_diversity](https://github.com/tierravivaai/linguistic_diversity) | TierraViva / One World Analytics work: biodiversity data, Cali Fund allocation model, GBIF integration, linguistic diversity mapping |
+| [Rusha-CLients](https://github.com/Rusha-CLients) — [llm-gateway](https://github.com/Rusha-CLients/llm-gateway) | Rusha adoption test tenant (LLM gateway Go service) |
+| [Medium](https://medium.com/@emmanueldavidson) — 8+ technical articles | Publications |
+| [Credly KCNA badge](https://www.credly.com/badges/8c88fa2d-8bb9-4a6b-861e-0851f62cf0d7) (cert ID LF-urra1y7iek, expires May 2028) | KCNA certification |
+| [LinkedIn](https://linkedin.com/in/emmanuel-davidson) | Professional profile |
+
+## Project to evidence map
+
+| Project | Owner | Evidence |
+|---|---|---|
+| [Rusha](https://github.com/Rusha-Corp) | Rusha-Corp (founder) | Rusha-Corp org (starters, base images, dremio-keda-exporter, rusha_spark, rusha_airflow, rusha_hive_metastore, contract-engineering-skills), FAenX/rusha-ui (early history) |
+| [TierraViva AI](https://github.com/tierravivaai) | One World Analytics | tierravivaai org (allocation models, gbif_occurrence_source, linguistic_diversity, inverted-un-scale) |
+| Task Master | Rusha-Corp (folded into Rusha) | Deployed as a Rusha platform tenant. Work-packet tracker for the contract-engineering protocol (Rusha-Corp/contract-engineering-skills). Not publicly verifiable as a standalone repo. |
+| [faenx.github.io](https://github.com/FAenX/faenx.github.io) | Personal | This repo |
+| Dremio KEDA Exporter | Rusha-Corp | [Rusha-Corp/dremio-keda-exporter](https://github.com/Rusha-Corp/dremio-keda-exporter) (archived) |
+
+## Decision trail
+
+Content and design decisions are recorded in the contract-engineering store at `~/.contract-engineering` using the phased-engineering-execution protocol (Rusha-Corp/contract-engineering-skills v3.1.0). Each decision has a `DEC` ID, a spec filename, and a commit SHA.
+
+### Key decisions
+
+| Decision | Spec | Commit | Why |
+|---|---|---|---|
+| Rusha is a personal project, not attributed to One World Analytics | `2026-11-29-restructure-about-fix-project-ownership-across-all-profiles.md` | `c728b4b` | Corrected project ownership confusion across profiles |
+| Title is "Platform Engineer & Architect" | `2026-12-05-apply-anti-generic-design-directive-to-faenx-github.md` | `ab9a5eb` | User chose this title during the anti-generic design directive phase |
+| Unconfirmed metrics removed (78% adoption, 25+ services, 3 environments, P95 target) | `2026-11-28-faenx-portfolio-factuality-fixes-dead-weight-trimming-analytics-and-abilities-re.md` | `ab9a5eb` | Metrics could not be verified against evidence; removed until confirmed |
+| Route-based SSG for SEO and AI search | `2026-07-21-migrate-portfolio-to-route-based-ssg-for-seo-and-ai-search.md` | (2026-07-21) | Prerendered HTML for all routes so crawlers and AI agents get real content |
+| Anti-generic design directive applied (earth/ochre palette, dense layout) | `2026-12-05-apply-anti-generic-design-directive-to-faenx-github.md` | `ab9a5eb` | Make the site look like a person made it, not a template |
+| Migrate from React/Vite SPA to Astro | `2026-12-05-astro-migration-ai-markdown-surfaces-cv-linkedin-rewrite-agents-md-provenance.md` | (this commit) | Less JavaScript, better for search engines and SEO, AI-agent-friendly markdown |
+| Expand TierraViva (6 capability areas), Rusha → Rusha-Corp, fold Task Master, generalize Jitu | `2026-12-05-expand-tierraviva-and-rusha-fold-task-master-generalize-jitu-surface-diagrams.md` | (this commit) | TierraViva and Rusha are the two flagship projects; Task Master is a Rusha tenant; Jitu work is private client AWS data-quality |
+| Skills over tools: remove tool names from site, CV prose, and LinkedIn | `2026-12-05-skills-over-tools-remove-tool-names-from-site-cv-and-linkedin.md` | (this commit) | Describe capabilities, not product names; tool keywords live only in the CV Technologies line and LinkedIn skills list |
+
+### Engineering evidence (Rusha packet families)
+
+The Rusha platform engineering work is documented in work packets under the contract-engineering protocol. These are referenced by ID only; the full packets live in the private CE store.
+
+| Packet family | What it covers |
+|---|---|
+| RUSHA-PLATFORM-023 | Platform-wide production readiness: build/deploy separation, DAG engine, per-service lanes |
+| RUSHA-IDP-014 | Identity platform: Keycloak user storage SPI, enterprise SSO, domain routing |
+| RUSHA-PIPELINE-002 | CI/build pipeline: GitHub Actions, per-service streaming, quality gates |
+| LLMGW-003 | LLM gateway: model routing, pricing, deployment |
+| CENG-T0xx | Contract engineering protocol tasks: tooling, validation, release management |
+
+## Deployment
+
+The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. The build output is `build/`. Deploys happen only through the GitHub Actions workflow; there is no manual deploy script.

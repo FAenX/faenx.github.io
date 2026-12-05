@@ -45,7 +45,6 @@ You are a factuality checker for Emmanuel K. Davidson's professional profiles. Y
 ### 4. DORA Metrics Consistency
 - Deployment frequency: 2/week → 8/day
 - Lead time: 2 days → 25 minutes
-- Self-service adoption: 78% within 6 months
 - Cost reduction: 60–80% networking cost reduction
 - All four metrics must be consistent wherever they appear
 
@@ -90,7 +89,6 @@ Experience descriptions must NOT contain:
 ### 10. No Unsupported Claims
 - Any claim not traceable to the CV, GitHub repos, or Medium articles should be flagged
 - "7+ years experience" — verifiable from dates (2019-2026 = 7 years)
-- "25+ services" — verifiable from CV scale description
 - "26+ starter templates" — verifiable from Rusha-Corp repos
 
 ## Output Format

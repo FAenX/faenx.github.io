@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import { crawlProjects, personPage, domainsAndSkillsCard } from '../../data/searchPages';
+import { info, experiences, certifications, education } from '../../data/data';
+import styles from '../../pages/SearchPages.module.css';
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: personPage.title,
+  description: personPage.description,
+  url: `https://faenx.github.io/${personPage.slug}/`,
+  mainEntity: {
+    "@type": "Person",
+    name: info.name,
+    alternateName: "Emmanuel Davidson",
+    email: info.email,
+    jobTitle: info.title,
+    sameAs: info.links.map((link) => link.href),
+    knowsAbout: [
+      "platform engineering", "kubernetes", "gitops", "data platforms",
+      "agent systems", "applied analytics", "cloud architecture", "observability",
+    ],
+  },
+};
+
+const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds.includes(p.id));
+---
+
+<Base
+  title={personPage.title}
+  description={personPage.description}
+  path={`/${personPage.slug}/`}
+  keywords={personPage.keywords}
+  jsonLd={personSchema}
+  markdownUrl="/emmanuel-davidson.md"
+>
+  <main>
+    <section class={styles.hero}>
+      <p class={styles.eyebrow}>Emmanuel Davidson</p>
+      <h1 class={styles.title}>{personPage.headline}</h1>
+      <p class={styles.intro}>{personPage.intro}</p>
+      <div class={styles.cta}>
+        <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href="/#projects">View projects</a>
+      </div>
+    </section>
+
+    <section class={`${styles.section} ${styles.grid}`}>
+      {personPage.sections.map((section) => (
+        <article class={styles.card}>
+          <h2 class={styles.sectionTitle}>{section.title}</h2>
+          <p class={styles.body}>{section.body}</p>
+          {section.bullets && (
+            <ul class={styles.list}>
+              {section.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section class={styles.section}>
+      <h2 class={styles.sectionTitle}>Domains & Abilities</h2>
+      <p class={styles.body}>
+        My work breaks down into four domains of expertise. Each domain has transferable
+        engineering abilities and a curated set of capability tags.
+      </p>
+      <ul class={styles.domainSummaryList}>
+        {domainsAndSkillsCard.entries.map((entry) => (
+          <li class={styles.domainSummaryItem}>
+            <strong>{entry.domainLabel}.</strong> {entry.domainSummary}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a class={styles.aboutLink} href="/#expertise">See all domains and skills →</a>
+      </p>
+    </section>
+
+    <section class={styles.section} id="project-evidence">
+      <h2 class={styles.sectionTitle}>Project evidence</h2>
+    </section>
+
+    <section class={styles.projectsGrid}>
+      {relatedProjects.map((project) => (
+        <a class={styles.projectLink} href={`/projects/${project.id}/`}>
+          <article class={styles.card}>
+            <p class={styles.projectMeta}>{project.category}</p>
+            <h3 class={styles.projectTitle}>{project.title}</h3>
+            <p class={styles.projectBody}>{project.description}</p>
+          </article>
+        </a>
+      ))}
+    </section>
+
+    <section class={`${styles.section} ${styles.grid}`}>
+      {experiences.map((exp) => (
+        <article class={styles.card}>
+          <h2 class={styles.sectionTitle}>{exp.label}</h2>
+          <p class={styles.expTitle}>{exp.title}</p>
+          <p class={styles.expDate}>{exp.date}</p>
+          <ul class={styles.list}>
+            {exp.description.map((d) => <li>{d}</li>)}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section class={styles.section}>
+      <h2 class={styles.sectionTitle}>Certifications</h2>
+      <ul class={styles.certList}>
+        {certifications.map((c) => (
+          <li class={styles.certItem}>
+            <p class={styles.certTitle}>{c.title}</p>
+            <p class={styles.certMeta}>{c.issuer} · {c.date}{c.expires ? ` · Expires ${c.expires}` : ''}</p>
+            <p class={styles.body}>{c.description}</p>
+            {c.credlyBadgeId && (
+              <a href={`https://www.credly.com/badges/${c.credlyBadgeId}`} target="_blank" rel="noopener noreferrer" class={styles.certVerify}>
+                Verify on Credly →
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={styles.section}>
+      <h2 class={styles.sectionTitle}>Education</h2>
+      <ul class={styles.certList}>
+        {education.map((e) => (
+          <li class={styles.certItem}>
+            <p class={styles.certTitle}>{e.label}</p>
+            <p class={styles.certMeta}>{e.date}</p>
+            <p class={styles.body}>{e.description}</p>
+            {e.highlights && e.highlights.length > 0 && (
+              <ul class={styles.list}>
+                {e.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={`${styles.section} ${styles.contactBlock}`}>
+      <h2 class={styles.sectionTitle}>Contact</h2>
+      <p class={styles.body}>Open to platform engineering, data platform, and agent systems roles.</p>
+      <div class={styles.cta}>
+        <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href={info.links.find((l) => l.name === 'GitHub')?.href} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+
+    <footer class={styles.footer}>
+      <p>{info.name} · {info.location} · Built with Astro</p>
+    </footer>
+  </main>
+</Base>
