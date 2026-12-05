@@ -11,10 +11,9 @@ import {
 } from "./data";
 
 describe("portfolio data", () => {
-  it("identity is Emmanuel K. Davidson, Platform Engineering Leader", () => {
+  it("identity is Emmanuel K. Davidson, Platform Engineer & Architect", () => {
     expect(info.name).toBe("Emmanuel K. Davidson");
-    expect(info.title).toContain("Platform Engineering Leader");
-    expect(info.title).toContain("Cloud & Data Architect");
+    expect(info.title).toBe("Platform Engineer & Architect");
     expect(info.email).toBe("kipronofb@gmail.com");
   });
 

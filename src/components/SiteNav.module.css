@@ -2,7 +2,6 @@
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  backdrop-filter: blur(18px);
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-border);
   transition: box-shadow var(--transition-base);
@@ -85,8 +84,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
@@ -115,8 +114,8 @@
   }
 
   .themeToggle {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 
   .toggle {
@@ -146,13 +145,15 @@
     gap: 0;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.25s ease, padding 0.25s ease;
+    visibility: hidden;
+    transition: max-height 0.25s ease, padding 0.25s ease, visibility 0.25s ease;
     order: 3;
   }
 
   .inner.open {
     max-height: 440px;
     padding: 8px 0 16px;
+    visibility: visible;
   }
 
   .link {

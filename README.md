@@ -53,7 +53,7 @@ CI runs via `.github/workflows/deploy.yml` — on every push to `main`, it build
 
 ```
 src/
-  components/     Shared components (SiteNav, SeoShell, icons, BigNumberSections)
+  components/     Shared components (SiteNav, HomeSections, icons)
   data/           Content source of truth (data.ts, searchPages.ts)
   pages/          Route page components
   seo/            PageMeta and JsonLd helpers

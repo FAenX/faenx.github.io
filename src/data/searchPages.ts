@@ -142,7 +142,7 @@ export const expertisePages: SearchPage[] = [
       "Applied analytics work by Emmanuel K. Davidson across dashboards, text-to-SQL assistants, reporting systems, and decision support surfaces.",
     headline: "Analytics surfaces built for real decisions",
     intro:
-      "The last mile matters. I build interfaces and product surfaces that turn reliable infrastructure, data, and AI capability into reporting, exploration, charting, and decision support for real users.",
+      "I build interfaces and product surfaces that turn reliable infrastructure, data, and AI capability into reporting, exploration, charting, and decision support for real users.",
     sections: [
       {
         title: "What the work covers",
@@ -175,13 +175,13 @@ export const expertisePages: SearchPage[] = [
 
 export const personPage = {
   slug: "emmanuel-davidson",
-  title: `${info.name} | Platform Engineering Leader`,
-  navLabel: "Emmanuel",
+  title: `${info.name} | Platform Engineer & Architect`,
+  navLabel: "About",
   description:
-    "Platform engineering leader and cloud architect building production systems across platform infrastructure, data platforms, and agent operations.",
+    "Platform engineer and architect building production systems across platform infrastructure, data platforms, and agent operations.",
   headline: `${info.name}`,
   intro:
-      "I'm Emmanuel. I build and operate cloud-native platforms, data infrastructure, and AI-enabled automation across four domains: platform engineering, data platforms, agent systems, and applied analytics. I work end to end: architecture, backend, frontend, DevOps, and the operational discipline that keeps it all running.",
+      "I'm Emmanuel. I build and operate cloud-native platforms, data infrastructure, and AI-enabled automation across four domains: platform engineering, data platforms, agent systems, and applied analytics. I work end to end: architecture, backend, frontend, and DevOps.",
   sections: [
     {
       title: "How I got here",
@@ -264,7 +264,7 @@ export const crawlProjects = projects.map((project) => ({
 export const domainsAndToolsCard = {
   title: "Domains & Abilities",
   intro:
-    "My work breaks down into four domains of expertise. Each domain has transferable engineering abilities and a curated set of tools with specific roles. Fullstack application engineering shows up inside every domain as the delivery vehicle for the UIs, dashboards, and APIs that domain depends on.",
+    "My work breaks down into four domains of expertise. Each domain has transferable engineering abilities and a curated set of tools with specific roles.",
   entries: domains.map((domain) => ({
     domainId: domain.id,
     domainLabel: domain.label,

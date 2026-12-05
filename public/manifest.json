@@ -1,7 +1,7 @@
 {
   "short_name": "Emmanuel Davidson",
   "name": "Emmanuel K. Davidson | Platform Engineering, Data Platforms, Agent Systems",
-  "description": "Portfolio of Emmanuel K. Davidson, a Platform Engineering Leader and Cloud & Data Architect working across Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics.",
+  "description": "Portfolio of Emmanuel K. Davidson, a Platform Engineer & Architect working across Platform Engineering, Data Platform Engineering, Agent Systems, and Applied Analytics.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -17,8 +17,8 @@
   ],
   "start_url": "/?source=pwa",
   "display": "standalone",
-  "theme_color": "#0a192f",
-  "background_color": "#0a192f",
+  "theme_color": "#0f1412",
+  "background_color": "#0f1412",
   "orientation": "portrait",
   "categories": ["business", "portfolio", "productivity", "technology", "cloud computing", "software development"],
   "lang": "en-US",

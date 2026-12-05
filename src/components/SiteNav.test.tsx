@@ -21,10 +21,10 @@ test('marks the Home link active at /', () => {
   expect(projectsLink).not.toHaveAttribute('aria-current');
 });
 
-test('marks the Emmanuel link active at /emmanuel-davidson/', () => {
+test('marks the About link active at /emmanuel-davidson/', () => {
   renderAt('/emmanuel-davidson/');
-  const emmanuelLink = screen.getByText('Emmanuel').closest('a');
-  expect(emmanuelLink).toHaveAttribute('aria-current', 'page');
+  const aboutLink = screen.getByText('About').closest('a');
+  expect(aboutLink).toHaveAttribute('aria-current', 'page');
   const homeLink = screen.getByText('Home').closest('a');
   expect(homeLink).not.toHaveAttribute('aria-current');
 });
@@ -38,7 +38,7 @@ test('renders a hamburger toggle button with menu aria-label', () => {
 
 test('renders 4 nav links with monogram', () => {
   renderAt('/');
-  const labels = ['Home', 'Emmanuel', 'Projects', 'Contact'];
+  const labels = ['Home', 'About', 'Projects', 'Contact'];
   for (const label of labels) {
     expect(screen.getByText(label)).toBeTruthy();
   }

@@ -129,6 +129,46 @@
   margin-bottom: var(--space-6);
 }
 
+.diagram {
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-4);
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.outcomeList {
+  margin: var(--space-2) 0 var(--space-6);
+  padding-left: 20px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  list-style: disc;
+}
+.nextSteps {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.nextStepsTitle {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.nextStepsText {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.nextStepsActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
 @media (max-width: 768px) {
   .main {
     padding: var(--space-8) var(--space-4);

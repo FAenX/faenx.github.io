@@ -1,7 +1,7 @@
 import styles from './ProjectDetail.module.css';
 import { useParams, useNavigate } from "react-router";
 import { ArrowBackIcon, GitHubIcon, LaunchIcon } from "../components/icons";
-import { projects } from "../data/data";
+import { projects, info } from "../data/data";
 import PageMeta from "../seo/PageMeta";
 import JsonLd from "../seo/JsonLd";
 import SiteNav from "../components/SiteNav";
@@ -40,6 +40,8 @@ export default function ProjectDetail() {
 
   const projectPath = `/projects/${project.id}/`;
   const metaDesc = project.metaDescription ?? project.description;
+  const isLivePlatform = project.id === "tierraviva" || project.id === "rusha";
+  const liveLabel = isLivePlatform ? "Visit platform" : "Live Demo";
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -78,6 +80,48 @@ export default function ProjectDetail() {
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}>{project.description}</p>
 
+            {project.problem && (
+              <>
+                <h2 className={styles.sectionTitle}>Problem</h2>
+                <p className={styles.description}>{project.problem}</p>
+              </>
+            )}
+
+            {project.role && (
+              <>
+                <h2 className={styles.sectionTitle}>Role</h2>
+                <p className={styles.description}>{project.role}</p>
+              </>
+            )}
+
+            {project.approach && (
+              <>
+                <h2 className={styles.sectionTitle}>Approach</h2>
+                <p className={styles.description}>{project.approach}</p>
+              </>
+            )}
+
+            {project.diagram && (
+              <>
+                <h2 className={styles.sectionTitle}>Architecture</h2>
+                <div
+                  className={styles.diagram}
+                  dangerouslySetInnerHTML={{ __html: project.diagram }}
+                />
+              </>
+            )}
+
+            {project.projectOutcomes && project.projectOutcomes.length > 0 && (
+              <>
+                <h2 className={styles.sectionTitle}>Outcomes</h2>
+                <ul className={styles.outcomeList}>
+                  {project.projectOutcomes.map((outcome, i) => (
+                    <li key={i}>{outcome}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
             {project.technologies.length > 0 && (
               <>
                 <h2 className={styles.sectionTitle}>Technologies</h2>
@@ -107,9 +151,24 @@ export default function ProjectDetail() {
                   rel="noopener noreferrer"
                   className={`${styles.button} ${styles.buttonPrimary}`}
                 >
-                  <LaunchIcon size={18} /> Live Demo
+                  <LaunchIcon size={18} /> {liveLabel}
                 </a>
               )}
+            </div>
+          </div>
+
+          <div className={styles.nextSteps}>
+            <h2 className={styles.nextStepsTitle}>Want to talk?</h2>
+            <p className={styles.nextStepsText}>
+              I'm open to platform engineering, data platform, and agent systems roles.
+            </p>
+            <div className={styles.nextStepsActions}>
+              <a className={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>
+                {info.email}
+              </a>
+              <a className={`${styles.button} ${styles.buttonOutline}`} href="/#projects">
+                More projects
+              </a>
             </div>
           </div>
         </div>

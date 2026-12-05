@@ -38,5 +38,4 @@
   font-display: swap;
 }
 
-/* Inter is not self-hosted yet; falling back to system sans stack. */
-/* Add @font-face declarations here if Inter files are added to src/assets/fonts/Inter/. */
+/* Body text uses the system sans-serif stack via --font-sans in variables.css. */

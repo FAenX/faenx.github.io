@@ -1,5 +1,4 @@
 import './App.css';
-import SeoShell from './components/SeoShell';
 import HomeSections from './components/HomeSections';
 import SiteNav from './components/SiteNav';
 import PageMeta from './seo/PageMeta';
@@ -9,8 +8,8 @@ function App() {
   return (
     <>
       <PageMeta
-        title="Emmanuel K. Davidson | Platform Engineering Leader"
-        description="Platform engineering leader specializing in Kubernetes, GitOps, data platforms, and agent systems. KCNA and AWS Solutions Architect Associate."
+        title="Emmanuel K. Davidson | Platform Engineer & Architect"
+        description="Platform engineer and architect specializing in Kubernetes, GitOps, data platforms, and agent systems. KCNA and AWS Solutions Architect Associate."
         path="/"
         keywords={[
           "Emmanuel Davidson",
@@ -28,12 +27,13 @@ function App() {
           name: "Emmanuel K. Davidson",
           url: "https://faenx.github.io/",
           description:
-            "Portfolio of Emmanuel K. Davidson, a platform engineering leader and cloud architect working across platform systems, data platforms, and agent operations.",
+            "Portfolio of Emmanuel K. Davidson, a platform engineer and architect working across platform systems, data platforms, and agent operations.",
         }}
       />
       <SiteNav />
-      <HomeSections />
-      <SeoShell />
+      <main>
+        <HomeSections />
+      </main>
     </>
   );
 }

@@ -1,29 +1,29 @@
 :root {
-  /* Backgrounds */
-  --bg: #0a192f;
-  --bg-alt: #112240;
-  --bg-elevated: #1d3557;
-  --surface: rgba(17, 34, 64, 0.85);
+  /* Backgrounds — earth: deep green-black */
+  --bg: #0f1412;
+  --bg-alt: #161d1a;
+  --bg-elevated: #1e2723;
+  --surface: rgba(22, 29, 26, 0.85);
 
   /* Text */
-  --text: #e6f1ff;
-  --text-muted: #a8b2d1;
-  --text-dim: #8892b0;
+  --text: #e8ece9;
+  --text-muted: #a9b4ae;
+  --text-dim: #7d8a83;
 
-  /* Accent */
-  --accent: #64ffda;
-  --accent-dark: #00bfa5;
-  --accent-glow: rgba(100, 255, 218, 0.25);
+  /* Accent — ochre */
+  --accent: #d9a441;
+  --accent-dark: #b8862e;
+  --accent-glow: rgba(217, 164, 65, 0.22);
 
   /* Status */
-  --danger: #ff5370;
-  --warning: #ffcb6b;
-  --info: #82aaff;
-  --success: #c3e88d;
+  --danger: #e57373;
+  --warning: #ffb74d;
+  --info: #79c2d0;
+  --success: #81c784;
 
   /* Typography */
   --font-mono: 'ChivoMono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -53,47 +53,23 @@
   --nav-height: 80px;
   --section-py: var(--space-16);
 
-  /* Border */
+  /* Border — standardized to 4 / 8 / 12 + pill */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --border-subtle: rgba(100, 255, 218, 0.1);
-  --border-muted: rgba(136, 146, 176, 0.25);
+  --radius-pill: 999px;
+  --border-subtle: rgba(217, 164, 65, 0.12);
+  --border-muted: rgba(169, 180, 174, 0.25);
 
-  /* Composite surface / hairline / nav / page tokens.
-     Modules use these instead of hardcoding dark hexes or white-alpha. */
-  --card-bg: rgba(17, 34, 64, 0.78);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --hairline: rgba(255, 255, 255, 0.12);
-  --hairline-soft: rgba(255, 255, 255, 0.06);
-  --nav-bg: rgba(5, 10, 18, 0.78);
-  --nav-border: rgba(255, 255, 255, 0.08);
-  --page-bg: linear-gradient(180deg, #07101c 0%, #050a12 100%);
-  --page-glow: radial-gradient(circle at top, rgba(100, 255, 218, 0.08), transparent 30%);
-  --grid-line: rgba(255, 255, 255, 0.03);
-  --on-accent: #031018;
-  --section-mix: #000;
-
-  /* Per-domain hero accent tokens. The homepage maps these onto --accent /
-     --accent-glow / --section-bg per section via [data-domain] selectors. */
-  --dom-platform-accent: #64ffda;
-  --dom-platform-glow: rgba(100, 255, 218, 0.24);
-  --dom-platform-bg: #0d1f33;
-  --dom-data-accent: #c084fc;
-  --dom-data-glow: rgba(192, 132, 252, 0.25);
-  --dom-data-bg: #11102a;
-  --dom-agents-accent: #54a0ff;
-  --dom-agents-glow: rgba(84, 160, 255, 0.25);
-  --dom-agents-bg: #0a1a2e;
-  --dom-analytics-accent: #ffcb6b;
-  --dom-analytics-glow: rgba(255, 203, 107, 0.25);
-  --dom-analytics-bg: #161018;
-  --dom-intro-accent: #64ffda;
-  --dom-intro-glow: rgba(100, 255, 218, 0.25);
-  --dom-intro-bg: #0a192f;
-  --dom-outcomes-accent: #8fd3f4;
-  --dom-outcomes-glow: rgba(143, 211, 244, 0.25);
-  --dom-outcomes-bg: #0a192f;
+  /* Composite surface / hairline / nav tokens */
+  --card-bg: rgba(22, 29, 26, 0.72);
+  --card-border: rgba(232, 236, 233, 0.08);
+  --hairline: rgba(232, 236, 233, 0.12);
+  --hairline-soft: rgba(232, 236, 233, 0.06);
+  --nav-bg: rgba(12, 16, 14, 0.92);
+  --nav-border: rgba(232, 236, 233, 0.08);
+  --page-bg: #0f1412;
+  --on-accent: #1a1208;
 
   /* Z-index layers */
   --z-canvas: 0;
@@ -101,10 +77,10 @@
   --z-nav: 1000;
   --z-modal: 2000;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 24px var(--accent-glow);
+  /* Shadows — tokenized */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2);
 
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -113,49 +89,35 @@
 }
 
 [data-theme='light'] {
-  --bg: #f5f7fa;
+  /* Light — warm paper */
+  --bg: #f6f4ef;
   --bg-alt: #ffffff;
-  --bg-elevated: #e8ecf1;
+  --bg-elevated: #ece8e0;
   --surface: rgba(255, 255, 255, 0.9);
-  --text: #212121;
-  --text-muted: #616161;
-  --text-dim: #9e9e9e;
-  --accent: #2196f3;
-  --accent-dark: #0d47a1;
-  --accent-glow: rgba(33, 150, 243, 0.2);
-  --border-subtle: rgba(33, 150, 243, 0.15);
-  --border-muted: rgba(97, 97, 97, 0.2);
+
+  --text: #1d2420;
+  --text-muted: #4f5a54;
+  --text-dim: #5f6a64;
+
+  --accent: #8a5a12;
+  --accent-dark: #6d4708;
+  --accent-glow: rgba(138, 90, 18, 0.15);
+
+  --border-subtle: rgba(138, 90, 18, 0.12);
+  --border-muted: rgba(79, 90, 84, 0.2);
 
   --card-bg: rgba(255, 255, 255, 0.92);
-  --card-border: rgba(0, 0, 0, 0.1);
-  --hairline: rgba(0, 0, 0, 0.12);
-  --hairline-soft: rgba(0, 0, 0, 0.06);
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --nav-border: rgba(0, 0, 0, 0.08);
-  --page-bg: linear-gradient(180deg, #eef2f7 0%, #e2e8f0 100%);
-  --page-glow: radial-gradient(circle at top, rgba(33, 150, 243, 0.08), transparent 30%);
-  --grid-line: rgba(0, 0, 0, 0.04);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --hairline: rgba(0, 0, 0, 0.1);
+  --hairline-soft: rgba(0, 0, 0, 0.05);
+  --nav-bg: rgba(246, 244, 239, 0.92);
+  --nav-border: rgba(0, 0, 0, 0.06);
+  --page-bg: #f6f4ef;
   --on-accent: #ffffff;
-  --section-mix: #ffffff;
 
-  --dom-platform-accent: #00897b;
-  --dom-platform-glow: rgba(0, 137, 123, 0.18);
-  --dom-platform-bg: #e6f4f1;
-  --dom-data-accent: #7c3aed;
-  --dom-data-glow: rgba(124, 58, 237, 0.18);
-  --dom-data-bg: #ede9fe;
-  --dom-agents-accent: #2563eb;
-  --dom-agents-glow: rgba(37, 99, 235, 0.18);
-  --dom-agents-bg: #e3ecfd;
-  --dom-analytics-accent: #e65100;
-  --dom-analytics-glow: rgba(230, 81, 0, 0.18);
-  --dom-analytics-bg: #fdeee0;
-  --dom-intro-accent: #00897b;
-  --dom-intro-glow: rgba(0, 137, 123, 0.2);
-  --dom-intro-bg: #eef4f8;
-  --dom-outcomes-accent: #0277bd;
-  --dom-outcomes-glow: rgba(2, 119, 189, 0.18);
-  --dom-outcomes-bg: #e3f2fd;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 /* Mobile breakpoint: collapse the sticky nav to one compact row. */

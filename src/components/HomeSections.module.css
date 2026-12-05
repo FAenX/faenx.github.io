@@ -1,7 +1,5 @@
 .wrapper {
-  background:
-    var(--page-glow),
-    var(--page-bg);
+  background: var(--page-bg);
   color: var(--text);
 }
 
@@ -21,13 +19,31 @@
 /* ─── Hero ──────────────────────────────────────────── */
 
 .hero {
-  min-height: calc(100vh - var(--nav-height));
-  min-height: calc(100dvh - var(--nav-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: calc(var(--nav-height) + 24px);
+  padding-top: calc(var(--nav-height) + 32px);
   padding-bottom: 48px;
+}
+
+.heroLayout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.heroText {
+  max-width: 640px;
+}
+
+.heroPhoto {
+  flex-shrink: 0;
+}
+
+.heroPhoto img {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--card-border);
 }
 
 .eyebrow {
@@ -40,15 +56,15 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
   letter-spacing: -0.03em;
   margin: 0 0 12px;
   font-weight: 800;
 }
 
 .heroRole {
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-size: clamp(1rem, 2vw, 1.25rem);
   color: var(--text-muted);
   margin: 0 0 20px;
   font-weight: 500;
@@ -63,11 +79,11 @@
 }
 
 .heroProof {
-  max-width: 640px;
+  max-width: 560px;
   font-size: var(--text-lg);
   line-height: 1.7;
   color: var(--text-muted);
-  margin: 0 0 24px;
+  margin: 0 0 20px;
 }
 
 .heroProof strong {
@@ -75,23 +91,46 @@
   font-weight: 600;
 }
 
-.statsRow {
+.heroAvailability {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.heroCerts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px;
   margin: 0 0 28px;
 }
 
-.statPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
+.certText {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-muted);
-  background: var(--card-bg);
+}
+
+.certVerifyLink {
+  margin-left: 4px;
+  font-size: var(--text-xs);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.certVerifyLink:hover {
+  text-decoration: underline;
+}
+
+.textLink {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.textLink:hover {
+  text-decoration: underline;
 }
 
 .cta {
@@ -108,16 +147,12 @@
   gap: 6px;
   min-height: 44px;
   padding: 0 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+  transition: box-shadow var(--transition-fast),
     border-color var(--transition-fast);
-}
-
-.button:hover {
-  transform: translateY(-1px);
 }
 
 .buttonPrimary {
@@ -173,11 +208,6 @@
   display: block;
   color: inherit;
   text-decoration: none;
-  transition: transform var(--transition-fast);
-}
-
-.projectLink:hover {
-  transform: translateY(-2px);
 }
 
 .projectLink:hover .card {
@@ -189,7 +219,7 @@
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-card);
   height: 100%;
   box-sizing: border-box;
   transition: border-color var(--transition-fast);
@@ -224,7 +254,7 @@
 
 .chip {
   border: 1px solid var(--hairline);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 4px 10px;
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -339,32 +369,31 @@
   line-height: 1.5;
 }
 
-/* ─── Expertise grid — 2×2 with domain accents ──────── */
+/* ─── Expertise — dense list ──────────────────────── */
 
-.domainsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+.domainsList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.domainCard {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-top: 4px solid var(--accent);
-  border-radius: 16px;
-  padding: 24px;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+.domainEntry {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--hairline-soft);
 }
 
-.domainCard:hover {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+.domainEntry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-.domainHeader {
+.domainLabel {
+  font-size: var(--text-lg);
+  margin: 0 0 8px;
+  font-weight: 600;
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 8px;
 }
 
 .domainNumber {
@@ -374,25 +403,20 @@
   font-weight: 600;
 }
 
-.domainLabel {
-  font-size: var(--text-lg);
-  margin: 0;
-  font-weight: 600;
-}
-
 .domainSummary {
   color: var(--text-muted);
   font-size: var(--text-sm);
   line-height: 1.65;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .domainAbilities {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   padding-left: 18px;
   color: var(--text-muted);
   font-size: var(--text-sm);
   line-height: 1.7;
+  list-style: disc;
 }
 
 .domainTools {
@@ -401,85 +425,77 @@
   gap: 6px;
 }
 
-/* ─── Outcomes ──────────────────────────────────────── */
+/* ─── Outcomes — table ─────────────────────────────── */
 
-.outcomesList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.outcomeItem {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.outcomeItemFeatured {
-  border-left: 3px solid var(--accent);
-}
-
-.outcomeMetric {
-  font-family: var(--font-mono);
-  font-size: var(--text-md);
-  font-weight: 600;
-  color: var(--accent);
-  margin: 0 0 6px;
-}
-
-.outcomeContext {
+.outcomesTable {
+  width: 100%;
+  border-collapse: collapse;
   font-size: var(--text-sm);
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin: 0;
 }
 
-/* ─── Publications ──────────────────────────────────── */
+.outcomesTable th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--hairline);
+}
 
-.pubList {
+.outcomesTable td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: top;
+}
+
+.outcomeRowDora td {
+  font-weight: 600;
+}
+
+.outcomeMetricCell {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.outcomeContextCell {
+  color: var(--text-muted);
+}
+
+/* ─── Publications — plain list ─────────────────────── */
+
+.pubPlainList {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 12px;
 }
 
-.pubItem {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  padding: 16px 20px;
-  transition: border-color var(--transition-fast);
+.pubPlainItem {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline-soft);
+  line-height: 1.6;
 }
 
-.pubItem:hover {
-  border-color: var(--accent);
+.pubPlainItem:last-child {
+  border-bottom: none;
 }
 
-.pubLink {
+.pubPlainLink {
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
   font-size: var(--text-sm);
-  line-height: 1.5;
-  display: block;
-  margin-bottom: 4px;
 }
 
-.pubLink:hover {
+.pubPlainLink:hover {
   color: var(--accent);
 }
 
-.pubDesc {
-  font-size: var(--text-xs);
+.pubPlainDesc {
   color: var(--text-muted);
-  line-height: 1.5;
-  margin: 0;
+  font-size: var(--text-sm);
 }
 
 /* ─── Contact ───────────────────────────────────────── */
@@ -507,7 +523,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
   color: var(--text);
   text-decoration: none;
@@ -547,40 +563,39 @@
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-md);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
   z-index: var(--z-ui);
 }
 
 .scrollTop:hover {
   border-color: var(--accent);
   color: var(--accent);
-  transform: translateY(-2px);
 }
 
 /* ─── Mobile ────────────────────────────────────────── */
 
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
     padding-top: calc(var(--nav-height) + 16px);
     padding-bottom: 32px;
   }
 
+  .heroLayout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .heroPhoto img {
+    width: 120px;
+    height: 120px;
+  }
+
   .heroTitle {
-    font-size: clamp(1.8rem, 8vw, 2.6rem);
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
   }
 
   .heroProof {
     font-size: var(--text-md);
-  }
-
-  .statsRow {
-    gap: 8px;
-  }
-
-  .statPill {
-    font-size: 0.6875rem;
-    padding: 5px 10px;
   }
 
   .section {
@@ -589,10 +604,6 @@
   }
 
   .card {
-    padding: 16px;
-  }
-
-  .domainCard {
     padding: 16px;
   }
 
@@ -606,16 +617,14 @@
     position: static;
   }
 
-  /* Stack domains on mobile */
-  .domainsGrid {
-    grid-template-columns: 1fr;
+  .outcomesTable {
+    display: block;
+    overflow-x: auto;
   }
 
-  /* Outcomes: 1 col on mobile */
-  .outcomesList {
-    grid-template-columns: 1fr;
+  .outcomeMetricCell {
+    white-space: normal;
   }
-
   .resumeBtn {
     margin-left: 0;
   }

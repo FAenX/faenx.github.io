@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import SiteNav from "../components/SiteNav";
 import { crawlProjects, personPage, domainsAndToolsCard } from "../data/searchPages";
-import { info } from "../data/data";
+import { info, experiences, certifications, education } from "../data/data";
 import JsonLd from "../seo/JsonLd";
 import PageMeta from "../seo/PageMeta";
 import styles from "./SearchPages.module.css";
@@ -52,11 +52,9 @@ export default function PersonPage() {
           <div className={styles.cta}>
             <a
               className={`${styles.button} ${styles.buttonPrimary}`}
-              href={info.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${info.email}`}
             >
-              Connect on LinkedIn
+              {info.email}
             </a>
             <Link className={`${styles.button} ${styles.buttonSecondary}`} to="/#projects">
               View projects
@@ -80,40 +78,27 @@ export default function PersonPage() {
           ))}
         </section>
 
-        <section className={`${styles.section} ${styles.grid}`}>
-          <article className={`${styles.card} ${styles.domainsToolsCard}`}>
-            <h2 className={styles.sectionTitle}>{domainsAndToolsCard.title}</h2>
-            <p className={styles.body}>{domainsAndToolsCard.intro}</p>
+        <section className={`${styles.section}`}>
+          <h2 className={styles.sectionTitle}>Domains & Abilities</h2>
+          <p className={styles.body}>
+            My work breaks down into four domains of expertise. Each domain has transferable
+            engineering abilities and a curated set of tools with specific roles.
+          </p>
+          <ul className={styles.domainSummaryList}>
             {domainsAndToolsCard.entries.map((entry) => (
-              <div key={entry.domainId} className={styles.domainEntry}>
-                <h3 className={styles.domainEntryTitle}>
-                  {entry.domainLabel}
-                  <Link className={styles.domainEntryLink} to="/#expertise">
-                    Explore →
-                  </Link>
-                </h3>
-                <p className={styles.domainEntrySummary}>{entry.domainSummary}</p>
-                <ul className={styles.list}>
-                  {entry.abilities.map((ability) => (
-                    <li key={ability}>{ability}</li>
-                  ))}
-                </ul>
-                <div className={styles.toolsChipRow}>
-                  {entry.tools.map((tool) => (
-                    <span
-                      key={tool.name}
-                      className={`${styles.chip} ${styles.chipTool}`}
-                    >
-                      {tool.name} <span className={styles.chipRole}>— {tool.role}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <li key={entry.domainId} className={styles.domainSummaryItem}>
+                <strong>{entry.domainLabel}.</strong> {entry.domainSummary}
+              </li>
             ))}
-          </article>
+          </ul>
+          <p>
+            <Link className={styles.aboutLink} to="/#expertise">
+              See all domains and tools →
+            </Link>
+          </p>
         </section>
 
-        <section className={styles.section}>
+        <section className={styles.section} id="project-evidence">
           <h2 className={styles.sectionTitle}>Project evidence</h2>
         </section>
 
@@ -130,6 +115,104 @@ export default function PersonPage() {
               </Link>
             ))}
         </section>
+
+        <section className={`${styles.section} ${styles.grid}`}>
+          {experiences.map((exp) => (
+            <article key={exp.id} className={styles.card}>
+              <h2 className={styles.sectionTitle}>{exp.label}</h2>
+              <p className={styles.expTitle}>{exp.title}</p>
+              <p className={styles.expDate}>{exp.date}</p>
+              <ul className={styles.list}>
+                {exp.description.map((d, i) => (
+                  <li key={i}>{d}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+
+        <section className={`${styles.section}`}>
+          <h2 className={styles.sectionTitle}>Certifications</h2>
+          <ul className={styles.certList}>
+            {certifications.map((c) => (
+              <li key={c.title} className={styles.certItem}>
+                <p className={styles.certTitle}>{c.title}</p>
+                <p className={styles.certMeta}>
+                  {c.issuer} · {c.date}
+                  {c.expires ? ` · Expires ${c.expires}` : ""}
+                </p>
+                <p className={styles.body}>{c.description}</p>
+                {c.credlyBadgeId && (
+                  <a
+                    href={`https://www.credly.com/badges/${c.credlyBadgeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.certVerify}
+                  >
+                    Verify on Credly →
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={`${styles.section}`}>
+          <h2 className={styles.sectionTitle}>Education</h2>
+          <ul className={styles.certList}>
+            {education.map((e) => (
+              <li key={e.label} className={styles.certItem}>
+                <p className={styles.certTitle}>{e.label}</p>
+                <p className={styles.certMeta}>{e.date}</p>
+                <p className={styles.body}>{e.description}</p>
+                {e.highlights && e.highlights.length > 0 && (
+                  <ul className={styles.list}>
+                    {e.highlights.map((h, i) => (
+                      <li key={i}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={`${styles.section} ${styles.contactBlock}`}>
+          <h2 className={styles.sectionTitle}>Contact</h2>
+          <p className={styles.body}>
+            Open to platform engineering, data platform, and agent systems roles.
+          </p>
+          <div className={styles.cta}>
+            <a
+              className={`${styles.button} ${styles.buttonPrimary}`}
+              href={`mailto:${info.email}`}
+            >
+              {info.email}
+            </a>
+            <a
+              className={`${styles.button} ${styles.buttonSecondary}`}
+              href={info.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              className={`${styles.button} ${styles.buttonSecondary}`}
+              href={info.links.find((l) => l.name === "GitHub")?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </section>
+
+        <footer className={styles.footer}>
+          <p>
+            {info.name} · {info.location} · Built with React, TypeScript, and Vite
+          </p>
+        </footer>
       </main>
     </div>
   );
