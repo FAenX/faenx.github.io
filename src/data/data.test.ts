@@ -14,7 +14,6 @@ describe("portfolio data", () => {
   it("identity is Emmanuel K. Davidson, Platform Engineer & Architect", () => {
     expect(info.name).toBe("Emmanuel K. Davidson");
     expect(info.title).toBe("Platform Engineer & Architect");
-    expect(info.email).toBe("kipronofb@gmail.com");
   });
 
   it("avatar URL uses the correct GitHub user ID", () => {

@@ -11,7 +11,6 @@ export function homeMarkdown(): string {
 ${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. He cut lead time from 2 days to 25 minutes and increased deploy frequency from 2/week to 8/day.
 
 - Location: ${info.location} (UTC+3)
-- Email: ${info.email}
 - LinkedIn: ${info.linkedin}
 - GitHub: ${info.links.find(l => l.name === 'GitHub')?.href}
 - Medium: ${info.medium}
@@ -146,7 +145,6 @@ ${crawlProjects.map(p => `- [${p.title} project](${SITE}/projects/${p.id}.md)`).
 
 ## Details
 
-- Email: ${info.email}
 - LinkedIn: ${info.linkedin}
 - GitHub: ${info.links.find(l => l.name === 'GitHub')?.href}
 - Medium: ${info.medium}

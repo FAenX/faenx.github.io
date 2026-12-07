@@ -14,7 +14,6 @@ const personSchema = {
     "@type": "Person",
     name: info.name,
     alternateName: "Emmanuel Davidson",
-    email: info.email,
     jobTitle: info.title,
     sameAs: info.links.map((link) => link.href),
     knowsAbout: [
@@ -41,7 +40,7 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
       <h1 class={styles.title}>{personPage.headline}</h1>
       <p class={styles.intro}>{personPage.intro}</p>
       <div class={styles.cta}>
-        <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
+        <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
         <a class={`${styles.button} ${styles.buttonSecondary}`} href="/#projects">View projects</a>
       </div>
     </section>
@@ -147,8 +146,7 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
       <h2 class={styles.sectionTitle}>Contact</h2>
       <p class={styles.body}>Open to platform engineering, data platform, and agent systems roles.</p>
       <div class={styles.cta}>
-        <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
-        <a class={`${styles.button} ${styles.buttonSecondary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
         <a class={`${styles.button} ${styles.buttonSecondary}`} href={info.links.find((l) => l.name === 'GitHub')?.href} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </section>

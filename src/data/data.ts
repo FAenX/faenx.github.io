@@ -15,7 +15,6 @@ export const info = {
   title: "Platform Engineer & Architect",
   location: "Nairobi, Kenya",
   image: "https://avatars.githubusercontent.com/u/10434501?v=4",
-  email: "kipronofb@gmail.com",
   period: "7+ years",
   linkedin: "https://www.linkedin.com/in/emmanuel-davidson/",
   medium: "https://medium.com/@emmanueldavidson",

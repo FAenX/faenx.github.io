@@ -35,7 +35,7 @@ Allow: /
 # Public content may be indexed, summarized, and cited with attribution.
 # Preferred landing pages:
 ${coreLandingPaths.map((p) => '# - ' + SITE + p).join('\n')}
-# Contact: ${info.email}
+# Contact: ${info.linkedin}
 `;
   return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
