@@ -64,10 +64,9 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script is:inline>
       (function() {
         var mode = localStorage.getItem('mode');
-        if (!mode) {
-          mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (mode) {
+          document.documentElement.setAttribute('data-theme', mode);
         }
-        document.documentElement.setAttribute('data-theme', mode);
       })();
     </script>
 

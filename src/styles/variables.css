@@ -120,6 +120,42 @@
   --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
+/* Device preference — applies light theme when OS/browser is in light mode.
+   Works without JS. The [data-theme] attribute, when set by the toggle
+   script, overrides this. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f6f4ef;
+    --bg-alt: #ffffff;
+    --bg-elevated: #ece8e0;
+    --surface: rgba(255, 255, 255, 0.9);
+
+    --text: #1d2420;
+    --text-muted: #4f5a54;
+    --text-dim: #5f6a64;
+
+    --accent: #8a5a12;
+    --accent-dark: #6d4708;
+    --accent-glow: rgba(138, 90, 18, 0.15);
+
+    --border-subtle: rgba(138, 90, 18, 0.12);
+    --border-muted: rgba(79, 90, 84, 0.2);
+
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --hairline: rgba(0, 0, 0, 0.1);
+    --hairline-soft: rgba(0, 0, 0, 0.05);
+    --nav-bg: rgba(246, 244, 239, 0.92);
+    --nav-border: rgba(0, 0, 0, 0.06);
+    --page-bg: #f6f4ef;
+    --on-accent: #ffffff;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
 /* Mobile breakpoint: collapse the sticky nav to one compact row. */
 @media (max-width: 768px) {
   :root {

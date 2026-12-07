@@ -92,7 +92,9 @@ const path = Astro.url.pathname;
     var iconClose = toggle.querySelector('.icon-close');
 
     function isDark() {
-      return document.documentElement.getAttribute('data-theme') === 'dark';
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr) return attr === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
     function updateThemeIcons() {
@@ -103,6 +105,13 @@ const path = Astro.url.pathname;
     }
 
     updateThemeIcons();
+
+    // Follow device theme changes when the user hasn't pinned a choice
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+      if (!localStorage.getItem('mode')) {
+        updateThemeIcons();
+      }
+    });
 
     themeToggle.addEventListener('click', function() {
       var next = !isDark();
