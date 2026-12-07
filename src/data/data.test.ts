@@ -93,6 +93,28 @@ describe("portfolio data", () => {
     expect(rusha.githubUrl).toBe("https://github.com/Rusha-Corp");
   });
 
+  it("every project has 3-6 capability tags with no tool names", () => {
+    const banned = [
+      "Airflow", "Spark", "Delta Lake", "Dremio", "dbt", "KEDA",
+      "Hermes", "NATS", "Slack", "FastAPI", "React", "Next.js",
+      "NestJS", "ArgoCD", "Kaniko", "OpenBao", "ESO",
+      "Keycloak", "Cilium", "Traefik", "cert-manager", "Great Expectations",
+      "Glue", "PostgreSQL", "Helm", "Terraform", "Ansible",
+      "GitHub Actions", "GHCR", "Power BI", "Azure", "Grafana",
+      "Databricks", "D3", "Solidity", "Ollama", "OpenAI",
+      "Trivy", "Redis", "Docker",
+    ];
+    const bannedRe = new RegExp("\\b(" + banned.join("|") + ")\\b", "i");
+
+    for (const project of projects) {
+      expect(project.capabilities.length, `project ${project.id} needs 3-6 capabilities`).toBeGreaterThanOrEqual(3);
+      expect(project.capabilities.length, `project ${project.id} has too many capabilities`).toBeLessThanOrEqual(6);
+      for (const cap of project.capabilities) {
+        expect(cap, `project ${project.id} capability "${cap}" names a tool`).not.toMatch(bannedRe);
+      }
+    }
+  });
+
   it("certifications list AWS SAA + Google Data Analytics + KCNA", () => {
     expect(certifications.length).toBe(3);
     expect(
@@ -191,6 +213,9 @@ describe("portfolio data", () => {
       }
       if (project.diagram) {
         expect(project.diagram, `project ${project.id} diagram`).not.toMatch(bannedRe);
+      }
+      for (const cap of project.capabilities) {
+        expect(cap, `project ${project.id} capability "${cap}"`).not.toMatch(bannedRe);
       }
     }
 

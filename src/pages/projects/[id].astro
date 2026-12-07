@@ -27,7 +27,7 @@ const projectSchema = {
   name: project.title,
   description: metaDesc,
   applicationCategory: project.category,
-  keywords: project.technologies.join(", "),
+  keywords: project.capabilities.join(", "),
   url: `https://faenx.github.io${projectPath}`,
   ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
   ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
@@ -38,7 +38,7 @@ const projectSchema = {
   title={`${project.title} | Emmanuel K. Davidson`}
   description={metaDesc}
   path={projectPath}
-  keywords={[project.category, ...project.technologies]}
+  keywords={[project.category, ...project.capabilities]}
   jsonLd={projectSchema}
   markdownUrl={`/projects/${project.id}.md`}
 >
@@ -94,11 +94,11 @@ const projectSchema = {
           </>
         )}
 
-        {project.technologies.length > 0 && (
+        {project.capabilities.length > 0 && (
           <>
-            <h2 class={styles.sectionTitle}>Technologies</h2>
+            <h2 class={styles.sectionTitle}>Capabilities</h2>
             <div class={styles.chips}>
-              {project.technologies.map((tech) => <span class={styles.chip}>{tech}</span>)}
+              {project.capabilities.map((cap) => <span class={styles.chip}>{cap}</span>)}
             </div>
           </>
         )}

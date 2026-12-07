@@ -247,7 +247,7 @@ export const crawlProjects = projects.map((project) => ({
   title: project.title,
   category: project.category,
   description: project.description,
-  technologies: project.technologies,
+  capabilities: project.capabilities,
   metric: project.metric,
   year: project.year,
   githubUrl: project.githubUrl,

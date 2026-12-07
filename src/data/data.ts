@@ -366,7 +366,8 @@ export interface Project {
   title: string;
   category: string;
   description: string;
-  technologies: string[];
+  /** Capability tags shown as chips on the project page (3-5 per project, no tool names). */
+  capabilities: string[];
   githubUrl?: string;
   liveUrl?: string;
   metric?: string;
@@ -396,7 +397,14 @@ export const projects: Project[] = [
     category: "Platform",
     description:
       "Rusha-Corp (founder) — a multi-tenant deployment platform for building, validating, deploying, and operating software on Kubernetes. Eight backend services handle the full delivery lifecycle from build through deploy to verification and billing. The platform runs its own products as tenants, including Task Master (work-packet tracker for the contract-engineering protocol) and an LLM gateway (adoption test tenant via Rusha-CLients). Golden-path starter templates, base images, and a custom metrics exporter are published in the Rusha-Corp org.",
-    technologies: [],
+    capabilities: [
+      "Multi-tenant platform design",
+      "GitOps delivery",
+      "CI/CD pipelines",
+      "Kubernetes operations",
+      "Golden-path templates",
+      "Secrets management",
+    ],
     githubUrl: "https://github.com/Rusha-Corp",
     liveUrl: "https://landing.rusha.tierravivaai.net/",
     metaDescription: "Rusha-Corp: multi-tenant Kubernetes deployment platform with eight services, golden-path templates, and Task Master as a platform tenant.",
@@ -419,7 +427,14 @@ export const projects: Project[] = [
     category: "Data",
     description:
       "One World Analytics — a biodiversity intelligence platform spanning six capability areas: agentic workflows, data engineering, data modeling, analytics, full-stack serving, and security. Ingests and mines policy, biodiversity, patent, and research data, processes it through cloud-native infrastructure with two-tier executor auto-scaling, serves it through APIs and web interfaces, and runs its own agents for analysis, navigation, reporting, and decision support. Public repos in the tierravivaai org include the Cali Fund allocation model, GBIF occurrence-source analysis, and linguistic diversity mapping.",
-    technologies: [],
+    capabilities: [
+      "Data pipeline orchestration",
+      "Distributed compute",
+      "Lakehouse storage",
+      "Multi-agent orchestration",
+      "Allocation modeling",
+      "Data quality validation",
+    ],
     githubUrl: "https://github.com/tierravivaai",
     liveUrl: "https://platform.tierraviva.ai/",
     metric: "From ingestion and mining to serving and agent consumption on one platform",
@@ -444,7 +459,12 @@ export const projects: Project[] = [
     category: "Portfolio System",
     description:
       "This portfolio — a static Astro site with zero client-side JavaScript, inline interactivity for theme toggle and navigation, token-based light/dark theming, and a layered SEO/AI-SEO pipeline (JSON-LD, prerendered HTML, per-page markdown copies, llms.txt, llms-full.txt, ai.txt, sitemap.xml). Deployed to GitHub Pages via CI.",
-    technologies: [],
+    capabilities: [
+      "Static site generation",
+      "SEO/AI-SEO pipeline",
+      "Zero-JS interactivity",
+      "Token-based theming",
+    ],
     githubUrl: "https://github.com/FAenX/faenx.github.io",
     liveUrl: "https://faenx.github.io/",
     metaDescription: "Static Astro portfolio with zero JavaScript, token-based theming, and AI-SEO pipeline with per-page markdown.",

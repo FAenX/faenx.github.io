@@ -47,7 +47,7 @@ const topCerts = certifications.filter((c) => c.title.includes('KCNA') || c.titl
           ))}
         </div>
         <div class={styles.cta}>
-          <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>Email me</a>
+          <a class={`${styles.button} ${styles.buttonPrimary}`} href={`mailto:${info.email}`}>{info.email}</a>
           <a class={`${styles.button} ${styles.buttonSecondary} ${styles.resumeBtn}`} href="/resume.pdf" download>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

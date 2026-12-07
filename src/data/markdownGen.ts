@@ -111,8 +111,8 @@ ${project.liveUrl ? '- Live: ' + project.liveUrl : ''}
   if (project.projectOutcomes) {
     md += `\n## Outcomes\n\n${project.projectOutcomes.map(o => '- ' + o).join('\n')}\n`;
   }
-  if (project.technologies.length > 0) {
-    md += `\n## Technologies\n\n${project.technologies.map(t => '- ' + t).join('\n')}\n`;
+  if (project.capabilities.length > 0) {
+    md += `\n## Capabilities\n\n${project.capabilities.map(c => '- ' + c).join('\n')}\n`;
   }
 
   md += `\n---\nCanonical: ${SITE}/projects/${project.id}/\n`;
