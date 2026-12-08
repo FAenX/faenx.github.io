@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { info } from '../../data/data';
+import styles from '../../pages/Blog.module.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const SITE = 'https://faenx.github.io';
+const blogPath = `/blog/${post.id}/`;
+const canonicalUrl = post.data.canonicalUrl ?? `${SITE}${blogPath}`;
+
+const domainLabels: Record<string, string> = {
+  'platform-engineering': 'Platform Engineering',
+  'data-platform-engineering': 'Data Platform Engineering',
+  'agent-systems': 'Agent Systems',
+  'applied-analytics': 'Applied Analytics',
+};
+
+const blogPostSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date,
+  author: {
+    "@type": "Person",
+    name: info.name,
+    url: SITE,
+    jobTitle: info.title,
+    sameAs: info.links.map((l) => l.href),
+  },
+  url: canonicalUrl,
+  keywords: post.data.keywords.join(', '),
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `${SITE}${blogPath}`,
+  },
+};
+---
+
+<Base
+  title={`${post.data.title} | Emmanuel K. Davidson`}
+  description={post.data.description}
+  path={blogPath}
+  keywords={post.data.keywords}
+  jsonLd={blogPostSchema}
+  markdownUrl={`/blog/${post.id}.md`}
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <a class={styles.backButton} href="/blog/">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        Back to Articles
+      </a>
+
+      <header class={styles.articleHeader}>
+        <p class={styles.articleCategory}>{domainLabels[post.data.domain]}</p>
+        <h1 class={styles.articleH1}>{post.data.title}</h1>
+        <time class={styles.articlePublishDate} datetime={post.data.date}>{post.data.date}</time>
+      </header>
+
+      <div class={styles.articleBody}>
+        <Content />
+      </div>
+
+      {post.data.canonicalUrl && (
+        <p class={styles.crossPost}>
+          This article was originally published on <a href={post.data.canonicalUrl} rel="canonical">Medium</a> and <a href={info.linkedin}>LinkedIn</a>.
+        </p>
+      )}
+
+      <div class={styles.nextSteps}>
+        <h2 class={styles.nextStepsTitle}>Want to talk?</h2>
+        <p class={styles.nextStepsText}>I'm open to platform engineering, data platform, and agent systems roles.</p>
+        <div class={styles.nextStepsActions}>
+          <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
+          <a class={`${styles.button} ${styles.buttonOutline}`} href="/blog/">More articles</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,44 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+  }));
+}
+
+export const GET: APIRoute = async ({ params }) => {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const post = posts.find((p) => p.id === params.slug);
+
+  if (!post) {
+    return new Response('Article not found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const body = post.body ?? '';
+  const SITE = 'https://faenx.github.io';
+
+  const md = `# ${post.data.title}
+
+${post.data.description}
+
+- Date: ${post.data.date}
+- Domain: ${post.data.domain}
+${post.data.canonicalUrl ? `- Canonical: ${post.data.canonicalUrl}\n` : ''}
+
+---
+
+${body}
+
+---
+Canonical: ${post.data.canonicalUrl ?? `${SITE}/blog/${post.id}/`}
+`;
+
+  return new Response(md, {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+  });
+};

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import styles from '../../pages/Blog.module.css';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const domainLabels: Record<string, string> = {
+  'platform-engineering': 'Platform Engineering',
+  'data-platform-engineering': 'Data Platform Engineering',
+  'agent-systems': 'Agent Systems',
+  'applied-analytics': 'Applied Analytics',
+};
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Articles",
+  description: "Technical articles on platform engineering, data platforms, agent systems, and applied analytics by Emmanuel K. Davidson.",
+  url: "https://faenx.github.io/blog/",
+};
+---
+
+<Base
+  title="Articles | Emmanuel K. Davidson"
+  description="Technical articles on platform engineering, data platforms, agent systems, and applied analytics."
+  path="/blog/"
+  keywords={["platform engineering", "data platforms", "agent systems", "applied analytics", "kubernetes", "gitops"]}
+  jsonLd={blogSchema}
+  markdownUrl="/blog.md"
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <div class={styles.indexHeader}>
+        <h1 class={styles.indexTitle}>Articles</h1>
+        <p class={styles.indexIntro}>
+          Field notes from building production platforms, data infrastructure, and agent systems.
+          Each piece starts with a specific failure or decision and works backward to the principle.
+        </p>
+      </div>
+
+      <div class={styles.articleList}>
+        {posts.map((post) => (
+          <a class={styles.articleLink} href={`/blog/${post.id}/`}>
+            <article class={styles.articleCard}>
+              <div class={styles.articleMeta}>
+                <time class={styles.articleDate} datetime={post.data.date}>{post.data.date}</time>
+                <span class={styles.domainTag}>{domainLabels[post.data.domain]}</span>
+              </div>
+              <h2 class={styles.articleTitle}>{post.data.title}</h2>
+              <p class={styles.articleDescription}>{post.data.description}</p>
+            </article>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>

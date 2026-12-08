@@ -1,0 +1,81 @@
+<svg viewBox="0 0 760 480" role="img" aria-label="Standard secret flow via Vault, External Secrets Operator, and Kubernetes Secret, compared to the exception flow where the signing key stays in Vault and is read via the Vault API by the controller" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;height:auto">
+  <style>
+    .tier{fill:var(--bg-alt,#161d1a);stroke:var(--hairline,rgba(232,236,233,0.16));stroke-width:1}
+    .tlabel{fill:var(--text-faint,rgba(232,236,233,0.42));font-family:var(--font-mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:0.1em}
+    .box{fill:var(--card-bg,rgba(22,29,26,0.72));stroke:var(--accent,#d9a441);stroke-width:1.5}
+    .danger{fill:var(--card-bg,rgba(22,29,26,0.72));stroke:var(--danger,#e57373);stroke-width:1.5}
+    .safe{fill:var(--card-bg,rgba(22,29,26,0.72));stroke:var(--success,#81c784);stroke-width:1.5}
+    .txt{fill:var(--text,#e8ece9);font-family:var(--font-mono,monospace);font-size:12px;text-anchor:middle;font-weight:600}
+    .sub{fill:var(--text-muted,rgba(232,236,233,0.62));font-family:var(--font-mono,monospace);font-size:10px;text-anchor:middle}
+    .arrow{stroke:var(--text-dim,rgba(232,236,233,0.42));stroke-width:1.5;fill:none;marker-end:url(#ga)}
+    .arrow-d{stroke:var(--danger,#e57373);stroke-width:1.5;fill:none;marker-end:url(#da)}
+    .arrow-s{stroke:var(--success,#81c784);stroke-width:1.5;fill:none;marker-end:url(#sa)}
+    .note{fill:var(--text-muted,rgba(232,236,233,0.62));font-family:var(--font-mono,monospace);font-size:10px}
+    .band{fill:var(--accent,#d9a441);font-family:var(--font-mono,monospace);font-size:10px;text-anchor:middle;font-weight:700;letter-spacing:0.1em;text-transform:uppercase}
+  </style>
+  <defs>
+    <marker id="ga" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--text-dim,rgba(232,236,233,0.42))"/></marker>
+    <marker id="da" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--danger,#e57373)"/></marker>
+    <marker id="sa" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="var(--success,#81c784)"/></marker>
+  </defs>
+
+  <!-- Standard flow band -->
+  <rect class="tier" x="20" y="20" width="720" height="170" rx="0"/>
+  <text class="band" x="380" y="38" fill="var(--accent,#d9a441)">Standard Path — 95% of Secrets</text>
+
+  <rect class="box" x="50" y="56" width="160" height="52"/>
+  <text class="txt" x="130" y="78">Vault</text>
+  <text class="sub" x="130" y="94">Source of truth</text>
+
+  <rect class="box" x="300" y="56" width="160" height="52"/>
+  <text class="txt" x="380" y="78">External Secrets Operator</text>
+  <text class="sub" x="380" y="94">Syncs on interval</text>
+
+  <rect class="box" x="550" y="56" width="160" height="52"/>
+  <text class="txt" x="630" y="78">Kubernetes Secret</text>
+  <text class="sub" x="630" y="94">In etcd · In backups</text>
+
+  <line class="arrow" x1="210" y1="82" x2="300" y2="82"/>
+  <line class="arrow" x1="460" y1="82" x2="550" y2="82"/>
+
+  <rect class="box" x="300" y="128" width="160" height="44"/>
+  <text class="txt" x="380" y="148">Application Pod</text>
+  <text class="sub" x="380" y="162">Mounts Secret at startup</text>
+  <line class="arrow" x1="630" y1="108" x2="630" y2="128"/>
+  <line class="arrow" x1="630" y1="150" x2="460" y2="150"/>
+
+  <text class="note" x="50" y="178">API keys · Database passwords · Service tokens — compromise blast radius: one service</text>
+
+  <!-- Exception flow band -->
+  <rect class="tier" x="20" y="210" width="720" height="170" rx="0"/>
+  <text class="band" x="380" y="228" fill="var(--success,#81c784)">Exception Path — Signing Key</text>
+
+  <rect class="safe" x="50" y="246" width="160" height="52"/>
+  <text class="txt" x="130" y="268">Vault</text>
+  <text class="sub" x="130" y="284">Key stays here</text>
+
+  <rect class="safe" x="300" y="246" width="160" height="52"/>
+  <text class="txt" x="380" y="268">Vault API</text>
+  <text class="sub" x="380" y="284">K8s auth backend</text>
+
+  <rect class="safe" x="550" y="246" width="160" height="52"/>
+  <text class="txt" x="630" y="268">Account Controller</text>
+  <text class="sub" x="630" y="284">Key in memory only</text>
+
+  <line class="arrow-s" x1="210" y1="272" x2="300" y2="272"/>
+  <line class="arrow-s" x1="460" y1="272" x2="550" y2="272"/>
+
+  <rect class="danger" x="300" y="318" width="160" height="44"/>
+  <text class="txt" x="380" y="338" fill="var(--danger,#e57373)">No K8s Secret</text>
+  <text class="sub" x="380" y="352">Never written to disk · Never logged</text>
+  <line class="arrow-d" x1="630" y1="298" x2="630" y2="318" stroke-dasharray="4,3"/>
+  <line class="arrow-d" x1="630" y1="340" x2="460" y2="340" stroke-dasharray="4,3"/>
+
+  <text class="note" x="50" y="368">Operator signing key · TLS CA key — compromise blast radius: entire messaging plane or all internal TLS</text>
+
+  <!-- Contract annotation -->
+  <rect class="tier" x="20" y="400" width="720" height="60" rx="0"/>
+  <text class="tlabel" x="40" y="420">Contract: nats-operator-signing-key</text>
+  <rect class="box" x="50" y="432" width="660" height="20"/>
+  <text class="sub" x="380" y="446" fill="var(--accent,#d9a441)">"Stored in Vault · Read via Vault API · Never synced to K8s Secret · Never written to disk · Never logged"</text>
+</svg>
