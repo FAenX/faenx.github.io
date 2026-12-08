@@ -14,7 +14,7 @@ export const info = {
     "I build the internal platforms that product teams ship on. My work covers platform engineering, data platform engineering, agent systems, and applied analytics, with security architecture (zero-trust networking, hierarchical RBAC, secrets lifecycle management) running through all four.",
   title: "Platform Engineer & Architect",
   location: "Nairobi, Kenya",
-  image: "https://avatars.githubusercontent.com/u/10434501?v=4",
+  image: "/hero-silhouette.png",
   period: "7+ years",
   linkedin: "https://www.linkedin.com/in/emmanuel-davidson/",
   medium: "https://medium.com/@emmanueldavidson",

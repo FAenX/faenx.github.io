@@ -56,11 +56,12 @@
 }
 
 .heroPhoto img {
-  width: 200px;
-  height: 200px;
+  width: 280px;
+  height: auto;
+  max-height: 400px;
   border-radius: 0;
-  object-fit: cover;
-  border: 1px solid var(--hairline);
+  object-fit: contain;
+  border: none;
 }
 
 .heroPhoto figcaption {
@@ -673,8 +674,9 @@
   }
 
   .heroPhoto img {
-    width: 120px;
-    height: 120px;
+    width: 160px;
+    height: auto;
+    max-height: 240px;
   }
 
   .heroTitle {

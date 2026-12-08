@@ -16,8 +16,8 @@ describe("portfolio data", () => {
     expect(info.title).toBe("Platform Engineer & Architect");
   });
 
-  it("avatar URL uses the correct GitHub user ID", () => {
-    expect(info.image).toBe("https://avatars.githubusercontent.com/u/10434501?v=4");
+  it("hero image points to the silhouette", () => {
+    expect(info.image).toBe("/hero-silhouette.png");
   });
 
   it("OWA role is Senior Software Engineer & Platform Architect, starts 2023", () => {

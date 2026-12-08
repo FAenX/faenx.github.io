@@ -45,7 +45,7 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
       </div>
     </section>
 
-    <section class={`${styles.section} ${styles.grid}`}>
+    <section class={`${styles.section} ${styles.contentGrid}`}>
       {personPage.sections.map((section) => (
         <article class={styles.card}>
           <h2 class={styles.sectionTitle}>{section.title}</h2>
@@ -79,67 +79,73 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
 
     <section class={styles.section} id="project-evidence">
       <h2 class={styles.sectionTitle}>Project evidence</h2>
+      <div class={styles.contentGrid}>
+        {relatedProjects.map((project) => (
+          <a class={styles.projectLink} href={`/projects/${project.id}/`}>
+            <article class={styles.card}>
+              <p class={styles.projectMeta}>{project.category}</p>
+              <h3 class={styles.projectTitle}>{project.title}</h3>
+              <p class={styles.projectBody}>{project.metaDescription ?? project.description}</p>
+            </article>
+          </a>
+        ))}
+      </div>
     </section>
 
-    <section class={styles.projectsGrid}>
-      {relatedProjects.map((project) => (
-        <a class={styles.projectLink} href={`/projects/${project.id}/`}>
-          <article class={styles.card}>
-            <p class={styles.projectMeta}>{project.category}</p>
-            <h3 class={styles.projectTitle}>{project.title}</h3>
-            <p class={styles.projectBody}>{project.description}</p>
-          </article>
-        </a>
-      ))}
+    <section class={styles.section}>
+      <h2 class={styles.sectionTitle}>Experience</h2>
+      <ol class={styles.timeline}>
+        {experiences.map((exp) => (
+          <li class={styles.timelineItem}>
+            <div class={styles.timelineMarker} />
+            <div class={styles.timelineContent}>
+              <p class={styles.timelineDate}>{exp.date}</p>
+              <h3 class={styles.timelineCompany}>{exp.label}</h3>
+              <p class={styles.timelineRole}>{exp.title}</p>
+              <ul class={styles.timelineList}>
+                {exp.description.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
 
     <section class={`${styles.section} ${styles.grid}`}>
-      {experiences.map((exp) => (
-        <article class={styles.card}>
-          <h2 class={styles.sectionTitle}>{exp.label}</h2>
-          <p class={styles.expTitle}>{exp.title}</p>
-          <p class={styles.expDate}>{exp.date}</p>
-          <ul class={styles.list}>
-            {exp.description.map((d) => <li>{d}</li>)}
-          </ul>
-        </article>
-      ))}
-    </section>
-
-    <section class={styles.section}>
-      <h2 class={styles.sectionTitle}>Certifications</h2>
-      <ul class={styles.certList}>
-        {certifications.map((c) => (
-          <li class={styles.certItem}>
-            <p class={styles.certTitle}>{c.title}</p>
-            <p class={styles.certMeta}>{c.issuer} · {c.date}{c.expires ? ` · Expires ${c.expires}` : ''}</p>
-            <p class={styles.body}>{c.description}</p>
-            {c.credlyBadgeId && (
-              <a href={`https://www.credly.com/badges/${c.credlyBadgeId}`} target="_blank" rel="noopener noreferrer" class={styles.certVerify}>
-                Verify on Credly →
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class={styles.section}>
-      <h2 class={styles.sectionTitle}>Education</h2>
-      <ul class={styles.certList}>
-        {education.map((e) => (
-          <li class={styles.certItem}>
-            <p class={styles.certTitle}>{e.label}</p>
-            <p class={styles.certMeta}>{e.date}</p>
-            <p class={styles.body}>{e.description}</p>
-            {e.highlights && e.highlights.length > 0 && (
-              <ul class={styles.list}>
-                {e.highlights.map((h) => <li>{h}</li>)}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
+      <article class={styles.card}>
+        <h2 class={styles.sectionTitle}>Certifications</h2>
+        <ul class={styles.certList}>
+          {certifications.map((c) => (
+            <li class={styles.certItem}>
+              <p class={styles.certTitle}>{c.title}</p>
+              <p class={styles.certMeta}>{c.issuer} · {c.date}{c.expires ? ` · Expires ${c.expires}` : ''}</p>
+              <p class={styles.body}>{c.description}</p>
+              {c.credlyBadgeId && (
+                <a href={`https://www.credly.com/badges/${c.credlyBadgeId}`} target="_blank" rel="noopener noreferrer" class={styles.certVerify}>
+                  Verify on Credly →
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class={styles.card}>
+        <h2 class={styles.sectionTitle}>Education</h2>
+        <ul class={styles.certList}>
+          {education.map((e) => (
+            <li class={styles.certItem}>
+              <p class={styles.certTitle}>{e.label}</p>
+              <p class={styles.certMeta}>{e.date}</p>
+              <p class={styles.body}>{e.description}</p>
+              {e.highlights && e.highlights.length > 0 && (
+                <ul class={styles.list}>
+                  {e.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </article>
     </section>
 
     <section class={`${styles.section} ${styles.contactBlock}`}>
