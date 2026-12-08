@@ -42,18 +42,13 @@ describe("portfolio data", () => {
   });
 
   it("top-level portfolio projects are present with capability descriptions", () => {
-    const expectedIds = ["rusha", "tierraviva", "faenx"];
-    expect(projects.length).toBe(3);
+    const expectedIds = ["rusha", "tierraviva"];
+    expect(projects.length).toBe(2);
     for (const id of expectedIds) {
       const p = projects.find((proj) => proj.id === id) as Project | undefined;
       expect(p, `project ${id} should exist`).toBeDefined();
       expect(p!.description.length).toBeGreaterThan(0);
     }
-  });
-
-  it("faenx project description is factual (no 3D/shader/physics claims)", () => {
-    const faenx = projects.find((p) => p.id === "faenx") as Project;
-    expect(faenx.description).not.toMatch(/shader|GLSL|Three\.js|physics|rapier|postprocessing|gsap|lenis|Howler|drei|Tech DNA|60fps|30fps/i);
   });
 
   it("no stale Rusha Spark / Hive Metastore leftovers", () => {

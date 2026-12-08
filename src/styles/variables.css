@@ -9,6 +9,7 @@
   --text: #e8ece9;
   --text-muted: #a9b4ae;
   --text-dim: #7d8a83;
+  --text-faint: #7d8a83;          /* labels only — large/bold, >= 3:1 on --bg */
 
   /* Accent — ochre */
   --accent: #d9a441;
@@ -25,6 +26,14 @@
   --font-mono: 'ChivoMono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
+  /* Fluid type scale (dark-editorial system structure, existing values kept) */
+  --step-label: 0.75rem;
+  --step-body: 1rem;
+  --step-lead: clamp(1.05rem, 1.2vw + 0.8rem, 1.25rem);
+  --step-h2: clamp(1.75rem, 3vw + 1rem, 2.75rem);
+  --step-h1: clamp(2.25rem, 5vw + 1rem, 4.25rem);
+
+  /* Fixed sizes (existing, kept for backward compat) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -50,8 +59,14 @@
 
   /* Layout */
   --max-width: 1200px;
+  --page-max: 72rem;              /* dark-editorial page-width token */
+  --measure: 62ch;                /* reading-width constraint */
   --nav-height: 80px;
   --section-py: var(--space-16);
+
+  /* Section and grid spacing (dark-editorial system) */
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --space-gap: clamp(1rem, 2vw, 1.75rem);
 
   /* Border — standardized to 4 / 8 / 12 + pill */
   --radius-sm: 4px;
@@ -64,6 +79,7 @@
   /* Composite surface / hairline / nav tokens */
   --card-bg: rgba(22, 29, 26, 0.72);
   --card-border: rgba(232, 236, 233, 0.08);
+  --surface-2: #1e2723;           /* raised/hover surface — alias of --bg-elevated */
   --hairline: rgba(232, 236, 233, 0.12);
   --hairline-soft: rgba(232, 236, 233, 0.06);
   --nav-bg: rgba(12, 16, 14, 0.92);
@@ -98,6 +114,7 @@
   --text: #1d2420;
   --text-muted: #4f5a54;
   --text-dim: #5f6a64;
+  --text-faint: #5d6761;
 
   --accent: #8a5a12;
   --accent-dark: #6d4708;
@@ -108,6 +125,7 @@
 
   --card-bg: rgba(255, 255, 255, 0.92);
   --card-border: rgba(0, 0, 0, 0.08);
+  --surface-2: #ece8e0;
   --hairline: rgba(0, 0, 0, 0.1);
   --hairline-soft: rgba(0, 0, 0, 0.05);
   --nav-bg: rgba(246, 244, 239, 0.92);
@@ -133,6 +151,7 @@
     --text: #1d2420;
     --text-muted: #4f5a54;
     --text-dim: #5f6a64;
+    --text-faint: #5d6761;
 
     --accent: #8a5a12;
     --accent-dark: #6d4708;
@@ -143,6 +162,7 @@
 
     --card-bg: rgba(255, 255, 255, 0.92);
     --card-border: rgba(0, 0, 0, 0.08);
+    --surface-2: #ece8e0;
     --hairline: rgba(0, 0, 0, 0.1);
     --hairline-soft: rgba(0, 0, 0, 0.05);
     --nav-bg: rgba(246, 244, 239, 0.92);
@@ -161,4 +181,108 @@
   :root {
     --nav-height: 56px;
   }
+}
+
+/* ─── Base interaction and accessibility ────────────── */
+
+html {
+  color-scheme: dark light;
+  scroll-padding-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: var(--z-modal);
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--bg-alt);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Print ─────────────────────────────────────────── */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-dim: #555555;
+    --text-faint: #555555;
+    --accent: #5a3a08;
+    --card-bg: #ffffff;
+    --card-border: #cccccc;
+    --hairline: #dddddd;
+    --hairline-soft: #eeeeee;
+    --page-bg: #ffffff;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-card: none;
+  }
+
+  nav, .scrollTop, #scroll-top, #menu-toggle, #theme-toggle {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .section, section {
+    padding-block: 1rem;
+    border-top: 1px solid #dddddd;
+    break-inside: avoid;
+  }
+
+  .projectsGrid,
+  .aboutGrid,
+  .contactGrid,
+  .domainTools {
+    display: block !important;
+  }
+
+  .projectsGrid > *,
+  .aboutGrid > * {
+    margin-bottom: 0.75rem;
+  }
+
+  .aboutFactCard {
+    position: static;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .skip-link { display: none !important; }
 }

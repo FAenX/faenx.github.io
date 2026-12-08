@@ -5,7 +5,7 @@ const SITE = 'https://faenx.github.io';
 
 export function homeMarkdown(): string {
   const topCerts = certifications.filter((c) => c.title.includes('KCNA') || c.title.includes('AWS'));
-  const featured = projects.slice(0, 3);
+  const featured = projects.slice(0, 2);
   return `# ${info.name} — ${info.title}
 
 ${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. He cut lead time from 2 days to 25 minutes and increased deploy frequency from 2/week to 8/day.
@@ -15,17 +15,6 @@ ${info.name} builds and operates cloud-native platforms, data infrastructure, an
 - GitHub: ${info.links.find(l => l.name === 'GitHub')?.href}
 - Medium: ${info.medium}
 - Certifications: ${topCerts.map(c => c.title.split(':')[0].split(' — ')[0]).join(', ')}
-
-## Selected projects
-
-${featured.map(p => `### [${p.title}](/projects/${p.id}/)
-
-${p.metaDescription ?? p.description}
-
-Category: ${p.category}${p.year ? ' · ' + p.year : ''}
-${p.githubUrl ? 'Code: ' + p.githubUrl : ''}
-${p.liveUrl ? 'Live: ' + p.liveUrl : ''}
-`).join('\n')}
 
 ## Domains of expertise
 
@@ -42,6 +31,17 @@ ${d.abilities.slice(0, 3).map(a => '- ' + a).join('\n')}
 ## Outcomes
 
 ${outcomes.map(o => `- ${o.metric} — ${o.context}`).join('\n')}
+
+## Selected projects
+
+${featured.map(p => `### [${p.title}](/projects/${p.id}/)
+
+${p.metaDescription ?? p.description}
+
+Category: ${p.category}${p.year ? ' · ' + p.year : ''}
+${p.githubUrl ? 'Code: ' + p.githubUrl : ''}
+${p.liveUrl ? 'Live: ' + p.liveUrl : ''}
+`).join('\n')}
 
 ## Publications
 
