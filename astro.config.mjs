@@ -9,6 +9,13 @@ export default defineConfig({
     format: 'directory',
   },
   outDir: 'build',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
+  ],
   devToolbar: { enabled: false },
 });

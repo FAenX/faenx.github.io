@@ -11,9 +11,10 @@ export interface Props {
   keywords?: string[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   markdownUrl?: string;
+  ogType?: string;
 }
 
-const { title, description, path, keywords, jsonLd, markdownUrl } = Astro.props;
+const { title, description, path, keywords, jsonLd, markdownUrl, ogType } = Astro.props;
 const SITE = 'https://faenx.github.io';
 // TODO(owner): consider per-page OG images instead of one shared logo
 const OG_IMAGE = `${SITE}/logo.png`;
@@ -47,7 +48,7 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType ?? 'website'} />
     <meta property="og:image" content={OG_IMAGE} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

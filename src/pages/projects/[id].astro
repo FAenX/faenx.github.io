@@ -32,6 +32,16 @@ const projectSchema = {
   ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
   ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
 };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://faenx.github.io/" },
+    { "@type": "ListItem", position: 2, name: "Projects", item: "https://faenx.github.io/#projects" },
+    { "@type": "ListItem", position: 3, name: project.title, item: `https://faenx.github.io${projectPath}` },
+  ],
+};
 ---
 
 <Base
@@ -39,7 +49,7 @@ const projectSchema = {
   description={metaDesc}
   path={projectPath}
   keywords={[project.category, ...project.capabilities]}
-  jsonLd={projectSchema}
+  jsonLd={[projectSchema, breadcrumbSchema]}
   markdownUrl={`/projects/${project.id}.md`}
 >
   <main id="main" class={styles.main}>

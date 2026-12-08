@@ -46,6 +46,16 @@ const blogPostSchema = {
     "@id": `${SITE}${blogPath}`,
   },
 };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE}/blog/` },
+    { "@type": "ListItem", position: 3, name: post.data.title, item: `${SITE}${blogPath}` },
+  ],
+};
 ---
 
 <Base
@@ -53,8 +63,9 @@ const blogPostSchema = {
   description={post.data.description}
   path={blogPath}
   keywords={post.data.keywords}
-  jsonLd={blogPostSchema}
+  jsonLd={[blogPostSchema, breadcrumbSchema]}
   markdownUrl={`/blog/${post.id}.md`}
+  ogType="article"
 >
   <main id="main" class={styles.main}>
     <div class={styles.container}>
