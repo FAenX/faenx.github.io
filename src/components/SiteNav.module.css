@@ -15,21 +15,23 @@
 /* ─── Desktop: single row — monogram | links | controls ─── */
 
 .bar {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(20px, 3vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: var(--nav-height);
   gap: 20px;
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
 }
 
 .monogram {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 620;
+  letter-spacing: -0.02em;
   color: var(--accent);
   text-decoration: none;
   transition: color var(--transition-fast);

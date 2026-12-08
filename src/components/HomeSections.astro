@@ -3,7 +3,7 @@ import { info, projects, domains, outcomes, publications, certifications } from 
 import { personPage } from '../data/searchPages';
 import styles from '../components/HomeSections.module.css';
 
-const featuredProjects = projects.slice(0, 2);
+const featuredProjects = projects;
 const domainCards = domains.map((domain, idx) => ({
   ...domain,
   index: idx + 1,

@@ -6,8 +6,12 @@
 }
 
 .container {
-  max-width: 1080px;
+  max-width: var(--max-width);
   margin: 0 auto;
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  padding-left: clamp(20px, 3vw, 40px);
+  padding-right: clamp(20px, 3vw, 40px);
 }
 
 .backButton {
@@ -31,9 +35,9 @@
 
 .card {
   padding: var(--space-8);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background-color: var(--bg-alt);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--hairline);
 }
 
 .category {
@@ -46,7 +50,11 @@
 }
 
 .title {
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   margin-bottom: var(--space-6);
 }
 
@@ -59,7 +67,9 @@
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
   font-size: var(--text-lg);
+  font-weight: 620;
   margin: var(--space-8) 0 var(--space-4);
 }
 
@@ -72,7 +82,7 @@
 
 .chip {
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   background-color: var(--accent-glow);
@@ -134,8 +144,8 @@
   margin: var(--space-4) 0 var(--space-6);
   padding: var(--space-4);
   background: var(--bg-alt);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  border-radius: 0;
   overflow-x: auto;
 }
 
@@ -178,6 +188,7 @@
 
   .card {
     padding: var(--space-4);
+    border-radius: 0;
   }
 
   .title {

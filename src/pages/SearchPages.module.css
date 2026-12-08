@@ -9,15 +9,17 @@
 .section,
 .footer,
 .projectsGrid {
-  max-width: 1080px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: clamp(20px, 3vw, 40px);
+  padding-right: clamp(20px, 3vw, 40px);
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
 }
 
 .hero {
-  padding-top: calc(var(--nav-height) + 16px);
-  padding-bottom: 36px;
+  padding-top: calc(var(--nav-height) + var(--space-4));
+  padding-bottom: var(--space-section);
 }
 
 .eyebrow {
@@ -30,9 +32,11 @@
 }
 
 .title {
+  font-family: var(--font-display);
   font-size: clamp(2.6rem, 7vw, 5.2rem);
-  line-height: 0.95;
+  line-height: 1.02;
   letter-spacing: -0.04em;
+  font-weight: 620;
   margin: 0 0 18px;
 }
 
@@ -47,24 +51,29 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 1px;
+  background: var(--hairline);
 }
 
 .section {
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
 }
 
 .card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 0;
   padding: 24px;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
   font-size: var(--text-xl);
+  font-weight: 620;
   margin: 0 0 14px;
 }
 
@@ -166,18 +175,22 @@
   padding-bottom: 28px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 1px;
+  background: var(--hairline);
 }
 
 .projectLink {
-  display: block;
+  display: flex;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
 }
 
 .projectTitle {
+  font-family: var(--font-display);
   margin: 0 0 8px;
   font-size: var(--text-xl);
+  font-weight: 620;
 }
 
 .projectMeta {
@@ -322,13 +335,13 @@
   text-decoration: underline;
 }
 .footer {
-  padding-top: 12px;
-  padding-bottom: 64px;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-section);
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding-top: calc(var(--nav-height) + 8px);
+    padding-top: calc(var(--nav-height) + var(--space-2));
   }
 
   .intro {
@@ -341,10 +354,14 @@
 
   .card {
     padding: 16px;
+    background: var(--bg);
+    border-radius: 0;
   }
 
   .sectionTitle {
+    font-family: var(--font-display);
     font-size: var(--text-lg);
+    font-weight: 620;
   }
 
   .chipTool {

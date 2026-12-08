@@ -5,7 +5,7 @@ const SITE = 'https://faenx.github.io';
 
 export function homeMarkdown(): string {
   const topCerts = certifications.filter((c) => c.title.includes('KCNA') || c.title.includes('AWS'));
-  const featured = projects.slice(0, 2);
+  const featured = projects;
   return `# ${info.name} — ${info.title}
 
 ${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. He cut lead time from 2 days to 25 minutes and increased deploy frequency from 2/week to 8/day.

@@ -230,7 +230,7 @@ export const personPage = {
       body: experiences.map((exp) => `${exp.label}: ${exp.title} (${exp.date})`).join(" · "),
     },
   ],
-  relatedProjectIds: ["rusha", "tierraviva"],
+  relatedProjectIds: ["rusha", "tierraviva", "dremio-oss-fork", "task-master"],
   keywords: [
     "Emmanuel Davidson",
     "platform engineering",

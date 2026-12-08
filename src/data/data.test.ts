@@ -42,8 +42,8 @@ describe("portfolio data", () => {
   });
 
   it("top-level portfolio projects are present with capability descriptions", () => {
-    const expectedIds = ["rusha", "tierraviva"];
-    expect(projects.length).toBe(2);
+    const expectedIds = ["rusha", "tierraviva", "dremio-oss-fork", "task-master"];
+    expect(projects.length).toBe(4);
     for (const id of expectedIds) {
       const p = projects.find((proj) => proj.id === id) as Project | undefined;
       expect(p, `project ${id} should exist`).toBeDefined();
@@ -73,8 +73,11 @@ describe("portfolio data", () => {
     expect(tierraviva.description).toContain("agent");
   });
 
-  it("Task Master is folded into Rusha, not a separate project", () => {
-    expect(projects.find((p) => p.id === "task-master")).toBeUndefined();
+  it("Task Master is a standalone project and still mentioned in Rusha as a tenant", () => {
+    const taskMaster = projects.find((p) => p.id === "task-master") as Project;
+    expect(taskMaster, "task-master project should exist").toBeDefined();
+    expect(taskMaster.description).toContain("work-packet tracker");
+    expect(taskMaster.githubUrl).toBe("https://github.com/Rusha-Corp/contract-engineering-skills");
     const rusha = projects.find((p) => p.id === "rusha") as Project;
     expect(rusha.description).toContain("Task Master");
   });

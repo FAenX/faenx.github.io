@@ -1,41 +1,29 @@
+/* ─── Archivo (display/headings) ────────────────────── */
+
 @font-face {
-  font-family: 'ChivoMono';
-  src: url('../assets/fonts/Chivo_Mono/static/ChivoMono-Light.ttf') format('truetype');
-  font-weight: 300;
+  font-family: 'Archivo';
+  src: url('../assets/fonts/Archivo/Archivo-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
+/* ─── Inter (body text) ─────────────────────────────── */
+
 @font-face {
-  font-family: 'ChivoMono';
-  src: url('../assets/fonts/Chivo_Mono/static/ChivoMono-Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter/Inter-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
+/* ─── Geist Mono (labels, code, metadata) ───────────── */
+
 @font-face {
-  font-family: 'ChivoMono';
-  src: url('../assets/fonts/Chivo_Mono/static/ChivoMono-Medium.ttf') format('truetype');
-  font-weight: 500;
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/Geist_Mono/GeistMono-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
-
-@font-face {
-  font-family: 'ChivoMono';
-  src: url('../assets/fonts/Chivo_Mono/static/ChivoMono-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'ChivoMono';
-  src: url('../assets/fonts/Chivo_Mono/static/ChivoMono-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Body text uses the system sans-serif stack via --font-sans in variables.css. */

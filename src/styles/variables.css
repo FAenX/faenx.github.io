@@ -5,11 +5,12 @@
   --bg-elevated: #1e2723;
   --surface: rgba(22, 29, 26, 0.85);
 
-  /* Text */
-  --text: #e8ece9;
-  --text-muted: #a9b4ae;
-  --text-dim: #7d8a83;
-  --text-faint: #7d8a83;          /* labels only — large/bold, >= 3:1 on --bg */
+  /* Text — opacity-derived from ink base */
+  --ink: #e8ece9;
+  --text: var(--ink);
+  --text-muted: rgba(232, 236, 233, 0.62);
+  --text-dim: rgba(232, 236, 233, 0.42);
+  --text-faint: rgba(232, 236, 233, 0.42);
 
   /* Accent — ochre */
   --accent: #d9a441;
@@ -23,8 +24,9 @@
   --success: #81c784;
 
   /* Typography */
-  --font-mono: 'ChivoMono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-display: 'Archivo', var(--font-sans);
 
   /* Fluid type scale (dark-editorial system structure, existing values kept) */
   --step-label: 0.75rem;
@@ -58,32 +60,32 @@
   --space-20: 5rem;
 
   /* Layout */
-  --max-width: 1200px;
-  --page-max: 72rem;              /* dark-editorial page-width token */
+  --max-width: 1280px;
+  --page-max: 80rem;
   --measure: 62ch;                /* reading-width constraint */
-  --nav-height: 80px;
+  --nav-height: 56px;
   --section-py: var(--space-16);
 
   /* Section and grid spacing (dark-editorial system) */
   --space-section: clamp(4rem, 9vw, 8rem);
   --space-gap: clamp(1rem, 2vw, 1.75rem);
 
-  /* Border — standardized to 4 / 8 / 12 + pill */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-pill: 999px;
+  /* Border — zero radius everywhere (PhotoCraft pattern) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
   --border-subtle: rgba(217, 164, 65, 0.12);
-  --border-muted: rgba(169, 180, 174, 0.25);
+  --border-muted: rgba(232, 236, 233, 0.25);
 
   /* Composite surface / hairline / nav tokens */
   --card-bg: rgba(22, 29, 26, 0.72);
   --card-border: rgba(232, 236, 233, 0.08);
   --surface-2: #1e2723;           /* raised/hover surface — alias of --bg-elevated */
-  --hairline: rgba(232, 236, 233, 0.12);
+  --hairline: rgba(232, 236, 233, 0.16);
   --hairline-soft: rgba(232, 236, 233, 0.06);
   --nav-bg: rgba(12, 16, 14, 0.92);
-  --nav-border: rgba(232, 236, 233, 0.08);
+  --nav-border: rgba(232, 236, 233, 0.16);
   --page-bg: #0f1412;
   --on-accent: #1a1208;
 
@@ -111,25 +113,27 @@
   --bg-elevated: #ece8e0;
   --surface: rgba(255, 255, 255, 0.9);
 
-  --text: #1d2420;
-  --text-muted: #4f5a54;
-  --text-dim: #5f6a64;
-  --text-faint: #5d6761;
+  /* Text — opacity-derived from ink base */
+  --ink: #1d2420;
+  --text: var(--ink);
+  --text-muted: rgba(29, 36, 32, 0.62);
+  --text-dim: rgba(29, 36, 32, 0.42);
+  --text-faint: rgba(29, 36, 32, 0.42);
 
   --accent: #8a5a12;
   --accent-dark: #6d4708;
   --accent-glow: rgba(138, 90, 18, 0.15);
 
   --border-subtle: rgba(138, 90, 18, 0.12);
-  --border-muted: rgba(79, 90, 84, 0.2);
+  --border-muted: rgba(29, 36, 32, 0.25);
 
   --card-bg: rgba(255, 255, 255, 0.92);
-  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border: rgba(29, 36, 32, 0.08);
   --surface-2: #ece8e0;
-  --hairline: rgba(0, 0, 0, 0.1);
-  --hairline-soft: rgba(0, 0, 0, 0.05);
+  --hairline: rgba(29, 36, 32, 0.16);
+  --hairline-soft: rgba(29, 36, 32, 0.06);
   --nav-bg: rgba(246, 244, 239, 0.92);
-  --nav-border: rgba(0, 0, 0, 0.06);
+  --nav-border: rgba(29, 36, 32, 0.16);
   --page-bg: #f6f4ef;
   --on-accent: #ffffff;
 
@@ -148,25 +152,26 @@
     --bg-elevated: #ece8e0;
     --surface: rgba(255, 255, 255, 0.9);
 
-    --text: #1d2420;
-    --text-muted: #4f5a54;
-    --text-dim: #5f6a64;
-    --text-faint: #5d6761;
+    --ink: #1d2420;
+    --text: var(--ink);
+    --text-muted: rgba(29, 36, 32, 0.62);
+    --text-dim: rgba(29, 36, 32, 0.42);
+    --text-faint: rgba(29, 36, 32, 0.42);
 
     --accent: #8a5a12;
     --accent-dark: #6d4708;
     --accent-glow: rgba(138, 90, 18, 0.15);
 
     --border-subtle: rgba(138, 90, 18, 0.12);
-    --border-muted: rgba(79, 90, 84, 0.2);
+    --border-muted: rgba(29, 36, 32, 0.25);
 
     --card-bg: rgba(255, 255, 255, 0.92);
-    --card-border: rgba(0, 0, 0, 0.08);
+    --card-border: rgba(29, 36, 32, 0.08);
     --surface-2: #ece8e0;
-    --hairline: rgba(0, 0, 0, 0.1);
-    --hairline-soft: rgba(0, 0, 0, 0.05);
+    --hairline: rgba(29, 36, 32, 0.16);
+    --hairline-soft: rgba(29, 36, 32, 0.06);
     --nav-bg: rgba(246, 244, 239, 0.92);
-    --nav-border: rgba(0, 0, 0, 0.06);
+    --nav-border: rgba(29, 36, 32, 0.16);
     --page-bg: #f6f4ef;
     --on-accent: #ffffff;
 
@@ -179,7 +184,7 @@
 /* Mobile breakpoint: collapse the sticky nav to one compact row. */
 @media (max-width: 768px) {
   :root {
-    --nav-height: 56px;
+    --nav-height: 48px;
   }
 }
 
@@ -229,9 +234,9 @@ html {
     --bg-elevated: #ffffff;
     --surface: #ffffff;
     --text: #000000;
-    --text-muted: #333333;
-    --text-dim: #555555;
-    --text-faint: #555555;
+    --text-muted: rgba(0, 0, 0, 0.62);
+    --text-dim: rgba(0, 0, 0, 0.42);
+    --text-faint: rgba(0, 0, 0, 0.42);
     --accent: #5a3a08;
     --card-bg: #ffffff;
     --card-border: #cccccc;
