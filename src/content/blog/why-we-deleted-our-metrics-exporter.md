@@ -77,6 +77,8 @@ The key change is the signal source. The exporter reported system state: how man
 
 QueueType is the single source of truth for tier classification. The scaling logic and the downstream tag filter both read the same overridden classification, so tier routing always agrees. A query classified as large by the allocator is also tagged as large by the executor selector. This fixed a separate bug where large queries were landing on small executors and running out of memory.
 
+![Circular dependency vs. direct gauge publishing](/blog/diagrams/why-we-deleted-our-metrics-exporter.svg)
+
 ## What went wrong later
 
 The direct-gauge approach fixed the circular dependency. It also exposed problems the exporter had been hiding.
