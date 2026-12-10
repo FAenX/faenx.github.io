@@ -12,6 +12,12 @@ const domainCards = domains.map((domain, idx) => ({
 }));
 const aboutSection = personPage.sections.find((s) => s.title === 'How I got here');
 const topCerts = certifications.filter((c) => c.title.includes('KCNA') || c.title.includes('AWS'));
+const sortedPublications = [...publications].sort((a, b) => {
+  if (a.date && b.date) return b.date.localeCompare(a.date);
+  if (a.date) return -1;
+  if (b.date) return 1;
+  return 0;
+});
 
 // Computed section numbering — each labeled section gets its number
 // from its position in the list of sections that actually appear.
@@ -204,7 +210,7 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
     <h2 class={styles.sectionTitle}>Publications.</h2>
     <p class={styles.sectionIntro}>Technical writing on Kubernetes, data engineering, agent systems, and API design.</p>
     <ul class={styles.pubPlainList}>
-      {publications.map((pub) => (
+      {sortedPublications.map((pub) => (
         <li class={styles.pubPlainItem}>
           <a href={pub.url} target="_blank" rel="noopener noreferrer" class={styles.pubPlainLink}>{pub.title}</a>
           <span class={styles.pubPlainDesc}> — {pub.description}</span>

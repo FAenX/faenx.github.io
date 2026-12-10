@@ -307,9 +307,25 @@ export interface Publication {
   title: string;
   description: string;
   url: string;
+  /** Publication date in YYYY-MM-DD format, when known. Used for sorting newest-first. */
+  date?: string;
 }
 
 export const publications: Publication[] = [
+  {
+    title: "Why We Deleted Our Metrics Exporter",
+    description:
+      "A KEDA-based metrics exporter counted running jobs to decide scaling. With zero executors, all jobs were pending. The fix was deleting the exporter.",
+    url: "https://faenx.github.io/blog/why-we-deleted-our-metrics-exporter/",
+    date: "2026-12-10",
+  },
+  {
+    title: "Your Golden Path Is Only as Good as Its Exceptions",
+    description:
+      "Golden-path templates handle 95% of secrets correctly. The 5% case, where the standard is dangerous, needs a documented exception, not a new tool.",
+    url: "https://faenx.github.io/blog/your-golden-path-is-only-as-good-as-its-exceptions/",
+    date: "2026-12-08",
+  },
   {
     title: "Demystifying Kubernetes Installation: A Comprehensive Guide for Beginners",
     description:
