@@ -53,7 +53,8 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 - **Diagram:** Standard secret flow (Vault -> ESO -> K8s Secret) vs. exception path (Vault API only), with the decision point.
 
 ### 2. Data Platform Engineering — "Why We Deleted Our Metrics Exporter"
-- **Status:** Pending
+- **Status:** Published
+- **Date:** 2026-12-10
 - **Thesis:** The Dremio KEDA exporter had a circular dependency: it counted running jobs to decide scaling, but with zero executors all jobs were pending, so it never scaled up. Direct gauge publishing fixes the root cause.
 - **Evidence:** Rusha-Corp/dremio-oss (49 commits ahead), archived dremio-keda-exporter, ElasticResourceAllocator, QueueType single source of truth.
 - **Diagram:** Circular dependency (exporter -> count jobs -> decide scaling -> no executors -> no jobs -> never scale) vs. replacement (coordinator -> Prometheus gauge -> autoscaler -> StatefulSet).
@@ -99,7 +100,7 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 | # | Domain | Title | Status | Date |
 |---|--------|-------|--------|------|
 | 1 | Platform Engineering | Your Golden Path Is Only as Good as Its Exceptions | Drafted | 2026-12-08 |
-| 2 | Data Platform Engineering | Why We Deleted Our Metrics Exporter | Pending | — |
+| 2 | Data Platform Engineering | Why We Deleted Our Metrics Exporter | Published | 2026-12-10 |
 | 3 | Agent Systems | When to Not Use an Agent | Pending | — |
 | 4 | Applied Analytics | 3.7 Billion Records, One Question | Pending | — |
 | 5 | Platform Engineering | Eight Services, One Platform | Pending | — |
