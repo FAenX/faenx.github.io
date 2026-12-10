@@ -21,6 +21,20 @@ import styles from './CookieConsent.module.css';
     var banner = document.getElementById('cookie-banner');
     if (!banner) return;
 
+    /* Only show the banner in jurisdictions that require cookie consent
+       (EU, UK, EEA). Detect via timezone — no external request, no
+       added latency. Non-EU/UK visitors get cookieless GA4 only. */
+    var tz = '';
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {}
+
+    var requiresConsent = ['Europe/', 'Atlantic/'].some(function(prefix) {
+      return tz.startsWith(prefix);
+    });
+
+    if (!requiresConsent) return;
+
     var stored = localStorage.getItem(KEY);
 
     if (stored === 'granted') {
