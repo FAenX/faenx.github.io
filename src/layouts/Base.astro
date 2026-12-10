@@ -3,6 +3,7 @@ import '../styles/variables.css';
 import '../styles/reset.css';
 import '../styles/fonts.css';
 import SiteNav from '../components/SiteNav.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 
 export interface Props {
   title: string;
@@ -72,16 +73,24 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       })();
     </script>
 
+    <!-- Google Consent Mode v2: default deny before GA4 loads -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+      });
+    </script>
+
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://www.google-analytics.com">
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VQQYDWM3F5"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){
-        !window.location.href.includes('localhost') && dataLayer.push(arguments);
-      }
       gtag('js', new Date());
-      gtag('config', 'G-VQQYDWM3F5');
+      gtag('config', 'G-VQQYDWM3F5', { 'anonymize_ip': true });
     </script>
 
     {jsonLdArray.map((data) => (
@@ -92,5 +101,6 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <a href="#main" class="skip-link">Skip to content</a>
     <SiteNav />
     <slot />
+    <CookieConsent />
   </body>
 </html>

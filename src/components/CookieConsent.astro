@@ -1,0 +1,56 @@
+---
+import styles from './CookieConsent.module.css';
+---
+
+<div class={styles.banner} id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+  <div class={styles.content}>
+    <p class={styles.text}>
+      This site uses Google Analytics cookies (_ga, _ga_*) to measure anonymous traffic.
+      No advertising or tracking cookies. You can accept or decline below.
+      <a href="/privacy/" class={styles.link}>Cookie policy</a>
+    </p>
+  </div>
+  <div class={styles.actions}>
+    <button type="button" class={styles.btnAccept} id="cookie-accept">Accept</button>
+    <button type="button" class={styles.btnDecline} id="cookie-decline">Decline</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ bannerVisibleClass: styles.bannerVisible }}>
+  (function() {
+    var KEY = 'cookie-consent';
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    var stored = localStorage.getItem(KEY);
+
+    if (stored === 'granted') {
+      gtag('consent', 'update', {
+        'analytics_storage': 'granted'
+      });
+    } else if (stored === 'denied') {
+      /* default deny stays in effect */
+    } else {
+      /* no prior choice — show banner */
+      banner.classList.add(bannerVisibleClass);
+    }
+
+    function setConsent(value) {
+      localStorage.setItem(KEY, value);
+      banner.classList.remove(bannerVisibleClass);
+      if (value === 'granted') {
+        gtag('consent', 'update', {
+          'analytics_storage': 'granted'
+        });
+      }
+    }
+
+    document.getElementById('cookie-accept').addEventListener('click', function() {
+      setConsent('granted');
+    });
+
+    document.getElementById('cookie-decline').addEventListener('click', function() {
+      setConsent('denied');
+    });
+  })();
+</script>

@@ -279,6 +279,7 @@ export const domainsAndSkillsCard = {
 export const staticRoutePaths = [
   "/",
   "/blog/",
+  "/privacy/",
   `/${personPage.slug}/`,
   ...crawlProjects.map((project) => `/projects/${project.id}/`),
 ];

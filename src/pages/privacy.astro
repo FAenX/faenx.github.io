@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { info } from '../data/data';
+import styles from '../pages/Blog.module.css';
+
+const privacySchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Cookie Policy | Emmanuel K. Davidson",
+  description: "Cookie and privacy policy for faenx.github.io.",
+  url: "https://faenx.github.io/privacy/",
+};
+---
+
+<Base
+  title="Cookie Policy | Emmanuel K. Davidson"
+  description="Cookie and privacy policy for faenx.github.io. Google Analytics cookies only, with opt-in consent."
+  path="/privacy/"
+  keywords={["cookie policy", "privacy", "Google Analytics", "GDPR"]}
+  jsonLd={privacySchema}
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <a class={styles.backButton} href="/">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        Back to Home
+      </a>
+
+      <header class={styles.articleHeader}>
+        <h1 class={styles.articleH1}>Cookie Policy</h1>
+      </header>
+
+      <div class={styles.articleBody}>
+        <h2>What cookies this site uses</h2>
+        <p>
+          This site uses Google Analytics 4 to measure anonymous traffic. The following cookies are set by Google Analytics when you accept them on the consent banner:
+        </p>
+        <ul>
+          <li><strong>_ga</strong> — distinguishes unique visitors. Expires after 2 years.</li>
+          <li><strong>_ga_*</strong> — maintains session state for a specific property. Expires after 2 years.</li>
+        </ul>
+        <p>
+          These cookies collect anonymous usage data: page views, session duration, and traffic source. No personal identification is collected.
+        </p>
+
+        <h2>What this site does not use</h2>
+        <ul>
+          <li>No advertising cookies (Google Ads, Facebook Pixel, or equivalent)</li>
+          <li>No retargeting or tracking pixels</li>
+          <li>No third-party social media embeds that set cookies</li>
+        </ul>
+
+        <h2>Consent</h2>
+        <p>
+          When you visit this site for the first time, a banner asks whether you accept or decline analytics cookies. Your choice is stored in your browser's localStorage so the banner does not appear again on subsequent visits. If you accept, the Google Analytics cookies listed above are set. If you decline, no analytics cookies are set, and Google Analytics receives only cookieless pings (modeled, aggregate data without individual tracking).
+        </p>
+
+        <h2>Withdrawing consent</h2>
+        <p>
+          To withdraw consent after accepting, clear your browser's localStorage for this site and reload the page. The consent banner will reappear, and you can choose Decline. Alternatively, clear your browser's cookies for <code>faenx.github.io</code> to remove any already-set Google Analytics cookies.
+        </p>
+
+        <h2>Theme preference</h2>
+        <p>
+          The site stores a theme preference (dark or light mode) in localStorage under the key <code>mode</code>. This is a strictly necessary cookie-like mechanism: without it, the site cannot remember your visual preference between visits. It does not track you and is not covered by cookie consent requirements.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          Under the GDPR, you have the right to access, rectify, erase, or restrict the processing of your personal data. Since this site collects only anonymous analytics data and no personally identifiable information, these rights primarily mean you can withdraw consent at any time using the method above. For any questions, contact me on <a href={info.linkedin} target="_blank" rel="noopener noreferrer" style="color: var(--accent);">LinkedIn</a>.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If the site adds new cookies or changes its analytics setup, this page will be updated. The date of the last update appears below.
+        </p>
+        <p style="color: var(--text-dim); font-size: var(--text-sm);">
+          Last updated: 2026-12-10
+        </p>
+      </div>
+    </div>
+  </main>
+</Base>

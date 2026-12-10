@@ -1,0 +1,109 @@
+.banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-modal);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4) clamp(20px, 3vw, 40px);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.bannerVisible {
+  display: flex;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+.text {
+  margin: 0;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.btnAccept {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+}
+
+.btnAccept:hover {
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.btnDecline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btnDecline:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .btnAccept,
+  .btnDecline {
+    flex: 1;
+  }
+}
