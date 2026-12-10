@@ -534,5 +534,5 @@ export const outcomes: { metric: string; context: string; dora?: boolean }[] = [
   { metric: "60–80% networking cost reduction", context: "One World Analytics production infrastructure" },
   { metric: "Deployment frequency 2/week → 8/day", context: "DORA metric improvement after GitOps golden-path adoption", dora: true },
   { metric: "Lead time 2 days → 25 minutes", context: "Commit-to-production, after GitOps and template standardization", dora: true },
-  { metric: "2 portfolio systems", context: "Spanning platform and data platform systems" },
+  { metric: "49 commits ahead of upstream", context: "Dremio OSS fork: two-tier elastic executor scaling with scale-to-zero" },
 ];
