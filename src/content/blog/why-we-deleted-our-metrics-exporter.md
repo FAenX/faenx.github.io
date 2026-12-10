@@ -56,7 +56,7 @@ Counting pending jobs also meant the exporter had to understand the difference b
 
 We deleted the exporter.
 
-The query engine coordinator already knows how many executors it needs. It classifies every incoming query as small or large using the queue name as the primary signal and the plan cost as a secondary fallback. It knows which tier the query should run on. It knows how many queries are in each queue. The information that the exporter was trying to reconstruct from the outside was already inside the coordinator.
+The query engine coordinator already knows how many executors it needs. The work is documented in the [Dremio OSS Fork project](/projects/dremio-oss-fork/), 49 commits ahead of upstream. It classifies every incoming query as small or large using the queue name as the primary signal and the plan cost as a secondary fallback. It knows which tier the query should run on. It knows how many queries are in each queue. The information that the exporter was trying to reconstruct from the outside was already inside the coordinator.
 
 Instead of exporting a metric about the system's current state, the coordinator publishes its intent. For each tier, it publishes a Prometheus gauge that says how many executors it wants:
 

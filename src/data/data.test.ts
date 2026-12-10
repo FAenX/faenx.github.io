@@ -143,8 +143,12 @@ describe("portfolio data", () => {
       expect(pub.title.length).toBeGreaterThan(0);
       expect(pub.description.length).toBeGreaterThan(0);
       // Every URL must be a direct article link, not the bare Medium profile
-      expect(pub.url).toContain("medium.com/@emmanueldavidson/");
-      expect(pub.url.length).toBeGreaterThan("medium.com/@emmanueldavidson".length + 10);
+      const isMediumArticle = pub.url.includes("medium.com/@emmanueldavidson/");
+      const isPortfolioArticle = pub.url.includes("faenx.github.io/blog/");
+      expect(isMediumArticle || isPortfolioArticle).toBe(true);
+      if (isMediumArticle) {
+        expect(pub.url.length).toBeGreaterThan("medium.com/@emmanueldavidson".length + 10);
+      }
     }
   });
 

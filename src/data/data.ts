@@ -16,6 +16,7 @@ export const info = {
   location: "Nairobi, Kenya",
   image: "/hero-silhouette.png",
   period: "7+ years",
+  email: "kipronofb@gmail.com",
   linkedin: "https://www.linkedin.com/in/emmanuel-davidson/",
   medium: "https://medium.com/@emmanueldavidson",
   links: [

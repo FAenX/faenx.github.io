@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 
   const blogLinks = blogPosts.length > 0
-    ? `\n## Articles\n${blogPosts.map((post) => `- [${post.data.title}](https://faenx.github.io/blog/${post.id}.md)`).join('\n')}\n`
+    ? `\n## Articles\n${blogPosts.map((post) => `- [${post.data.title}](https://faenx.github.io/blog/${post.id}.md) — ${post.data.description}`).join('\n')}\n`
     : '';
 
   // Insert article links before the "Full content" section

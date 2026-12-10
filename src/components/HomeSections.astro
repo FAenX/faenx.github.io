@@ -61,6 +61,7 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
         {/* TODO(owner): supply architecture diagrams in design-inputs/ for hero visual */}
         <div class={styles.cta}>
           <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
+          <a class={`${styles.button} ${styles.buttonSecondary}`} href={`mailto:${info.email}`}>Email</a>
           <a class={`${styles.button} ${styles.buttonSecondary} ${styles.resumeBtn}`} href="/resume.pdf" download>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -223,6 +224,7 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
     <p class={styles.contactAvailability}>Currently open to platform engineering, data platform, and agent systems roles.</p>
     <div class={styles.contactGrid}>
       <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
+      <a class={`${styles.button} ${styles.buttonSecondary}`} href={`mailto:${info.email}`}>Email</a>
     </div>
     <details class={styles.contactDetails}>
       <summary>Also on GitHub, Medium, and resume</summary>

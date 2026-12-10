@@ -7,7 +7,7 @@ keywords: ["platform engineering", "golden path", "secrets management", "kuberne
 draft: false
 ---
 
-We built the Rusha platform so teams could deploy to Kubernetes without rebuilding the same delivery plumbing. Golden-path templates, base images, GitOps workflows, secrets management. The standard pattern for secrets was Vault, then External Secrets Operator, then a Kubernetes Secret. It worked for 95% of the services on the platform. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
+We built the [Rusha platform](/projects/rusha/) so teams could deploy to Kubernetes without rebuilding the same delivery plumbing. Golden-path templates, base images, GitOps workflows, secrets management. The standard pattern for secrets was Vault, then External Secrets Operator, then a Kubernetes Secret. It worked for 95% of the services on the platform. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
 
 ## The problem with golden paths
 

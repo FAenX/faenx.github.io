@@ -4,22 +4,48 @@ import { crawlProjects, personPage, domainsAndSkillsCard } from '../../data/sear
 import { info, experiences, certifications, education } from '../../data/data';
 import styles from '../../pages/SearchPages.module.css';
 
+const SITE = 'https://faenx.github.io';
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   name: personPage.title,
   description: personPage.description,
-  url: `https://faenx.github.io/${personPage.slug}/`,
+  url: `${SITE}/${personPage.slug}/`,
   mainEntity: {
     "@type": "Person",
     name: info.name,
     alternateName: "Emmanuel Davidson",
     jobTitle: info.title,
-    sameAs: info.links.map((link) => link.href),
+    sameAs: [...info.links.map((link) => link.href), "https://github.com/FAenX/FAenX"],
     knowsAbout: [
       "platform engineering", "kubernetes", "gitops", "data platforms",
       "agent systems", "applied analytics", "cloud architecture", "observability",
+      "multi-tenant isolation", "elastic autoscaling",
+      "multi-agent orchestration", "zero-trust networking",
+      "secrets lifecycle management", "scale-to-zero",
     ],
+  },
+};
+
+const professionalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Platform Engineering & Architecture",
+  description: "Platform engineering, data platform engineering, agent systems, and applied analytics. Architecture, backend, frontend, and DevOps.",
+  provider: {
+    "@type": "Person",
+    name: info.name,
+    jobTitle: info.title,
+    url: SITE,
+    sameAs: info.links.map((l) => l.href),
+  },
+  areaServed: "Global",
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    priceCurrency: "USD",
+    description: "Open to platform engineering, data platform, and agent systems roles.",
   },
 };
 
@@ -30,8 +56,8 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
   title={personPage.title}
   description={personPage.description}
   path={`/${personPage.slug}/`}
-  keywords={personPage.keywords}
-  jsonLd={personSchema}
+  keywords={[...personPage.keywords, "multi-tenant isolation", "elastic autoscaling", "multi-agent orchestration", "zero-trust networking", "secrets lifecycle", "scale-to-zero"]}
+  jsonLd={[personSchema, professionalServiceSchema]}
   markdownUrl="/emmanuel-davidson.md"
 >
   <main id="main">
@@ -153,6 +179,7 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
       <p class={styles.body}>Open to platform engineering, data platform, and agent systems roles.</p>
       <div class={styles.cta}>
         <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href={`mailto:${info.email}`}>Email</a>
         <a class={`${styles.button} ${styles.buttonSecondary}`} href={info.links.find((l) => l.name === 'GitHub')?.href} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </section>
