@@ -314,6 +314,13 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    title: "Your Engineering Records Are a Production System",
+    description:
+      "Process records rot like production data: locks pinned to dead refs, evidence referenced by paths nobody resolves, ownership recorded as a bare string. They need the same architecture: validation, integrity, identity, and garbage collection.",
+    url: "https://faenx.github.io/blog/your-engineering-records-are-a-production-system/",
+    date: "2026-12-13",
+  },
+  {
     title: "Why We Deleted Our Metrics Exporter",
     description:
       "A KEDA-based metrics exporter counted running jobs to decide scaling. With zero executors, all jobs were pending. The fix was deleting the exporter.",
@@ -527,35 +534,31 @@ export const projects: Project[] = [
 ];
 
 /**
- * Checkable proof for portfolio claims. Every row points at a public source
- * anyone can open. Do not add a row unless the claim is verifiable at `url`.
- * Unconfirmed metrics (networking-cost percentages, before/after DORA numbers)
- * are banned by AGENTS.md until the owner explicitly confirms them.
+ * Generalized proof points — capability statements derived from real,
+ * verifiable work (see docs/portfolio_contract.md). Each statement must
+ * trace to a project in this file or to an evidence source in AGENTS.md.
+ * Numbers appear only where honest and confirmed; the banned-metric list in
+ * AGENTS.md is absolute.
  */
-export const evidence: { claim: string; source: string; url: string }[] = [
+export const proofPoints: { statement: string; grounding: string }[] = [
   {
-    claim: "Query-engine fork 49 commits ahead of upstream, with two-tier elastic executor scaling and scale-to-zero",
-    source: "Rusha-Corp/dremio-oss compare view",
-    url: "https://github.com/Rusha-Corp/dremio-oss/compare/dremio%3Adremio-oss%3Amaster...master",
+    statement: "Query compute that follows demand. Executors scale from zero on gauges the query engine itself publishes, so cost tracks actual load instead of provisioned capacity.",
+    grounding: "Data query engine fork, Rusha-Corp",
   },
   {
-    claim: "Platform work in public repos: golden-path starter templates, vulnerability-scanned base images, and data stack infrastructure",
-    source: "Rusha-Corp org",
-    url: "https://github.com/Rusha-Corp",
+    statement: "A deployment platform product teams ship on. Eight services split by failure mode, with golden-path templates tenants inherit instead of rebuilding delivery plumbing.",
+    grounding: "Rusha multi-tenant platform, Rusha-Corp",
   },
   {
-    claim: "Biodiversity data work in public repos: Cali Fund allocation model, GBIF occurrence-source analysis, linguistic diversity mapping",
-    source: "tierravivaai org",
-    url: "https://github.com/tierravivaai",
+    statement: "Biodiversity intelligence end to end. Ingest, modeling, analytics, agent workflows, and serving on one system, including a fund-allocation model that 142 Parties can inspect and test.",
+    grounding: "TierraViva AI, One World Analytics",
   },
   {
-    claim: "8 technical articles on Kubernetes, data engineering, agent systems, and API design",
-    source: "Medium",
-    url: "https://medium.com/@emmanueldavidson",
+    statement: "An engineering process that validates itself. Phased delivery where the records are machine-checked, so AI-assisted work stays reviewable, traceable, and honest.",
+    grounding: "Contract-driven protocol, Rusha-Corp",
   },
   {
-    claim: "KCNA certification (LF-urra1y7iek), valid through May 2028",
-    source: "Credly badge",
-    url: "https://www.credly.com/badges/8c88fa2d-8bb9-4a6b-861e-0851f62cf0d7",
+    statement: "Security architecture woven through the platform rather than bolted on: zero-trust networking, hierarchical RBAC, and secrets managed through a vault lifecycle.",
+    grounding: "All production platforms",
   },
 ];

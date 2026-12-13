@@ -7,7 +7,7 @@ import {
   education,
   publications,
   domains,
-  evidence,
+  proofPoints,
   type Project,
 } from "./data";
 import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGen";
@@ -240,7 +240,7 @@ describe("portfolio data", () => {
       "self-service adoption",
     ];
     const dataSurface = JSON.stringify({
-      info, experiences, projects, domains, evidence, certifications, education, publications,
+      info, experiences, projects, domains, proofPoints, certifications, education, publications,
     });
     const markdownSurfaces = [homeMarkdown(), personMarkdown(), llmsTxt(), llmsFullTxt()];
     for (const bannedStr of banned) {
@@ -257,21 +257,25 @@ describe("portfolio data", () => {
     }
   });
 
-  it("evidence rows are complete, https-linked, and match public counts", () => {
-    expect(evidence.length).toBeGreaterThanOrEqual(5);
-    for (const row of evidence) {
-      expect(row.claim.length, `claim too short: ${row.claim}`).toBeGreaterThan(10);
-      expect(row.source.length, `source label too short: ${row.source}`).toBeGreaterThan(2);
-      expect(row.url.startsWith("https://"), `evidence url must be https: ${row.url}`).toBe(true);
+  it("proof points are generalized capability statements grounded in real work", () => {
+    expect(proofPoints.length).toBeGreaterThanOrEqual(4);
+    const groundingRe = /Rusha-Corp|One World Analytics|platforms/i;
+    for (const row of proofPoints) {
+      expect(
+        row.statement.length,
+        `statement too short to be a generalization: ${row.statement}`
+      ).toBeGreaterThan(40);
+      expect(
+        row.statement,
+        "statements generalize; raw evidence (urls, commit counts, badge ids) belongs on project pages"
+      ).not.toMatch(/https?:\/\/|commits ahead|credly/i);
+      expect(row.grounding, `grounding missing for: ${row.statement}`).toMatch(groundingRe);
     }
-    const mediumRow = evidence.find((r) => r.url === "https://medium.com/@emmanueldavidson");
-    const mediumCount = publications.filter((p) => p.url.includes("medium.com")).length;
-    expect(
-      mediumRow?.claim,
-      "article-count claim must match the number of Medium-hosted publications (the verify link is Medium)"
-    ).toContain(`${mediumCount} technical articles`);
-    const forkRow = evidence.find((r) => r.url.includes("dremio-oss/compare"));
-    expect(forkRow?.claim).toContain("49 commits ahead");
+    // Every proof point traces to the flagship systems in data.ts
+    const dataSurface = JSON.stringify(projects);
+    expect(dataSurface).toContain("dremio-oss-fork");
+    expect(dataSurface).toContain("rusha");
+    expect(dataSurface).toContain("tierraviva");
   });
 
   it("domain slugs form the canonical AI-SEO landing-page list", () => {

@@ -1,5 +1,5 @@
 ---
-import { info, projects, domains, evidence, publications, certifications } from '../data/data';
+import { info, projects, domains, proofPoints, publications, certifications } from '../data/data';
 import { personPage } from '../data/searchPages';
 import styles from '../components/HomeSections.module.css';
 
@@ -108,22 +108,20 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  {/* 03 — Proof points (Evidence) */}
-  <section class={`${styles.container} ${styles.section}`} id="evidence">
+  {/* 03 — Proof points (generalized, per docs/portfolio_contract.md) */}
+  <section class={`${styles.container} ${styles.section}`} id="outcomes">
     <p class={styles.sectionLabel}>{sectionNum(3)}/Proof points</p>
-    <h2 class={styles.sectionTitle}>Proof you can check.</h2>
-    <p class={styles.sectionIntro}>Claims from this portfolio, each linked to the public source it comes from.</p>
+    <h2 class={styles.sectionTitle}>What the work delivers.</h2>
+    <p class={styles.sectionIntro}>What teams get when they hire this experience, grounded in the systems behind it.</p>
     <table class={styles.outcomesTable}>
       <thead>
-        <tr><th>Claim</th><th>Verify</th></tr>
+        <tr><th>What the work delivers</th><th>Where it comes from</th></tr>
       </thead>
       <tbody>
-        {evidence.map((row) => (
+        {proofPoints.map((row) => (
           <tr>
-            <td class={styles.outcomeClaimCell}>{row.claim}</td>
-            <td class={styles.outcomeContextCell}>
-              <a class={styles.textLink} href={row.url} target="_blank" rel="noopener noreferrer">{row.source} →</a>
-            </td>
+            <td class={styles.outcomeClaimCell}>{row.statement}</td>
+            <td class={styles.outcomeContextCell}>{row.grounding}</td>
           </tr>
         ))}
       </tbody>

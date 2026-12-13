@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { crawlProjects, personPage, domainsAndSkillsCard } from '../../data/searchPages';
-import { info, experiences, certifications, education, evidence } from '../../data/data';
+import { info, experiences, certifications, education, proofPoints } from '../../data/data';
 import styles from '../../pages/SearchPages.module.css';
 
 const SITE = 'https://faenx.github.io';
@@ -85,18 +85,15 @@ const relatedProjects = crawlProjects.filter((p) => personPage.relatedProjectIds
       ))}
     </section>
 
-    <section class={styles.section} id="checkable-proof">
-      <h2 class={styles.sectionTitle}>Checkable proof</h2>
+    <section class={styles.section} id="outcomes">
+      <h2 class={styles.sectionTitle}>What the work delivers</h2>
       <p class={styles.body}>
-        Claims from this portfolio, each linked to the public source it comes from.
+        What teams get when they hire this experience, grounded in the systems behind it.
       </p>
       <ul class={styles.list}>
-        {evidence.map((row) => (
+        {proofPoints.map((row) => (
           <li>
-            {row.claim}{' '}
-            <a href={row.url} target="_blank" rel="noopener noreferrer" class={styles.certVerify}>
-              {row.source} →
-            </a>
+            {row.statement} <em>({row.grounding})</em>
           </li>
         ))}
       </ul>

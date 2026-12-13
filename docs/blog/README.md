@@ -2,6 +2,8 @@
 
 Biweekly technical articles grounded in real work: Rusha, TierraViva, the Dremio OSS fork, and the contract-driven engineering protocol. Every claim traces to evidence in the repos or `data.ts`.
 
+Binding contract: `docs/article_contract.md` governs topic selection, structure, the revision pass, and diagrams. This README is the backlog and process index; the contract has precedence where they overlap.
+
 ## Voice
 
 First-person, experience-driven. Opens with a specific failure or decision, argues a clear thesis with real code and real architecture, takes a position, ends on the last useful point without recapping. The model is the "Stop Letting AI Architect Your Platform Into a Mess" article, not the explainer-style pieces.
@@ -47,7 +49,7 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 ## Topic backlog
 
 ### 1. Platform Engineering — "Your Golden Path Is Only as Good as Its Exceptions"
-- **Status:** Drafted
+- **Status:** Published (2026-12-08)
 - **Thesis:** Golden-path templates fail when the exception path (the 5% case where the standard is wrong) is not documented. The NATS signing key story, expanded into a general principle.
 - **Evidence:** Rusha-Corp golden-path templates, base images, contract-driven engineering protocol exception rules, the signing key example.
 - **Diagram:** Standard secret flow (Vault -> ESO -> K8s Secret) vs. exception path (Vault API only), with the decision point.
@@ -59,37 +61,44 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 - **Evidence:** Rusha-Corp/dremio-oss (49 commits ahead), archived dremio-keda-exporter, ElasticResourceAllocator, QueueType single source of truth.
 - **Diagram:** Circular dependency (exporter -> count jobs -> decide scaling -> no executors -> no jobs -> never scale) vs. replacement (coordinator -> Prometheus gauge -> autoscaler -> StatefulSet).
 
-### 3. Agent Systems — "When to Not Use an Agent"
+### 3. Platform Engineering — "Your Engineering Records Are a Production System"
+- **Status:** Published
+- **Date:** 2026-12-13
+- **Thesis:** Process records rot like production data. The contract-engineering record sweep found five failure modes, none from carelessness, all from the world moving around correct-on-day-one records. The fix is the data-system architecture: validate on write, integrity data describing the present, identity on every row, data fixes separated from process changes, grooming as garbage collection.
+- **Evidence:** Rusha-Corp/contract-engineering-skills, CENG-T036 correction sweep, the grooming-workflow design (PR #50), the five record failures in the article.
+- **Diagram:** Documentation treatment (write, file, trust; rot found by collision) vs. production treatment (validate on write, doctor walk, grooming report, light maintenance lane), plus the row-level defenses strip.
+
+### 4. Agent Systems — "When to Not Use an Agent"
 - **Status:** Pending
 - **Thesis:** Product judgment in agent systems means recognizing when a deterministic workflow beats an agent. Agents earn their complexity only when the reasoning step is genuinely non-deterministic.
 - **Evidence:** TierraViva agent orchestration with specialist routing, the "default to less model autonomy" principle, human-in-the-loop approval flows.
 - **Diagram:** Decision tree: deterministic workflow vs. agent, with the criteria that push you toward each.
 
-### 4. Applied Analytics — "3.7 Billion Records, One Question"
+### 5. Applied Analytics — "3.7 Billion Records, One Question"
 - **Status:** Pending
 - **Thesis:** The GBIF occurrence-source analysis started as one question and required a specific pipeline architecture to answer at scale. The analytics that matters answers a real question.
 - **Evidence:** tierravivaai/gbif_occurrence_source, 3.7B records.
 - **Diagram:** Data flow from GBIF API through processing to the answer, showing scale at each stage.
 
-### 5. Platform Engineering — "Eight Services, One Platform: How to Draw Service Boundaries"
+### 6. Platform Engineering — "Eight Services, One Platform: How to Draw Service Boundaries"
 - **Status:** Pending
 - **Thesis:** The Rusha platform's eight services exist because each has a different failure mode and a different consumer. Split services by failure mode, not by feature.
 - **Evidence:** Rusha-Corp org, the eight services (api, build, deploy, gate, scan, verify, pod-monitor, billing), event-driven orchestration.
 - **Diagram:** The eight services with their boundaries, failure modes, and consumers.
 
-### 6. Data Platform Engineering — "Two-Tier Executor Scaling: The Cold Start Problem Nobody Talks About"
+### 7. Data Platform Engineering — "Two-Tier Executor Scaling: The Cold Start Problem Nobody Talks About"
 - **Status:** Pending
 - **Thesis:** Two-tier elastic scaling works until executors scale to zero and back. Cold-start guards, idle reset timers, and wall-clock backstops are the unglamorous engineering that makes scale-to-zero work.
 - **Evidence:** dremio-oss fork, cold-start guard, idle-reset thread, 30-min threshold, 90-min wall-clock backstop.
 - **Diagram:** Timeline showing scale-down, idle period, cold-start guard, and scale-up with timing constraints.
 
-### 7. Agent Systems — "The Model Gateway Is Not a Load Balancer"
+### 8. Agent Systems — "The Model Gateway Is Not a Load Balancer"
 - **Status:** Pending
 - **Thesis:** A model gateway's job is routing, pricing control, and interface compatibility, not round-robin distribution. Treating it like a load balancer leads to cost surprises and capability mismatches.
 - **Evidence:** Rusha-CLients/llm-gateway, TierraViva model gateway interface.
 - **Diagram:** Gateway routing logic: request -> capability matching -> model selection -> pricing check -> dispatch.
 
-### 8. Applied Analytics — "The Cali Fund Allocation Model: Making Policy Computable"
+### 9. Applied Analytics — "The Cali Fund Allocation Model: Making Policy Computable"
 - **Status:** Pending
 - **Thesis:** The CBD AHTEG needed an allocation model that 142 Parties could inspect, test, and trust. Building it required translating policy into code with sensitivity tests and stewardship overlays.
 - **Evidence:** tierravivaai/cali-fund-allocation-model, inverted-un-scale, 142 Parties in six bands.
@@ -99,14 +108,15 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 
 | # | Domain | Title | Status | Date |
 |---|--------|-------|--------|------|
-| 1 | Platform Engineering | Your Golden Path Is Only as Good as Its Exceptions | Drafted | 2026-12-08 |
+| 1 | Platform Engineering | Your Golden Path Is Only as Good as Its Exceptions | Published | 2026-12-08 |
 | 2 | Data Platform Engineering | Why We Deleted Our Metrics Exporter | Published | 2026-12-10 |
-| 3 | Agent Systems | When to Not Use an Agent | Pending | — |
-| 4 | Applied Analytics | 3.7 Billion Records, One Question | Pending | — |
-| 5 | Platform Engineering | Eight Services, One Platform | Pending | — |
-| 6 | Data Platform Engineering | Two-Tier Executor Scaling | Pending | — |
-| 7 | Agent Systems | The Model Gateway Is Not a Load Balancer | Pending | — |
-| 8 | Applied Analytics | The Cali Fund Allocation Model | Pending | — |
+| 3 | Platform Engineering | Your Engineering Records Are a Production System | Published | 2026-12-13 |
+| 4 | Agent Systems | When to Not Use an Agent | Pending | — |
+| 5 | Applied Analytics | 3.7 Billion Records, One Question | Pending | — |
+| 6 | Platform Engineering | Eight Services, One Platform | Pending | — |
+| 7 | Data Platform Engineering | Two-Tier Executor Scaling | Pending | — |
+| 8 | Agent Systems | The Model Gateway Is Not a Load Balancer | Pending | — |
+| 9 | Applied Analytics | The Cali Fund Allocation Model | Pending | — |
 
 ## Rules
 

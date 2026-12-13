@@ -1,4 +1,4 @@
-import { info, projects, domains, evidence, publications, certifications, experiences, education } from './data';
+import { info, projects, domains, proofPoints, publications, certifications, experiences, education } from './data';
 import { personPage, crawlProjects } from './searchPages';
 
 const SITE = 'https://faenx.github.io';
@@ -8,7 +8,7 @@ export function homeMarkdown(): string {
   const featured = projects;
   return `# ${info.name} — ${info.title}
 
-${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. Every claim on this page links to a source you can check.
+${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems.
 
 - Location: ${info.location} (UTC+3)
 - LinkedIn: ${info.linkedin}
@@ -28,9 +28,9 @@ ${d.abilities.slice(0, 3).map(a => '- ' + a).join('\n')}
 **Skills:** ${d.skills.slice(0, 5).join(', ')}
 `).join('\n')}
 
-## Evidence
+## What the work delivers
 
-${evidence.map(e => `- ${e.claim} — [${e.source}](${e.url})`).join('\n')}
+${proofPoints.map(p => `- ${p.statement} (${p.grounding})`).join('\n')}
 
 ## Selected projects
 
@@ -65,9 +65,9 @@ ${s.body}
 ${s.bullets ? '\n' + s.bullets.map(b => '- ' + b).join('\n') : ''}
 `).join('\n')}
 
-## Checkable proof
+## What the work delivers
 
-${evidence.map(e => `- ${e.claim} — [${e.source}](${e.url})`).join('\n')}
+${proofPoints.map(p => `- ${p.statement} (${p.grounding})`).join('\n')}
 
 ## Experience
 

@@ -13,7 +13,7 @@ We built the [Rusha platform](/projects/rusha/) so teams could deploy to Kuberne
 
 A golden path is a set of templates and conventions that teams inherit instead of making their own choices. Rusha ships starter templates across data and web stacks, vulnerability-scanned base images that get rebuilt weekly, and a GitOps delivery workflow with drift detection and zero-downtime rollouts. The idea is that a new service gets a working CI/CD pipeline, ingress, TLS, secrets management, and environment isolation without anyone writing the same Helm chart for the tenth time.
 
-This works. Deployment frequency went from twice a week to eight times a day after we adopted GitOps and standardized on templates. Lead time dropped from two days to twenty-five minutes. Teams stopped arguing about infrastructure choices and started shipping.
+This works. Once teams inherited templates and a GitOps workflow instead of assembling delivery plumbing per service, they shipped smaller changes more often and stopped arguing about infrastructure choices. The specific numbers vary by team and I am not going to invent them here; the change in rhythm was visible without a dashboard.
 
 The problem is that golden paths encode the 95% case. They encode the pattern that works for most services most of the time. The 5% case, the exception, is where the standard pattern is not just suboptimal but actively dangerous. And the golden path does not come with an exceptions document.
 
