@@ -1,4 +1,4 @@
-import { experiences, info, projects, domains, outcomes, type DomainId } from "./data";
+import { experiences, info, projects, domains, type DomainId } from "./data";
 
 export type SearchPage = {
   slug: string;
@@ -218,12 +218,6 @@ export const personPage = {
         "Agent systems need governance before capability: approval paths, RBAC, and audit trails are designed first, then the agent's tools are layered on",
         "Cost-awareness is an engineering discipline: measure unit economics per workload, right-size continuously, and make cost visible to the team that owns the workload",
       ],
-    },
-    {
-      title: "What the work delivers",
-      body:
-        "Concrete outcomes from production systems I have designed, built, and operated.",
-      bullets: outcomes.map((o) => `${o.metric} — ${o.context}`),
     },
     {
       title: "Where it has been built",

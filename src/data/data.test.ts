@@ -7,8 +7,10 @@ import {
   education,
   publications,
   domains,
+  evidence,
   type Project,
 } from "./data";
+import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGen";
 
 describe("portfolio data", () => {
   it("identity is Emmanuel K. Davidson, Platform Engineer & Architect", () => {
@@ -229,6 +231,47 @@ describe("portfolio data", () => {
         expect(skill, `domain ${domain.id} skill`).not.toMatch(bannedRe);
       }
     }
+  });
+
+  it("no unconfirmed metrics in data or generated markdown (AGENTS.md ban list)", () => {
+    const banned = [
+      "60–80%", "60-80%", "networking cost", "8/day", "2/week",
+      "25 minutes", "78%", "25+ services", "P95", "3 environments",
+      "self-service adoption",
+    ];
+    const dataSurface = JSON.stringify({
+      info, experiences, projects, domains, evidence, certifications, education, publications,
+    });
+    const markdownSurfaces = [homeMarkdown(), personMarkdown(), llmsTxt(), llmsFullTxt()];
+    for (const bannedStr of banned) {
+      expect(
+        dataSurface,
+        `data surface must not contain unconfirmed metric "${bannedStr}"`
+      ).not.toContain(bannedStr);
+      for (const md of markdownSurfaces) {
+        expect(
+          md,
+          `generated markdown must not contain unconfirmed metric "${bannedStr}"`
+        ).not.toContain(bannedStr);
+      }
+    }
+  });
+
+  it("evidence rows are complete, https-linked, and match public counts", () => {
+    expect(evidence.length).toBeGreaterThanOrEqual(5);
+    for (const row of evidence) {
+      expect(row.claim.length, `claim too short: ${row.claim}`).toBeGreaterThan(10);
+      expect(row.source.length, `source label too short: ${row.source}`).toBeGreaterThan(2);
+      expect(row.url.startsWith("https://"), `evidence url must be https: ${row.url}`).toBe(true);
+    }
+    const mediumRow = evidence.find((r) => r.url === "https://medium.com/@emmanueldavidson");
+    const mediumCount = publications.filter((p) => p.url.includes("medium.com")).length;
+    expect(
+      mediumRow?.claim,
+      "article-count claim must match the number of Medium-hosted publications (the verify link is Medium)"
+    ).toContain(`${mediumCount} technical articles`);
+    const forkRow = evidence.find((r) => r.url.includes("dremio-oss/compare"));
+    expect(forkRow?.claim).toContain("49 commits ahead");
   });
 
   it("domain slugs form the canonical AI-SEO landing-page list", () => {

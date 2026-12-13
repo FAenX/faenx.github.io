@@ -1,4 +1,4 @@
-import { info, projects, domains, outcomes, publications, certifications, experiences, education } from './data';
+import { info, projects, domains, evidence, publications, certifications, experiences, education } from './data';
 import { personPage, crawlProjects } from './searchPages';
 
 const SITE = 'https://faenx.github.io';
@@ -8,7 +8,7 @@ export function homeMarkdown(): string {
   const featured = projects;
   return `# ${info.name} — ${info.title}
 
-${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. He cut lead time from 2 days to 25 minutes and increased deploy frequency from 2/week to 8/day.
+${info.name} builds and operates cloud-native platforms, data infrastructure, and agent systems. Every claim on this page links to a source you can check.
 
 - Location: ${info.location} (UTC+3)
 - LinkedIn: ${info.linkedin}
@@ -28,9 +28,9 @@ ${d.abilities.slice(0, 3).map(a => '- ' + a).join('\n')}
 **Skills:** ${d.skills.slice(0, 5).join(', ')}
 `).join('\n')}
 
-## Outcomes
+## Evidence
 
-${outcomes.map(o => `- ${o.metric} — ${o.context}`).join('\n')}
+${evidence.map(e => `- ${e.claim} — [${e.source}](${e.url})`).join('\n')}
 
 ## Selected projects
 
@@ -64,6 +64,10 @@ ${personPage.sections.map(s => `### ${s.title}
 ${s.body}
 ${s.bullets ? '\n' + s.bullets.map(b => '- ' + b).join('\n') : ''}
 `).join('\n')}
+
+## Checkable proof
+
+${evidence.map(e => `- ${e.claim} — [${e.source}](${e.url})`).join('\n')}
 
 ## Experience
 

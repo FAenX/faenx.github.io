@@ -57,7 +57,7 @@ export const experiences: ExperienceEntry[] = [
       "Analytics — Delivered GBIF occurrence-source analysis of 3.7B records, Glottolog × Ecoregions linguistic diversity mapping, and executive BI dashboards.",
       "Full-Stack Delivery — Built serving surfaces (APIs and web UIs) that expose data and agent capabilities to operators and decision-makers.",
       "Security — Enforced RBAC-gated agent operations, secrets audits, Kubernetes security contexts, and secrets-in-vault lifecycle management across all platform workloads.",
-      "Cost & Infrastructure Efficiency — Reduced networking costs 60–80% across production environments through autoscaling, resource rightsizing, and elastic executor management.",
+      "Cost & Infrastructure Efficiency — Cut compute cost by scaling query executors from zero based on published demand gauges, with resource rightsizing across coordinator and executor tiers.",
       "Full DevOps Ownership — Owned CI/CD pipelines, infrastructure automation, container registry management, production observability, and zero-downtime GitOps deployments.",
     ],
   },
@@ -460,7 +460,7 @@ export const projects: Project[] = [
     role: "Lead architect. Owned architecture, implementation, DevOps, and production operations across all six capability areas.",
     approach: "Data engineering: orchestrated ingest and mining pipelines, distributed processing on transactional lakehouse storage, and a query-serving layer with two-tier elastic autoscaling. Data modeling: transformation layers plus domain models including the Cali Fund allocation model (Inverted UN Scale for the CBD AHTEG, 142 Parties in six bands) with interactive stewardship overlays and sensitivity tests. Analytics: GBIF occurrence-source analysis of 3.7B records, Glottolog × Ecoregions linguistic diversity mapping, and BI dashboards. Agentic workflows: multi-agent orchestration with specialist routing, a compatible model gateway interface, and human-in-the-loop approval flows. Full-stack serving: APIs and web UIs. Security: RBAC-gated agent operations, Kubernetes security contexts, and secrets-in-vault lifecycle management. All infrastructure runs on AWS with GitOps delivery.",
     projectOutcomes: [
-      "60-80% networking cost reduction across production infrastructure",
+      "Query executors scale to zero when idle, so infrastructure cost tracks actual query load instead of provisioned capacity",
       "Two-tier executor auto-scaling with graceful scale-down controls cost while maintaining query latency",
       "Data quality validation as a pipeline concern",
       "Cali Fund allocation model published and used in CBD AHTEG allocation methodology",
@@ -527,13 +527,35 @@ export const projects: Project[] = [
 ];
 
 /**
- * Concrete production outcomes — measurable results from real systems.
- * `dora` marks the four DORA metrics so they can be highlighted consistently.
- * Surfaced as a structured list on the Person page instead of buried in prose.
+ * Checkable proof for portfolio claims. Every row points at a public source
+ * anyone can open. Do not add a row unless the claim is verifiable at `url`.
+ * Unconfirmed metrics (networking-cost percentages, before/after DORA numbers)
+ * are banned by AGENTS.md until the owner explicitly confirms them.
  */
-export const outcomes: { metric: string; context: string; dora?: boolean }[] = [
-  { metric: "60–80% networking cost reduction", context: "One World Analytics production infrastructure" },
-  { metric: "Deployment frequency 2/week → 8/day", context: "DORA metric improvement after GitOps golden-path adoption", dora: true },
-  { metric: "Lead time 2 days → 25 minutes", context: "Commit-to-production, after GitOps and template standardization", dora: true },
-  { metric: "49 commits ahead of upstream", context: "Dremio OSS fork: two-tier elastic executor scaling with scale-to-zero" },
+export const evidence: { claim: string; source: string; url: string }[] = [
+  {
+    claim: "Query-engine fork 49 commits ahead of upstream, with two-tier elastic executor scaling and scale-to-zero",
+    source: "Rusha-Corp/dremio-oss compare view",
+    url: "https://github.com/Rusha-Corp/dremio-oss/compare/dremio%3Adremio-oss%3Amaster...master",
+  },
+  {
+    claim: "Platform work in public repos: golden-path starter templates, vulnerability-scanned base images, and data stack infrastructure",
+    source: "Rusha-Corp org",
+    url: "https://github.com/Rusha-Corp",
+  },
+  {
+    claim: "Biodiversity data work in public repos: Cali Fund allocation model, GBIF occurrence-source analysis, linguistic diversity mapping",
+    source: "tierravivaai org",
+    url: "https://github.com/tierravivaai",
+  },
+  {
+    claim: "8 technical articles on Kubernetes, data engineering, agent systems, and API design",
+    source: "Medium",
+    url: "https://medium.com/@emmanueldavidson",
+  },
+  {
+    claim: "KCNA certification (LF-urra1y7iek), valid through May 2028",
+    source: "Credly badge",
+    url: "https://www.credly.com/badges/8c88fa2d-8bb9-4a6b-861e-0851f62cf0d7",
+  },
 ];

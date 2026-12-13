@@ -518,14 +518,9 @@
   vertical-align: top;
 }
 
-.outcomeRowDora td {
-  font-weight: 600;
-}
-
-.outcomeMetricCell {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  white-space: nowrap;
+.outcomeClaimCell {
+  color: var(--text);
+  font-weight: 500;
 }
 
 .outcomeContextCell {
@@ -711,9 +706,6 @@
     overflow-x: auto;
   }
 
-  .outcomeMetricCell {
-    white-space: normal;
-  }
   .resumeBtn {
     margin-left: 0;
   }

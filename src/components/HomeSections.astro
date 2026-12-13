@@ -1,5 +1,5 @@
 ---
-import { info, projects, domains, outcomes, publications, certifications } from '../data/data';
+import { info, projects, domains, evidence, publications, certifications } from '../data/data';
 import { personPage } from '../data/searchPages';
 import styles from '../components/HomeSections.module.css';
 
@@ -108,20 +108,22 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  {/* 03 — Proof points (Outcomes) */}
-  <section class={`${styles.container} ${styles.section}`} id="outcomes">
+  {/* 03 — Proof points (Evidence) */}
+  <section class={`${styles.container} ${styles.section}`} id="evidence">
     <p class={styles.sectionLabel}>{sectionNum(3)}/Proof points</p>
-    <h2 class={styles.sectionTitle}>What the work delivers.</h2>
-    <p class={styles.sectionIntro}>Concrete outcomes from production systems I have designed, built, and operated.</p>
+    <h2 class={styles.sectionTitle}>Proof you can check.</h2>
+    <p class={styles.sectionIntro}>Claims from this portfolio, each linked to the public source it comes from.</p>
     <table class={styles.outcomesTable}>
       <thead>
-        <tr><th>Metric</th><th>Context</th></tr>
+        <tr><th>Claim</th><th>Verify</th></tr>
       </thead>
       <tbody>
-        {outcomes.map((outcome) => (
-          <tr class={outcome.dora ? styles.outcomeRowDora : undefined}>
-            <td class={styles.outcomeMetricCell}>{outcome.metric}</td>
-            <td class={styles.outcomeContextCell}>{outcome.context}</td>
+        {evidence.map((row) => (
+          <tr>
+            <td class={styles.outcomeClaimCell}>{row.claim}</td>
+            <td class={styles.outcomeContextCell}>
+              <a class={styles.textLink} href={row.url} target="_blank" rel="noopener noreferrer">{row.source} →</a>
+            </td>
           </tr>
         ))}
       </tbody>

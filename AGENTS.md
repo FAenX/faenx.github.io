@@ -26,7 +26,7 @@ src/
     Base.astro       # HTML head, SEO meta, JSON-LD, theme script, GA, markdown alternate links
   components/
     SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy
-    HomeSections.astro  # homepage sections (hero, projects, about, domains, outcomes, publications, contact)
+    HomeSections.astro  # homepage sections (hero, projects, about, domains, evidence, publications, contact)
   pages/
     index.astro              # home page
     emmanuel-davidson/index.astro  # about / person page
@@ -63,6 +63,7 @@ All content lives in `src/data/data.ts`. The page components, the markdown copie
 
 - Never invent claims, metrics, or experiences that are not in `data.ts` or confirmed by the owner.
 - The following metrics were removed because they are unconfirmed: "78% self-service adoption within 6 months", "25+ services", "3 environments in 6 months", "P95 latency target". Do not add them back without explicit confirmation.
+- The following metrics were also removed on 2026-12-13 after the owner could not confirm them: "60–80% networking cost reduction", "deployment frequency 2/week → 8/day", "lead time 2 days → 25 minutes". They were AI-fabricated quantifications of real scale-to-zero work. Every proof point must now link to a public source (`evidence` array in `data.ts`); a unit test guards against these strings returning.
 - Never read, print, or expose `cv/job_site_credentials.md`. It contains sensitive data.
 - The site ships zero JavaScript. All interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by a single inline script in SiteNav.astro. Do not add client-side frameworks.
 - CSS Modules are used for component styles. The existing `.module.css` files are reused unchanged by the Astro components. Do not rewrite them unless a style is actually broken.
@@ -101,6 +102,7 @@ Content and design decisions are recorded in the contract-engineering store at `
 
 | Decision | Spec | Commit | Why |
 |---|---|---|---|
+| Evidence-only proof points: unconfirmed metrics (60–80% networking cost, DORA 2/week → 8/day, lead time 2 days → 25 minutes) removed from site, CV, and LinkedIn; section 03 now links every claim to a public source | `2026-12-13-evidence-only-proof-points-remove-unconfirmed-metrics-link-every-claim.md` | (this commit) | Owner could not confirm the metrics; they were AI-fabricated quantifications of real scale-to-zero work. Only checkable claims remain. |
 | Rusha is a personal project, not attributed to One World Analytics | `2026-11-29-restructure-about-fix-project-ownership-across-all-profiles.md` | `c728b4b` | Corrected project ownership confusion across profiles |
 | Title is "Platform Engineer & Architect" | `2026-12-05-apply-anti-generic-design-directive-to-faenx-github.md` | `ab9a5eb` | User chose this title during the anti-generic design directive phase |
 | Unconfirmed metrics removed (78% adoption, 25+ services, 3 environments, P95 target) | `2026-11-28-faenx-portfolio-factuality-fixes-dead-weight-trimming-analytics-and-abilities-re.md` | `ab9a5eb` | Metrics could not be verified against evidence; removed until confirmed |
