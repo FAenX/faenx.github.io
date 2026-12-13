@@ -18,6 +18,8 @@ const { Content } = await render(post);
 const SITE = 'https://faenx.github.io';
 const blogPath = `/blog/${post.id}/`;
 const canonicalUrl = post.data.canonicalUrl ?? `${SITE}${blogPath}`;
+const shareUrl = encodeURIComponent(canonicalUrl);
+const shareTitle = encodeURIComponent(post.data.title);
 
 const domainLabels: Record<string, string> = {
   'platform-engineering': 'Platform Engineering',
@@ -85,6 +87,13 @@ const breadcrumbSchema = {
 
       <div class={styles.articleBody}>
         <Content />
+      </div>
+
+      <div class={styles.shareRow}>
+        <span class={styles.shareLabel}>Share</span>
+        <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://x.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`} target="_blank" rel="noopener noreferrer">X</a>
+        <span class={styles.shareUrl} title="Click to select, then copy">{canonicalUrl}</span>
       </div>
 
       {post.data.canonicalUrl && (
