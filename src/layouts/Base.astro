@@ -73,16 +73,34 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       })();
     </script>
 
-    <!-- Google Consent Mode v2: default deny before GA4 loads -->
+    <!-- Google Consent Mode v2: analytics granted globally, denied in EEA/UK
+         until the visitor accepts the banner. Ad consent stays denied everywhere
+         (this site runs no ads). Stored consent is restored here, before gtag.js
+         loads, so a returning accepter's first pageview fires under granted. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('consent', 'default', {
         'ad_storage': 'denied',
-        'analytics_storage': 'denied',
+        'analytics_storage': 'granted',
         'ad_user_data': 'denied',
         'ad_personalization': 'denied',
       });
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB'],
+      });
+      try {
+        var storedConsent = localStorage.getItem('cookie-consent');
+        if (storedConsent === 'granted') {
+          gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        } else if (storedConsent === 'denied') {
+          gtag('consent', 'update', { 'analytics_storage': 'denied' });
+        }
+      } catch (e) { /* localStorage unavailable (private mode) — defaults stand */ }
     </script>
 
     <link rel="preconnect" href="https://www.googletagmanager.com">

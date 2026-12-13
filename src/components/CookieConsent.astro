@@ -21,9 +21,12 @@ import styles from './CookieConsent.module.css';
     var banner = document.getElementById('cookie-banner');
     if (!banner) return;
 
-    /* Only show the banner in jurisdictions that require cookie consent
-       (EU, UK, EEA). Detect via timezone — no external request, no
-       added latency. Non-EU/UK visitors get cookieless GA4 only. */
+    /* The banner appears only in jurisdictions that require cookie consent
+       (EU, UK, EEA). Detection is by timezone — no external request, no
+       added latency. Everywhere else, Consent Mode defaults in the head
+       already grant analytics and the visitor sees no banner.
+       Stored consent is restored in Base.astro before gtag.js loads;
+       this script only handles the banner interaction. */
     var tz = '';
     try {
       tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -37,16 +40,13 @@ import styles from './CookieConsent.module.css';
 
     var stored = localStorage.getItem(KEY);
 
-    if (stored === 'granted') {
-      gtag('consent', 'update', {
-        'analytics_storage': 'granted'
-      });
-    } else if (stored === 'denied') {
-      /* default deny stays in effect */
-    } else {
-      /* no prior choice — show banner */
-      banner.classList.add(bannerVisibleClass);
+    if (stored === 'granted' || stored === 'denied') {
+      /* a choice already exists; the head script applied it */
+      return;
     }
+
+    /* no prior choice — show banner */
+    banner.classList.add(bannerVisibleClass);
 
     function setConsent(value) {
       localStorage.setItem(KEY, value);
@@ -54,6 +54,10 @@ import styles from './CookieConsent.module.css';
       if (value === 'granted') {
         gtag('consent', 'update', {
           'analytics_storage': 'granted'
+        });
+      } else {
+        gtag('consent', 'update', {
+          'analytics_storage': 'denied'
         });
       }
     }
