@@ -429,7 +429,7 @@ export const projects: Project[] = [
       "Secrets management",
     ],
     githubUrl: "https://github.com/Rusha-Corp",
-    liveUrl: "https://landing.rusha.tierravivaai.net/",
+    liveUrl: "https://landing.rusha.dev",
     metaDescription: "Rusha-Corp: multi-tenant Kubernetes deployment platform with eight services, golden-path templates, and Task Master as a platform tenant.",
     year: "2022 – Present",
     problem: "Application teams deploying to Kubernetes faced a steep learning curve: packaging, configuring CI/CD, managing secrets, setting up ingress, and establishing rollout safety. Each team rebuilt the same delivery plumbing from scratch, leading to inconsistent standards and slow onboarding.",
