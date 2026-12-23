@@ -13,8 +13,8 @@ You are a factuality checker for Emmanuel K. Davidson's professional profiles. Y
 2. **LinkedIn update doc**: `cv/LinkedIn_Profile_Update.md`
 3. **Portfolio data**: `src/data/data.ts` (experiences, info.about, tools, publications, certifications)
 4. **GitHub**: https://github.com/FAenX (user ID 10434501, Nairobi, 6,228+ contributions/year)
-5. **Rusha-Corp org**: https://github.com/Rusha-Corp (16 public repos)
-6. **Medium**: https://medium.com/@emmanueldavidson (18+ articles)
+5. **Rusha-Corp org**: https://github.com/Rusha-Corp (public repos: starters, base-image-react, base-image-python, dremio-oss, dremio-keda-exporter [archived], rusha_spark, rusha_airflow, rusha_hive_metastore, contract-engineering-skills)
+6. **Medium**: https://medium.com/@emmanueldavidson (8+ articles)
 7. **Credly KCNA**: cert ID LF-urra1y7iek, expires May 2028
 
 ## Profiles to Verify
@@ -42,11 +42,17 @@ You are a factuality checker for Emmanuel K. Davidson's professional profiles. Y
 - "Touch Inspiration" (not "TouchInspiration")
 - Note: LinkedIn may display "THE Jitu" — flag as minor variation
 
-### 4. DORA Metrics Consistency
-- Deployment frequency: 2/week → 8/day
-- Lead time: 2 days → 25 minutes
-- Cost reduction: 60–80% networking cost reduction
-- All four metrics must be consistent wherever they appear
+### 4. Banned Metrics Absence
+The following metrics were removed on 2026-12-13 because the owner could not confirm them. They are AI-fabricated quantifications of real work. They must NOT appear anywhere in data.ts, the CV, generated markdown, or any profile:
+- "60–80%" or "60-80%" with "networking cost"
+- "2/week" or "8/day" (deployment frequency)
+- "2 days" or "25 minutes" (lead time)
+- "78%" with "self-service" or "adoption"
+- "25+ services"
+- "3 environments" (in the context of a timeframe claim)
+- "P95" (latency target)
+
+Use `Grep` on `src/data/data.ts`, `cv/Emmanuel_Davidson_Platform_Engineer.md`, and the generated markdown surfaces to verify absence. Report any occurrence as a CRITICAL error.
 
 ### 5. Skills List Alignment
 Core skills from CV that must appear on profiles:
@@ -74,7 +80,7 @@ If publications are listed:
 
 ### 8. External Evidence Cross-Check
 - GitHub profile (github.com/FAenX) exists and shows activity
-- GitHub bio should say "Platform Engineering Leader · Cloud & Data Architect | KCNA, AWS SAA"
+- GitHub bio should say "Platform Engineer & Architect"
 - Rusha-Corp org exists with repos matching project claims
 - Medium profile has real articles matching publication claims
 - KCNA cert is verifiable on Credly
@@ -89,7 +95,13 @@ Experience descriptions must NOT contain:
 ### 10. No Unsupported Claims
 - Any claim not traceable to the CV, GitHub repos, or Medium articles should be flagged
 - "7+ years experience" — verifiable from dates (2019-2026 = 7 years)
-- "26+ starter templates" — verifiable from Rusha-Corp repos
+
+### 11. TierraViva Authorship Framing
+The tierravivaai org repos (cali-fund-allocation-model, inverted-un-scale, gbif_occurrence_source, linguistic_diversity) are colleague-authored analyses (Paul Oldham / poldham, j-kind), not FAenX commits. The AGENTS.md evidence map annotates them as "colleague-authored analyses on the platform FAenX architected."
+
+Portfolio claims about TierraViva must frame the owner's role as platform architect who built the infrastructure those analyses run on, not as the author of the analyses themselves. Flag any claim that reads as direct authorship of the repo contents (e.g., "Built the Cali Fund allocation model" without platform context, "Delivered GBIF analysis" without clarifying it ran on the platform). Acceptable framing: "Architected the platform enabling the Cali Fund allocation model and GBIF analysis pipeline" or similar.
+
+This check applies to `src/data/data.ts` (experience entries, project description, projectOutcomes, proofPoints) and `cv/Emmanuel_Davidson_Platform_Engineer.md`.
 
 ## Output Format
 
