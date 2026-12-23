@@ -78,7 +78,7 @@ Every claim on this site and in the CV is traceable to one of these sources:
 | Source | What it backs |
 |---|---|
 | [FAenX](https://github.com/FAenX) — personal GitHub account, [profile README](https://github.com/FAenX/FAenX), [faenx.github.io](https://github.com/FAenX/faenx.github.io), [rusha-ui](https://github.com/FAenX/rusha-ui), early `rusha_*` repos | Personal work and Rusha's early history |
-| [Rusha-Corp](https://github.com/Rusha-Corp) — [starters](https://github.com/Rusha-Corp/starters), [base-image-react](https://github.com/Rusha-Corp/base-image-react), [base-image-python](https://github.com/Rusha-Corp/base-image-python), [dremio-oss](https://github.com/Rusha-Corp/dremio-oss) (fork, 49 commits ahead), [dremio-keda-exporter](https://github.com/Rusha-Corp/dremio-keda-exporter) (archived, superseded by direct metrics in dremio-oss), [rusha_spark](https://github.com/Rusha-Corp/rusha_spark), [rusha_airflow](https://github.com/Rusha-Corp/rusha_airflow), [rusha_hive_metastore](https://github.com/Rusha-Corp/rusha_hive_metastore), [contract-engineering-skills](https://github.com/Rusha-Corp/contract-engineering-skills) | Rusha platform: golden-path templates, base images, data query engine fork with elastic scaling, data stack infrastructure, contract-driven engineering protocol |
+| [Rusha-Corp](https://github.com/Rusha-Corp) — [starters](https://github.com/Rusha-Corp/starters) (monorepo: react-fastapi-postgres, airbyte-dbt-iceberg-trino templates), [base-image-react](https://github.com/Rusha-Corp/base-image-react), [base-image-python](https://github.com/Rusha-Corp/base-image-python), [dremio-oss](https://github.com/Rusha-Corp/dremio-oss) (fork, 49 commits ahead), [dremio-keda-exporter](https://github.com/Rusha-Corp/dremio-keda-exporter) (archived, superseded by direct metrics in dremio-oss), [rusha_spark](https://github.com/Rusha-Corp/rusha_spark), [rusha_airflow](https://github.com/Rusha-Corp/rusha_airflow), [rusha_hive_metastore](https://github.com/Rusha-Corp/rusha_hive_metastore), [contract-engineering-skills](https://github.com/Rusha-Corp/contract-engineering-skills), [node-DeepResearch](https://github.com/Rusha-Corp/node-DeepResearch) (third-party fork, agent research tooling — not owner work) | Rusha platform: golden-path templates, base images, data query engine fork with elastic scaling, data stack infrastructure, contract-driven engineering protocol |
 | [tierravivaai](https://github.com/tierravivaai) — [cali-fund-allocation-model](https://github.com/tierravivaai/cali-fund-allocation-model), [inverted-un-scale](https://github.com/tierravivaai/inverted-un-scale), [gbif_occurrence_source](https://github.com/tierravivaai/gbif_occurrence_source), [linguistic_diversity](https://github.com/tierravivaai/linguistic_diversity) | TierraViva / One World Analytics work: biodiversity data, Cali Fund allocation model, GBIF integration, linguistic diversity mapping |
 | [Rusha-CLients](https://github.com/Rusha-CLients) — [llm-gateway](https://github.com/Rusha-CLients/llm-gateway) | Rusha adoption test tenant (LLM gateway Go service) |
 | [Medium](https://medium.com/@emmanueldavidson) — 8+ technical articles | Publications |
@@ -98,7 +98,7 @@ Every claim on this site and in the CV is traceable to one of these sources:
 
 ## Decision trail
 
-Content and design decisions are recorded in the contract-engineering store at `~/.contract-engineering` using the phased-engineering-execution protocol (Rusha-Corp/contract-engineering-skills v3.1.0). Each decision has a `DEC` ID, a spec filename, and a commit SHA.
+Content and design decisions are recorded in the contract-engineering store at `~/.contract-engineering` using the phased-engineering-execution protocol (Rusha-Corp/contract-engineering-skills). Main is at 3.1.0-dev as of Nov 2026 (CENG-T036-P001 merged via PR #49); CE 3.2.0 is in flight (CENG-T037-P001 packet-grooming design awaiting owner review, CENG-T038-P001 runtime blast-radius and 3.2.0 release content). Recorded skill versions in the lock: phased-engineering-execution 2.8.0, cleanup-protocol 2.6.0, skill-evolution 1.3.0, security-assurance 1.2.0. Each decision has a `DEC` ID, a spec filename, and a commit SHA.
 
 ### Key decisions
 
@@ -127,6 +127,9 @@ The Rusha platform engineering work is documented in work packets under the cont
 | RUSHA-PIPELINE-002 | CI/build pipeline: GitHub Actions, per-service streaming, quality gates |
 | LLMGW-003 | LLM gateway: model routing, pricing, deployment |
 | CENG-T0xx | Contract engineering protocol tasks: tooling, validation, release management |
+| CENG-T036 | User-request intake, dependency triage, fast-track, and onboarding design (complete, PR #49, Nov 2026) |
+| CENG-T037 | Packet grooming workflow design — where broken YAML, unresolved refs, and unlinked records fit in the CE lifecycle (awaiting owner review) |
+| CENG-T038 | Runtime blast radius and CE 3.2.0 release content (in flight, Nov 2026) |
 
 ## Deployment
 
