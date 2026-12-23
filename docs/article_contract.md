@@ -61,9 +61,18 @@ Before an article ships, reread it as an editor and:
 ## Diagrams
 
 One diagram per article, and it must carry information the prose does not:
-a dependency, a timeline, a comparison. Style: the site's earth/ochre palette
-(ChivoMono, CSS variables, matching the project diagrams in `data.ts`).
-A diagram that only restates a paragraph is deleted.
+a dependency, a timeline, a comparison. A diagram that only restates a
+paragraph is deleted.
+
+Diagrams follow the site standard defined in `docs/portfolio_contract.md`
+§ Diagrams: metaphor-scene explainer GIFs produced by the Remotion
+pipeline in `diagrams/` — never hand-coded SVGs, never box-and-arrow
+topology. Each article's diagram is a composition in `diagrams/src/`,
+rendered via `npm run diagrams` (transparent gutters, opaque pastel
+shapes, all text on shapes), gated by `diagrams/analyze.py`, and reviewed
+by the diagram-reviewer agent before shipping. The metaphor must stay
+factual: it represents a documented mechanism, with no invented metrics
+in labels, captions, or headlines.
 
 ## Publishing
 

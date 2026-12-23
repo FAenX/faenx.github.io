@@ -17,6 +17,14 @@ npm run diagrams # render diagram GIFs (Remotion); `npm run diagrams -- <id>` re
 
 ### Diagram pipeline
 
+This is the standard way technical diagrams are made on this site — articles,
+project pages, and any future surface. Do not add hand-coded SVG diagrams or
+box-and-arrow architecture diagrams for readers; a component graph only means
+something to someone who already knows the system. Every new diagram is a
+metaphor-scene composition in `diagrams/` (see `docs/portfolio_contract.md`
+§ Diagrams for the full contract), passes the analyze.py gate, and gets a
+diagram-reviewer agent pass before shipping.
+
 Animated diagram GIFs live in `public/blog/diagrams/*.gif` and are embedded
 as plain `<img>` tags (zero client-side JavaScript is unchanged). They are
 produced by the Remotion project in `diagrams/`:
@@ -34,6 +42,10 @@ produced by the Remotion project in `diagrams/`:
   (transparent fraction, opaque coverage, motion energy, ink presence,
   palette fidelity; thresholds measured from the reference GIF). Run it
   after every render; a failing GIF does not ship.
+- `diagrams/review.py` — the measured design review (composition, WCAG
+  contrast ratios from observed adjacencies, motion curve, loop seam),
+  consumed by the diagram-reviewer agent in `.factory/droids/` before a
+  diagram ships.
 - Project diagrams are referenced by `diagramUrl` in `data.ts` (path into
   `/public/blog/diagrams/`); article diagrams by markdown image links in
   `src/content/blog/*.md`. Tests guard that both resolve to real files.

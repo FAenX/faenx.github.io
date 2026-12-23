@@ -63,12 +63,16 @@ hunting.
 - Anything that does not trace to `data.ts`, a public repository, a
   publication, or owner confirmation.
 
-## Diagrams: metaphor scenes, not topology
+## Diagrams: metaphor scenes, not topology — the site standard
 
-Every diagram on this site (project architecture figures and article
-diagrams) is a **metaphor scene**: a flat vector illustration of a physical
-metaphor that carries one idea, animated to tell one story. Reference genre:
-flat-design product-explainer motion graphics (Stripe/Ramp/Mercury style).
+This is the standard way technical diagrams are made on this site, for
+every surface: article diagrams, project architecture figures, and any
+future page type. Every diagram is a **metaphor scene**: a flat vector
+illustration of a physical metaphor that carries one idea, animated to
+tell one story. Reference genre: flat-design product-explainer motion
+graphics (Stripe/Ramp/Mercury style). Hand-coded SVGs and box-and-arrow
+architecture diagrams are not the standard — a component graph only
+means something to a reader who already knows the system.
 
 Rules:
 
@@ -97,6 +101,19 @@ ffmpeg `palettegen=reserve_transparent` + `paletteuse=alpha_threshold`
 (Neither MP4 nor Remotion's native GIF codec preserves alpha.) Output to
 `public/blog/diagrams/*.gif`, wired as plain `<img>` tags — zero
 client-side JavaScript is unchanged.
+
+A diagram is done when two things pass:
+1. **The gate** — `npm run diagrams` runs the render and `diagrams/analyze.py`
+   (transparent fraction, opaque coverage, motion energy, ink presence,
+   palette fidelity; thresholds measured from the reference GIF). A failing
+   GIF does not ship.
+2. **The review** — the diagram-reviewer agent (`.factory/droids/`)
+   critiques the result against its internet-sourced rubric: Toptal/UX
+   motion principles, the CFPB Design System flat-illustration guidelines,
+   WCAG 2.2 contrast (4.5:1 text, 3:1 non-text), and Microsoft
+   Well-Architected diagramming guidance. `diagrams/review.py` supplies
+   the measured evidence. Findings get fixed or consciously accepted
+   before shipping.
 
 ## Sources
 
