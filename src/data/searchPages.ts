@@ -275,5 +275,6 @@ export const staticRoutePaths = [
   "/blog/",
   "/privacy/",
   `/${personPage.slug}/`,
+  ...expertisePages.map((page) => `/expertise/${page.slug}/`),
   ...crawlProjects.map((project) => `/projects/${project.id}/`),
 ];

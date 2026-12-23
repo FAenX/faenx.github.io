@@ -1,5 +1,5 @@
 import { info, projects, domains, proofPoints, publications, certifications, experiences, education } from './data';
-import { personPage, crawlProjects } from './searchPages';
+import { personPage, crawlProjects, expertisePages } from './searchPages';
 
 const SITE = 'https://faenx.github.io';
 
@@ -141,6 +141,7 @@ export function llmsTxt(): string {
 
 - [Home page](${SITE}/index.md)
 - [About ${info.name}](${SITE}/emmanuel-davidson.md)
+${expertisePages.map(p => `- [${p.navLabel}](${SITE}/expertise/${p.slug}/)`).join('\n')}
 ${crawlProjects.map(p => `- [${p.title} project](${SITE}/projects/${p.id}.md)`).join('\n')}
 
 ## Full content
