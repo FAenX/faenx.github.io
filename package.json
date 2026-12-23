@@ -9,7 +9,6 @@
     "@astrojs/sitemap": "^3.7.7",
     "@eslint/js": "^9.39.5",
     "@remotion/bundler": "^4.0.551",
-    "@remotion/cli": "^4.0.551",
     "@remotion/renderer": "^4.0.551",
     "@types/node": "^26.1.1",
     "astro": "^7.4.14",
