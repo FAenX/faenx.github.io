@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import {
   info,
   experiences,
@@ -214,8 +216,8 @@ describe("portfolio data", () => {
           expect(outcome, `project ${project.id} outcome`).not.toMatch(bannedRe);
         }
       }
-      if (project.diagram) {
-        expect(project.diagram, `project ${project.id} diagram`).not.toMatch(bannedRe);
+      if (project.diagramUrl) {
+        expect(project.diagramUrl, `project ${project.id} diagramUrl`).not.toMatch(bannedRe);
       }
       for (const cap of project.capabilities) {
         expect(cap, `project ${project.id} capability "${cap}"`).not.toMatch(bannedRe);
@@ -230,6 +232,33 @@ describe("portfolio data", () => {
       for (const skill of domain.skills) {
         expect(skill, `domain ${domain.id} skill`).not.toMatch(bannedRe);
       }
+    }
+  });
+
+  it("every project diagramUrl points at a rendered GIF in public/blog/diagrams", () => {
+    const diagramProjects = projects.flatMap((p) => (p.diagramUrl ? [{ id: p.id, url: p.diagramUrl }] : []));
+    expect(diagramProjects.length).toBeGreaterThanOrEqual(2);
+    for (const { id, url } of diagramProjects) {
+      expect(url, `project ${id} diagramUrl format`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.gif$/);
+      const file = path.join(process.cwd(), "public", url);
+      expect(fs.existsSync(file), `project ${id} diagram file exists: ${url}`).toBe(true);
+    }
+  });
+
+  it("article markdown diagram references point at rendered GIFs", () => {
+    const blogDir = path.join(process.cwd(), "src/content/blog");
+    const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
+    const refs: string[] = [];
+    for (const article of articles) {
+      const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
+      for (const m of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+        refs.push(m[1]);
+      }
+    }
+    expect(refs.length).toBeGreaterThanOrEqual(3);
+    for (const ref of refs) {
+      expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.gif$/);
+      expect(fs.existsSync(path.join(process.cwd(), "public", ref)), `article diagram exists: ${ref}`).toBe(true);
     }
   });
 

@@ -146,7 +146,7 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
             </p>
             <h3 class={styles.projectTitle}>{project.title}</h3>
             <p class={styles.projectBody}>{project.metaDescription ?? project.description}</p>
-            {project.diagram && (
+            {project.diagramUrl && (
               <p class={styles.projectArchLink}>View architecture →</p>
             )}
           </article>

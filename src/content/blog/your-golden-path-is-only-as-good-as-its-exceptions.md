@@ -96,7 +96,7 @@ The controller authenticates to Vault using its service account token. Vault's K
 
 No Kubernetes Secret. No etcd backup exposure. No log aggregator scraping. The standard flow is bypassed, and the contract documents exactly why and how.
 
-![Standard secret flow vs. exception flow](/blog/diagrams/your-golden-path-is-only-as-good-as-its-exceptions.svg)
+![Standard secret flow vs. exception flow](/blog/diagrams/your-golden-path-is-only-as-good-as-its-exceptions.gif)
 
 ## What went wrong later
 

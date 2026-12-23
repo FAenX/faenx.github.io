@@ -61,7 +61,7 @@ The question a record exists to answer is "who decided this, and how would I ver
 
 **Fix the data without redesigning the process.** Every correction in the sweep was scoped the same way: record corrections only, no skill, schema, or protocol changes. Data fixes and process changes have different failure modes and different review needs. Mixing them means every typo repair gets reviewed as a protocol change, or worse, every protocol change sneaks in disguised as a repair. The separation is the same one databases draw between a data migration and a schema migration. Both change the database. Only one of them should ever require a design review.
 
-![Record lifecycle run as a production system](/blog/diagrams/your-engineering-records-are-a-production-system.svg)
+![Record lifecycle run as a production system](/blog/diagrams/your-engineering-records-are-a-production-system.gif)
 
 ## What went wrong later
 

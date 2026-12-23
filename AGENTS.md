@@ -12,7 +12,33 @@ npm run build    # builds static site to build/
 npm run check    # astro check (TypeScript + Astro type checking)
 npm run test     # vitest unit tests
 npm run preview  # preview the built site
+npm run diagrams # render diagram GIFs (Remotion); `npm run diagrams -- <id>` renders one
 ```
+
+### Diagram pipeline
+
+Animated diagram GIFs live in `public/blog/diagrams/*.gif` and are embedded
+as plain `<img>` tags (zero client-side JavaScript is unchanged). They are
+produced by the Remotion project in `diagrams/`:
+
+- `diagrams/src/theme.tsx` — the design system: metaphor-scene genre rules,
+  pastel palette, text-on-shape helpers. All rules are enforced structurally.
+- `diagrams/src/*.tsx` — one composition per diagram. Genre contract
+  (metaphor scenes, not box-and-arrow topology) is in
+  `docs/portfolio_contract.md` § Diagrams.
+- `diagrams/render.mts` — renders PNG frames with alpha, stitches to GIF via
+  ffmpeg `palettegen=reserve_transparent` + `paletteuse=alpha_threshold`.
+  Neither MP4 nor Remotion's native GIF codec preserves transparency — do
+  not route renders through them.
+- `diagrams/analyze.py` — the verification gate. Every GIF must pass it
+  (transparent fraction, opaque coverage, motion energy, ink presence,
+  palette fidelity; thresholds measured from the reference GIF). Run it
+  after every render; a failing GIF does not ship.
+- Project diagrams are referenced by `diagramUrl` in `data.ts` (path into
+  `/public/blog/diagrams/`); article diagrams by markdown image links in
+  `src/content/blog/*.md`. Tests guard that both resolve to real files.
+- `diagrams/` is excluded from the site tsconfig; it has its own toolchain.
+
 
 ### Project layout
 

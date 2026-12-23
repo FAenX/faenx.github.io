@@ -88,10 +88,12 @@ const breadcrumbSchema = {
           </>
         )}
 
-        {project.diagram && (
+        {project.diagramUrl && (
           <>
             <h2 class={styles.sectionTitle} id="architecture">Architecture</h2>
-            <div class={styles.diagram} set:html={project.diagram} />
+            <div class={styles.diagram}>
+              <img src={project.diagramUrl} alt={`${project.title} architecture: animated explainer diagram`} loading="lazy" />
+            </div>
           </>
         )}
 

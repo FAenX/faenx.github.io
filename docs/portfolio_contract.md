@@ -63,6 +63,41 @@ hunting.
 - Anything that does not trace to `data.ts`, a public repository, a
   publication, or owner confirmation.
 
+## Diagrams: metaphor scenes, not topology
+
+Every diagram on this site (project architecture figures and article
+diagrams) is a **metaphor scene**: a flat vector illustration of a physical
+metaphor that carries one idea, animated to tell one story. Reference genre:
+flat-design product-explainer motion graphics (Stripe/Ramp/Mercury style).
+
+Rules:
+
+- **One idea per diagram.** The scene shows the mechanism's story (a ball
+  trapped in a loop, envelopes falling off a belt), not the component
+  topology. Box-and-arrow architecture diagrams are the wrong genre for
+  readers who do not already know the system.
+- **The metaphor must be factual.** It represents a documented mechanism
+  (the exporter's circular dependency is in the AGENTS.md evidence map).
+  Counts stay symbolic (many vs one). No invented metrics in labels,
+  captions, or headlines.
+- **A headline baked into the frame** states the idea in plain words.
+- **All ink on opaque pastel shapes; transparent gutters** so the GIF blends
+  into dark mode. Navy text only ever sits on a shape, never on the
+  transparent canvas.
+- **Minimums:** headline 34px, labels 15px+, 3-5 objects per scene, one hero
+  motion, ambient motion elsewhere, clean loop at 150 frames @ 30fps.
+- **Measured, not eyeballed:** every rendered GIF must pass
+  `python3 diagrams/analyze.py` — transparent fraction 20-50%, opaque
+  coverage >= 40%, motion energy >= 1.2% of pixels per frame (reference
+  band: 1.59%), navy ink present, top colors within the intended palette.
+  The reference GIF sets these numbers; they are the bar, not an aspiration.
+
+Pipeline: Remotion compositions in `diagrams/` -> PNG frames with alpha ->
+ffmpeg `palettegen=reserve_transparent` + `paletteuse=alpha_threshold`
+(Neither MP4 nor Remotion's native GIF codec preserves alpha.) Output to
+`public/blog/diagrams/*.gif`, wired as plain `<img>` tags — zero
+client-side JavaScript is unchanged.
+
 ## Sources
 
 - Mike Salari, "Software engineer portfolio website" (salari.dev) —
