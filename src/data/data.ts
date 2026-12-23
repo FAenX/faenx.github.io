@@ -343,7 +343,7 @@ export const publications: Publication[] = [
   {
     title: "Kubernetes Networking Solutions",
     description:
-      "Comparison of Kubernetes networking solutions (Cilium, Calico, Flannel) and guidance on choosing the right CNI for production clusters.",
+      "Comparison of Kubernetes networking solutions and guidance on choosing the right CNI for production clusters.",
     url: "https://medium.com/@emmanueldavidson/kubernetes-networking-solutions-8c7b43c70b5a",
   },
   {

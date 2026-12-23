@@ -158,7 +158,7 @@ export const expertisePages: SearchPage[] = [
       {
         title: "Where I’ve built this",
         body:
-          "TierraViva AI and AMBAND work includes analytics dashboards, biodiversity interfaces, reporting surfaces, and assistant-driven exploratory workflows tied to actual research and decision-support needs.",
+          "TierraViva AI work includes analytics dashboards, biodiversity interfaces, reporting surfaces, and assistant-driven exploratory workflows tied to actual research and decision-support needs.",
       },
     ],
     relatedProjectIds: ["tierraviva"],
