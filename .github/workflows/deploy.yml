@@ -67,14 +67,12 @@ jobs:
           node scripts/lighthouse-report.mjs
           if [ -d .lighthouseci ]; then
             REPORT_DIR=$(mktemp -d)
-            git worktree add --detach "$REPORT_DIR" HEAD
             cd "$REPORT_DIR"
-            git checkout --orphan lighthouse-reports
-            git rm -qrf .
+            git init -q
             cp -r "$GITHUB_WORKSPACE/.lighthouseci" .
             git add .
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
-            git push -f origin HEAD:lighthouse-reports
+            git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" HEAD:lighthouse-reports
           fi
 
       - name: Setup Pages
