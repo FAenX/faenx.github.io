@@ -5,7 +5,11 @@ description: Run the editorial pass on a technical article draft in docs/blog/dr
 
 # Article revision pass
 
-Drafting and editing pull in different directions. Run this pass as an editor, in a fresh read, after the draft exists and before anything moves to `src/content/blog/`. Two documents govern the pass and are the authority where this skill is thinner than they are: `docs/article_contract.md` (structure, specificity, diagram, publishing) and `docs/writing.md` (voice, the patterns readers notice, the revision checklist). Read both before step 1.
+Drafting and editing pull in different directions. Run this pass as an editor, in a fresh read, after the draft exists and before anything moves to `src/content/blog/`. Two documents govern the pass and are the authority where this skill is thinner than they are: `docs/article_contract.md` (structure, specificity, diagram, publishing; for a guide, `docs/guide_contract.md`) and `docs/writing.md` (voice, the patterns readers notice, the revision checklist). Read both before step 1.
+
+## 0. Kind
+
+Read the frontmatter. Without a `kind`, or with `kind: "lesson"`, the article follows `docs/article_contract.md` and steps 1 and 2 below apply as written. With `kind: "guide"`, the article follows `docs/guide_contract.md`: in step 1 the test is that covering "Where this comes from" changes the rest of the guide, and step 2's order is the guide's eight sections (opening, who vouches for what, the likely wrong turn, the integration step by step, authorization, what we built, limits and failure modes, before you call it ready). Statements about the standard are checked against the section cited for them. Steps 3 to 5 apply to both kinds.
 
 ## 1. Kernel and specificity
 
@@ -42,7 +46,7 @@ Then pick the five sentences most likely to read as machine-written, name the ha
 
 ## 4. The diagram
 
-One diagram per article, produced with the `diagram-pipeline` skill. Check that it carries information the prose does not: a dependency, a timeline, a comparison. If it only restates a paragraph, remove it. The image link in the article points at `/blog/diagrams/<slug>.gif`, and `npm run test` confirms the file exists.
+One diagram per lesson, up to two for a guide (each answering one question), produced with the `diagram-pipeline` skill. Check that it carries information the prose does not: a dependency, a timeline, a comparison. If it only restates a paragraph, remove it. The image link in the article points at `/blog/diagrams/<slug>.gif`, and `npm run test` confirms the file exists.
 
 ## 5. Handoff
 

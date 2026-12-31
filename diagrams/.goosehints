@@ -14,7 +14,7 @@ The diagram toolchain, separate from the Astro site (excluded from the root `tsc
 
 ## Article figures (`arch/articles.mts`)
 
-- One figure per article, built with the same builder and gate as a project figure. Every box, arrow label and `<desc>` is a line of the article (`src/content/blog/<slug>.md`); the figure adds no claim. Linked as `![alt](/blog/diagrams/article-<short-name>.svg)`; a test in `src/data/data.test.ts` checks existence, title, description, no external load, no tool or banned metric.
+- One figure per article, two at most for a guide (`kind: "guide"`), each answering one question, built with the same builder and gate as a project figure. Every box, arrow label and `<desc>` is a line of the article (`src/content/blog/<slug>.md`); the figure adds no claim. Linked as `![alt](/blog/diagrams/article-<short-name>.svg)`; a test in `src/data/data.test.ts` checks existence, title, description, no external load, no tool or banned metric.
 
 ## Remotion (`social.mts`)
 

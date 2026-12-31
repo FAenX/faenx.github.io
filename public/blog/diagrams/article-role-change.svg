@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 1196" width="880" height="1196" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">A role change reaches the app</title>
+<desc id="d-desc">Two routes from a role change in the customer&apos;s directory: an ordinary change reaches the broker by a push or at the next sign-in, is mapped, and is carried by the next token to the application, which grants access on a match and refuses it otherwise; a high-risk removal or a departure ends the session at once and every application of that session signs out.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="348" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">A role change reaches the app</text>
+<rect id="b-customer" class="a-boundary" x="24" y="84" width="832" height="193" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.58" y="71" width="123" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="99.08" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The customer</text>
+<rect id="b-ordinary" class="a-boundary" x="24" y="440" width="832" height="468" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="493.88" y="427" width="296" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="641.88" y="445.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The platform: an ordinary change</text>
+<rect id="b-removal" class="a-boundary" x="24" y="905" width="832" height="171" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-9" class="a-pill a-boundary-label" x="37.82" y="892" width="652" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-9" x="363.82" y="910.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The platform: a high-risk removal or a departure, once the broker is told</text>
+<path class="a-edge a-sync" data-from="rc1" data-to="ro2" d="M 440 253 L 440 366.5 L 99 366.5 L 99 480" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="178" y="353.5" width="183" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="269.5" y="371.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">push, or at sign-in</text>
+<path class="a-edge a-flow" data-from="ro2" data-to="ro3" d="M 174 535 L 245 535 L 245 554 L 251 554" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="183" y="522" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="209.5" y="540.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="ro3" data-to="ro4" d="M 401 554 L 472 554 L 472 543 L 478 543" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="410" y="541" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="436.5" y="559.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="ro4" data-to="ro5" d="M 628 543 L 699 543 L 699 544.5 L 705 544.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="637" y="530" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="663.5" y="548.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="ro5" data-to="ro6" d="M 780 609 L 780 682 L 99 682 L 99 755" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="413" y="669" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="439.5" y="687.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="rr7" data-to="rr8" d="M 174 1000 L 245 1000 L 245 998.5 L 251 998.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="183" y="987" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="209.5" y="1005.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<rect id="n-rc1" class="a-node" data-kind="external" x="365" y="124" width="150" height="129" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rc1" x="377" y="148.48" font-size="16" font-weight="700" fill="#16213a">1. Role</text>
+<text class="a-text a-node-title" data-on="n-rc1" x="377" y="170.48" font-size="16" font-weight="700" fill="#16213a">changes</text>
+<text class="a-text a-node-sub" data-on="n-rc1" x="377" y="196.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">in the</text>
+<text class="a-text a-node-sub" data-on="n-rc1" x="377" y="215.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">customer&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-rc1" x="377" y="234.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">directory</text>
+<rect id="n-ro2" class="a-node" data-kind="service" x="24" y="480" width="150" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ro2" x="36" y="504.48" font-size="16" font-weight="700" fill="#16213a">2. Broker</text>
+<text class="a-text a-node-title" data-on="n-ro2" x="36" y="526.48" font-size="16" font-weight="700" fill="#16213a">told</text>
+<text class="a-text a-node-sub" data-on="n-ro2" x="36" y="552.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">nobody types</text>
+<text class="a-text a-node-sub" data-on="n-ro2" x="36" y="571.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the change in</text>
+<rect id="n-ro3" class="a-node" data-kind="service" x="251" y="480" width="150" height="148" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ro3" x="263" y="504.48" font-size="16" font-weight="700" fill="#16213a">3. Role</text>
+<text class="a-text a-node-title" data-on="n-ro3" x="263" y="526.48" font-size="16" font-weight="700" fill="#16213a">mapped</text>
+<text class="a-text a-node-sub" data-on="n-ro3" x="263" y="552.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">to a</text>
+<text class="a-text a-node-sub" data-on="n-ro3" x="263" y="571.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">permission;</text>
+<text class="a-text a-node-sub" data-on="n-ro3" x="263" y="590.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">others grant</text>
+<text class="a-text a-node-sub" data-on="n-ro3" x="263" y="609.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">nothing</text>
+<rect id="n-ro4" class="a-node" data-kind="service" x="478" y="480" width="150" height="126" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ro4" x="490" y="504.48" font-size="16" font-weight="700" fill="#16213a">4. Next token</text>
+<text class="a-text a-node-sub" data-on="n-ro4" x="490" y="530.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">carries the</text>
+<text class="a-text a-node-sub" data-on="n-ro4" x="490" y="549.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">change; valid</text>
+<text class="a-text a-node-sub" data-on="n-ro4" x="490" y="568.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">for five</text>
+<text class="a-text a-node-sub" data-on="n-ro4" x="490" y="587.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">minutes</text>
+<rect id="n-ro5" class="a-node" data-kind="service" x="705" y="480" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ro5" x="717" y="504.48" font-size="16" font-weight="700" fill="#16213a">5. App reads</text>
+<text class="a-text a-node-title" data-on="n-ro5" x="717" y="526.48" font-size="16" font-weight="700" fill="#16213a">token</text>
+<text class="a-text a-node-sub" data-on="n-ro5" x="717" y="552.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">on each</text>
+<text class="a-text a-node-sub" data-on="n-ro5" x="717" y="571.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">request; keeps</text>
+<text class="a-text a-node-sub" data-on="n-ro5" x="717" y="590.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">no role table</text>
+<rect id="n-ro6" class="a-node" data-kind="service" x="24" y="755" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ro6" x="36" y="779.48" font-size="16" font-weight="700" fill="#16213a">6. Access</text>
+<text class="a-text a-node-title" data-on="n-ro6" x="36" y="801.48" font-size="16" font-weight="700" fill="#16213a">follows</text>
+<text class="a-text a-node-sub" data-on="n-ro6" x="36" y="827.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">granted on a</text>
+<text class="a-text a-node-sub" data-on="n-ro6" x="36" y="846.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">match, refused</text>
+<text class="a-text a-node-sub" data-on="n-ro6" x="36" y="865.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">otherwise</text>
+<rect id="n-rr7" class="a-node" data-kind="service" x="24" y="945" width="150" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rr7" x="36" y="969.48" font-size="16" font-weight="700" fill="#16213a">7. Session</text>
+<text class="a-text a-node-title" data-on="n-rr7" x="36" y="991.48" font-size="16" font-weight="700" fill="#16213a">ended</text>
+<text class="a-text a-node-sub" data-on="n-rr7" x="36" y="1017.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">at once, by the</text>
+<text class="a-text a-node-sub" data-on="n-rr7" x="36" y="1036.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">broker</text>
+<rect id="n-rr8" class="a-node" data-kind="service" x="251" y="945" width="150" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rr8" x="263" y="969.48" font-size="16" font-weight="700" fill="#16213a">8. Sign-out</text>
+<text class="a-text a-node-sub" data-on="n-rr8" x="263" y="995.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">every</text>
+<text class="a-text a-node-sub" data-on="n-rr8" x="263" y="1014.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">application of</text>
+<text class="a-text a-node-sub" data-on="n-rr8" x="263" y="1033.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">that session</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="1104" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="1113.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1126" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="1113.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="1126" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="429.76" y="1115.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="461.76" y="1126" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 557.2 1121.08 L 579.2 1121.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="589.2" y="1126" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 36 1149.08 L 58 1149.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1154" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

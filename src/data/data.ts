@@ -330,7 +330,7 @@ export const publications: Publication[] = [
   {
     title: "Your Golden Path Is Only as Good as Its Exceptions",
     description:
-      "Golden-path templates handle 95% of secrets correctly. The 5% case, where the standard is dangerous, needs a documented exception, not a new tool.",
+      "Golden-path templates handle most secrets correctly. The rare case, where the standard is dangerous, needs a documented exception, not a new tool.",
     url: "https://faenx.github.io/blog/your-golden-path-is-only-as-good-as-its-exceptions/",
     date: "2026-12-08",
   },

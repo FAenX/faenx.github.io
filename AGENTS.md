@@ -35,7 +35,7 @@ The site has two diagram kinds, with the full contract in
   renders one on the page colors for a visual check. Every box, arrow and
   label rests on a line of `data.ts`, the evidence map, or a public
   repository; figures use role names, not tool names.
-- **Articles: one architecture figure.** A static figure of the
+- **Articles: one architecture figure, two at most for a guide.** A static figure of the
   mechanism the article describes, with the real parts named as the article
   names them. The spec is `diagrams/arch/articles.mts`, rendered and gated by
   `npm run diagrams:arch` (`diagrams/check_arch.py`), wired as a markdown
@@ -109,7 +109,8 @@ public/
   blog/diagrams/*.svg  # architecture figures (project pages and articles)
 docs/
   portfolio_contract.md            # portfolio content contract (proof points, first screen, diagrams standard)
-  article_contract.md              # article contract (kernel, structure, revision pass)
+  article_contract.md              # article contract for a lesson (kernel, structure, revision pass)
+  guide_contract.md                # article contract for a guide: a mechanism the owner built, explained (who vouches for what, integration steps, authorization)
   blog/README.md                   # article backlog and process index; blog/drafts/ and blog/published/
   writing.md                      # writing guide: how to write without the AI sound
   anti_ai_website_design_directive.md # design directive for the site
@@ -128,6 +129,7 @@ All content lives in `src/data/data.ts`. The page components, the markdown copie
 - `docs/writing.md` — the writing guide for all copy. Specifics over filler. No contrast framing. No inflated significance. No em-dash domain descriptions. Vary sentence length. Name things directly.
 - `docs/portfolio_contract.md` — the portfolio content contract. Proof points are generalizations grounded in real work, case-study shaped. Numbers only where honest and confirmed; no raw evidence rows, no skill bars, CV consistency is absolute.
 - `docs/article_contract.md` — the article contract. Kernel of a story from real work, specifics stay in the narrative, rejected alternative mandatory, second-order failure mandatory, 1500–2500 words, revision pass, one information-carrying diagram.
+- `docs/guide_contract.md` — the article contract for a guide (`kind: "guide"`). A mechanism the owner built, explained so a reader can design it: who vouches for what, the likely wrong turn, integration steps, authorization, what we built, limits, a readiness checklist. 1500–3000 words. Statements about the standard cite its specification; statements about our system trace to the same evidence.
 - `docs/anti_ai_website_design_directive.md` — the design directive. Earth/ochre palette. Dark bg #0f1412, accent #d9a441. Light bg #f6f4ef, accent #8a5a12. Single main and h1 per page. Dense, scannable layout.
 
 ### Rules

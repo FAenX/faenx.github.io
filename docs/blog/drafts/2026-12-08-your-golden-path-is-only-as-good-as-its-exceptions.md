@@ -8,7 +8,7 @@
 
 ---
 
-We built the Rusha platform so teams could deploy to Kubernetes without rebuilding the same delivery plumbing. Golden-path templates, base images, GitOps workflows, secrets management. The standard pattern for secrets was Vault, then External Secrets Operator, then a Kubernetes Secret. It worked for 95% of the services on the platform. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
+We built the Rusha platform so teams could deploy to Kubernetes without rebuilding the same delivery plumbing. Golden-path templates, base images, GitOps workflows, secrets management. The standard pattern for secrets was Vault, then External Secrets Operator, then a Kubernetes Secret. It worked for most of the services on the platform. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
 
 ## The problem with golden paths
 
@@ -16,7 +16,7 @@ A golden path is a set of templates and conventions that teams inherit instead o
 
 This works. Once teams inherited templates and a GitOps workflow instead of assembling delivery plumbing per service, they shipped smaller changes more often and stopped arguing about infrastructure choices. The specific numbers vary by team and I am not going to invent them here; the change in rhythm was visible without a dashboard.
 
-The problem is that golden paths encode the 95% case. They encode the pattern that works for most services most of the time. The 5% case, the exception, is where the standard pattern is not just suboptimal but actively dangerous. And the golden path does not come with an exceptions document.
+The problem is that golden paths encode the common case. They encode the pattern that works for most services most of the time. The exception is where the standard pattern is not just suboptimal but actively dangerous. And the golden path does not come with an exceptions document.
 
 ## The signing key
 
@@ -107,11 +107,11 @@ We documented the rotation procedure in the contract file, not in a wiki. The co
 
 The second thing that went wrong: we found a second exception. The TLS certificate authority for the internal ingress controller also should not live in a Kubernetes Secret, for similar reasons. A compromised CA means any attacker can mint valid certificates for any internal service. We added a second contract with the same structure.
 
-Two exceptions out of roughly forty secrets on the platform. Five percent. Exactly the case the golden path does not cover.
+Two exceptions so far, among all the secrets on the platform. Exactly the case the golden path does not cover.
 
 ## The principle
 
-A golden path that does not document its exceptions is a trap. The standard works for most services, and the 5% case looks exactly like the 95% case until you understand the blast radius. The exceptions need to be written down in the same place the standard is defined, with the same specificity: not "be careful with sensitive secrets" but "this key is stored in Vault and read via the Vault API, never synced to a Kubernetes Secret, never written to disk, never logged." The contract is the exceptions document. Without it, the next engineer, or the next AI prompt, follows the standard and creates a hole.
+A golden path that does not document its exceptions is a trap. The standard works for most services, and the exception looks exactly like the common case until you understand the blast radius. The exceptions need to be written down in the same place the standard is defined, with the same specificity: not "be careful with sensitive secrets" but "this key is stored in Vault and read via the Vault API, never synced to a Kubernetes Secret, never written to disk, never logged." The contract is the exceptions document. Without it, the next engineer, or the next AI prompt, follows the standard and creates a hole.
 
 ---
 
@@ -123,7 +123,7 @@ A golden path that does not document its exceptions is a trap. The standard work
 
 ## LinkedIn version
 
-We built a golden path for secrets on the Rusha platform: Vault, External Secrets Operator, Kubernetes Secret. It worked for 95% of services. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
+We built a golden path for secrets on the Rusha platform: Vault, External Secrets Operator, Kubernetes Secret. It worked for most services. Then we added multi-tenant messaging, and the standard pattern put the root of trust for every tenant's messaging plane into a Kubernetes Secret where anyone with namespace read could grab it.
 
 The golden path was correct. It was also wrong for this one key. The fix was not a new tool. It was a contract: a YAML file that says exactly which secrets bypass the standard, why, and what happens instead.
 

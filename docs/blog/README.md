@@ -2,7 +2,7 @@
 
 Biweekly technical articles grounded in real work: Rusha, TierraViva, the Dremio OSS fork, and the contract-driven engineering protocol. Every claim traces to evidence in the repos or `data.ts`.
 
-Binding contract: `docs/article_contract.md` governs topic selection, structure, the revision pass, and diagrams. `docs/writing.md` governs voice. This README is the backlog and process index; where it overlaps those documents, they have precedence.
+Articles come in two kinds. A lesson follows `docs/article_contract.md` (a failure or decision from real work). A guide follows `docs/guide_contract.md` (a mechanism the owner built, explained so a reader can design it; frontmatter `kind: "guide"`). Both govern topic selection, structure, the revision pass, and diagrams. `docs/writing.md` governs voice. This README is the backlog and process index; where it overlaps those documents, they have precedence.
 
 ## Voice
 
@@ -40,7 +40,7 @@ Each article includes one diagram that carries information the prose does not (a
 1. Pick the next topic from the backlog below.
 2. Draft the full article in `docs/blog/drafts/YYYY-MM-DD-slug.md`.
 3. Build the figure with the `diagram-pipeline` skill: a spec in `diagrams/arch/articles.mts`, rendered and gated with `npm run diagrams:arch` to `public/blog/diagrams/article-<short-name>.svg`.
-4. Run the `article-revision` skill (the structure in `docs/article_contract.md`, the nine-point checklist from `docs/writing.md`).
+4. Run the `article-revision` skill (the structure of the article's kind, in `docs/article_contract.md` or `docs/guide_contract.md`, and the nine-point checklist from `docs/writing.md`).
 5. Publish the canonical version as `src/content/blog/<slug>.md`, with the figure linked as `![alt](/blog/diagrams/article-<short-name>.svg)`.
 6. Run `npm run social` to render the article's link-preview card (`public/blog/social/<slug>.png`); the article page points at it through `og:image`, and a test fails if it is missing.
 7. Produce the LinkedIn and Medium versions from the canonical file (same claims; the canonical URL is carried in cross-posts), then move the draft to `docs/blog/published/`.
@@ -51,7 +51,7 @@ The **Diagram** notes below record the idea each figure must carry. A figure is 
 
 ### 1. Platform Engineering — "Your Golden Path Is Only as Good as Its Exceptions"
 - **Status:** Published (2026-12-08)
-- **Thesis:** Golden-path templates fail when the exception path (the 5% case where the standard is wrong) is not documented. The NATS signing key story, expanded into a general principle.
+- **Thesis:** Golden-path templates fail when the exception path (the rare case where the standard is wrong) is not documented. The NATS signing key story, expanded into a general principle.
 - **Evidence:** Rusha-Corp golden-path templates, base images, contract-driven engineering protocol exception rules, the signing key example.
 - **Diagram:** Standard secret flow (Vault -> ESO -> K8s Secret) vs. exception path (Vault API only), with the decision point.
 
@@ -176,6 +176,14 @@ the topic alone.
 - **Second-order failure (owner):** a fast-tracked change that needed a full packet after the fact.
 - **Diagram:** airport security with a priority lane and the standard lane, both ending at the same gate.
 
+
+### 19. Platform Engineering — "Architecting Enterprise Sign-In and Authorization: Let the Customer's Identity System Vouch" (guide)
+- **Status:** Published (2026-12-31). Canonical file: `src/content/blog/architecting-enterprise-sign-in-and-authorization.md`; draft moved to `published/`.
+- **Kind:** Guide (`docs/guide_contract.md`, `kind: "guide"`), focused on architecture. The subject is the reader's design: the parties, the trust boundaries, the sequence, and where each authorization decision lives.
+- **Topic:** Why an enterprise should sign in through the identity provider it already runs, how the parts fit (customer identity provider, platform identity broker, platform account, application session, application programming interface), and how authorization is "vended": the identity system issues short-lived tokens that carry the user's current roles, applications read permissions from each token instead of keeping a copy, and a change in an employee's role reaches the platform on the next sign-in or token refresh with no manual re-provisioning.
+- **Evidence (private repositories; the article states the mechanism, not the repositories):** `tierravivaai/tierraviva-platform` enterprise onboarding script (provider configured from the customer's discovery document, PKCE, signature check against the customer's keys, forced re-sync of the identity on every sign-in, no stored provider token, routing on the customer's email domains, hidden from the public sign-in page), client configuration (roles and a platform user id in the token), client registration checks; `Rusha-Corp/rusha.dev` sign-in flow (state, nonce, ten-minute transaction, one algorithm, issuer allow-list per environment) and the identity service incident; `Rusha-Corp/task-master` permission model (grants read from each token, refuse unless a grant matches). OpenID Connect Core 1.0 for every statement about the standard, cited by section.
+- **Still to confirm with the owner (as `[TODO(owner)]`):** (1) how a customer's own roles become platform permissions, since no mapping from the customer's roles is visible in the code; (2) whether a role removal must take effect before the next sign-in or refresh, and what the platform does about live sessions; (3) the token and session lifetimes in force; (4) which facts may be published.
+- **Diagrams (two, the maximum for a guide):** `article-enterprise-sign-in.svg`, who vouches for what at sign-in (the employee, the customer's identity provider, the identity broker, the platform account, the application); and `article-role-change.svg`, the eight steps by which a role change at the customer reaches the application's decision.
 
 ## Publication status
 

@@ -276,14 +276,18 @@ describe("portfolio data", () => {
     }
   });
 
-  it("every article links one architecture figure that exists and carries no banned text", () => {
+  it("every article links its architecture figures (one, or up to two for a guide) that exist and carry no banned text", () => {
     const banned = /\b(78%|25\+ services|3 environments|P95|60[–-]80%|2\/week|8\/day|25 minutes)\b/i;
     const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
     let count = 0;
     for (const article of articles) {
       const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
       const refs = [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
-      expect(refs.length, `${article} has one figure`).toBe(1);
+      const isGuide = /^kind:\s*"guide"$/m.test(text);
+      // A lesson carries one figure; a guide may carry two (docs/portfolio_contract.md § Article figures).
+      const max = isGuide ? 2 : 1;
+      expect(refs.length, `${article} carries at least one figure`).toBeGreaterThanOrEqual(1);
+      expect(refs.length, `${article} carries at most ${max} figure(s)`).toBeLessThanOrEqual(max);
       for (const ref of refs) {
         count++;
         expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.svg$/);
@@ -298,6 +302,27 @@ describe("portfolio data", () => {
       }
     }
     expect(count).toBeGreaterThanOrEqual(3);
+  });
+
+  it("every published article has a search-length description and a valid optional updated date", () => {
+    // Search results and link previews cut a description at roughly 160 characters.
+    const maxLength = 160;
+    const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
+    for (const article of articles) {
+      const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
+      const description = text.match(/^description: "(.+)"$/m)?.[1];
+      expect(description, `${article} has a description`).toBeDefined();
+      expect(description!.length, `${article} description length`).toBeLessThanOrEqual(maxLength);
+      if (/^draft:\s*true$/m.test(text)) continue;
+      const published = text.match(/^date: "(\d{4}-\d{2}-\d{2})"$/m)?.[1];
+      expect(published, `${article} has an ISO date`).toBeDefined();
+      const updated = text.match(/^updated: "(\d{4}-\d{2}-\d{2})"$/m)?.[1];
+      if (updated) {
+        expect(updated >= published!, `${article} updated date is not before the publication date`).toBe(true);
+        const d = new Date(updated);
+        expect(Number.isNaN(d.getTime()), `${article} updated date parses`).toBe(false);
+      }
+    }
   });
 
   it("every published article has a 1200x630 link-preview card, and the default card exists", () => {
@@ -338,6 +363,22 @@ describe("portfolio data", () => {
           `generated markdown must not contain unconfirmed metric "${bannedStr}"`
         ).not.toContain(bannedStr);
       }
+    }
+  });
+
+  it("no percentage figures in site data, articles, or generated markdown", () => {
+    // A share stated as a percentage is a measured number. None is confirmed
+    // (the golden-path "95%" was removed on 2026-12-31 as unmeasured). To use a
+    // confirmed percentage, add it here as an allowed value.
+    const allowed: string[] = [];
+    const percent = /\d+\s?%/g;
+    const found = (text: string) => [...text.matchAll(percent)].map((m) => m[0]).filter((v) => !allowed.includes(v));
+    const dataSurface = JSON.stringify({ info, experiences, projects, domains, proofPoints, certifications, education, publications });
+    for (const surface of [dataSurface, homeMarkdown(), personMarkdown(), llmsTxt(), llmsFullTxt()]) {
+      expect(found(surface)).toEqual([]);
+    }
+    for (const article of fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
+      expect(found(fs.readFileSync(path.join(blogDir, article), "utf-8")), article).toEqual([]);
     }
   });
 

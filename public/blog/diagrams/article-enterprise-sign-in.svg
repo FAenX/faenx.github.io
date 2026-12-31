@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 1103" width="880" height="1103" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Who vouches for what at sign-in</title>
+<desc id="d-desc">The identity broker sends the sign-in to the customer&apos;s identity provider, which vouches for the employee; the broker then creates the platform account at the employee&apos;s first sign-in and issues a token carrying the user&apos;s current permissions, which the application reads, granting access when a membership matches and refusing it otherwise.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="370" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Who vouches for what at sign-in</text>
+<rect id="b-customer" class="a-boundary" x="40" y="84" width="260" height="899" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="53.58" y="71" width="123" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="115.08" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The customer</text>
+<rect id="b-platform" class="a-boundary" x="548" y="84" width="308" height="858" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="561.58" y="71" width="123" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="623.08" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The platform</text>
+<path class="a-edge a-sync" data-from="broker" data-to="provider" d="M 592 543.5 L 564 543.5 L 564 802 L 170 802 L 170 830" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="223" y="789" width="288" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="367" y="807.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">1. sign-in sent to the provider</text>
+<path class="a-edge a-sync" data-from="provider" data-to="broker" d="M 268 894.5 L 498 894.5 L 498 605 L 690 605 L 690 597" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="371.5" y="736.75" width="253" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="498" y="754.79" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">2. vouches for the employee</text>
+<path class="a-edge a-flow" data-from="broker" data-to="account" d="M 690 597 L 690 830" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="585.5" y="700.5" width="209" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="690" y="718.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">3. creates the account</text>
+<path class="a-edge a-flow" data-from="broker" data-to="app" d="M 690 490 L 690 212" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="589.5" y="338" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="690" y="356.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">4. token: permissions</text>
+<path class="a-edge a-flow" data-from="app" data-to="employee" d="M 592 168 L 268 168" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="334" y="155" width="192" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="430" y="173.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">5. access on a match</text>
+<rect id="n-employee" class="a-node" data-kind="person" x="72" y="124" width="196" height="88" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-employee" x="84" y="148.48" font-size="16" font-weight="700" fill="#16213a">Employee</text>
+<text class="a-text a-node-sub" data-on="n-employee" x="84" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">signs in with a work</text>
+<text class="a-text a-node-sub" data-on="n-employee" x="84" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">address</text>
+<rect id="n-provider" class="a-node" data-kind="external" x="72" y="830" width="196" height="129" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-provider" x="84" y="854.48" font-size="16" font-weight="700" fill="#16213a">Customer&apos;s</text>
+<text class="a-text a-node-title" data-on="n-provider" x="84" y="876.48" font-size="16" font-weight="700" fill="#16213a">identity provider</text>
+<text class="a-text a-node-sub" data-on="n-provider" x="84" y="902.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the employee signs</text>
+<text class="a-text a-node-sub" data-on="n-provider" x="84" y="921.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">in here; holds the</text>
+<text class="a-text a-node-sub" data-on="n-provider" x="84" y="940.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">roles</text>
+<rect id="n-app" class="a-node" data-kind="service" x="592" y="124" width="196" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-app" x="604" y="148.48" font-size="16" font-weight="700" fill="#16213a">Application</text>
+<text class="a-text a-node-sub" data-on="n-app" x="604" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">reads each token;</text>
+<text class="a-text a-node-sub" data-on="n-app" x="604" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">keeps no role table</text>
+<rect id="n-broker" class="a-node" data-kind="service" x="592" y="490" width="196" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-broker" x="604" y="514.48" font-size="16" font-weight="700" fill="#16213a">Identity broker</text>
+<text class="a-text a-node-sub" data-on="n-broker" x="604" y="540.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">trusts the provider</text>
+<text class="a-text a-node-sub" data-on="n-broker" x="604" y="559.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">for the customer&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-broker" x="604" y="578.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">domain only</text>
+<rect id="n-account" class="a-node" data-kind="store" x="592" y="830" width="196" height="88" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-account" x="604" y="854.48" font-size="16" font-weight="700" fill="#16213a">Platform account</text>
+<text class="a-text a-node-sub" data-on="n-account" x="604" y="880.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">created at first</text>
+<text class="a-text a-node-sub" data-on="n-account" x="604" y="899.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">sign-in; no password</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="1011" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="1020.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1033" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="1020.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="1033" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="429.76" y="1020.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="461.76" y="1033" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><rect x="539.84" y="1020.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="571.84" y="1033" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><rect x="693.32" y="1022.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="725.32" y="1033" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 1056.08 L 58 1056.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1061" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 1056.08 L 359.03999999999996 1056.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="1061" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

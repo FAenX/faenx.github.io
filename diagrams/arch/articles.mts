@@ -88,4 +88,74 @@ records.edge({ from: ['validators', 'bottom'], to: ['records', 'top'], label: 'o
 records.edge({ from: ['records', 'left'], to: ['grooming', 'right'], label: 'walked on demand', style: 'event' });
 records.edge({ from: ['grooming', 'top'], to: ['packet', 'bottom'], label: 'fixes go back as packets', style: 'event' });
 
-export const articles = [exporter, golden, records];
+/**
+ * "Enterprise sign-in and authorization" (guide, in drafting). The customer's
+ * identity provider vouches for the employee; the platform's identity broker
+ * trusts it for that customer's domain only, creates the platform account at
+ * first sign-in, and issues tokens that carry the user's current organization
+ * memberships, which the application reads instead of keeping a role table.
+ */
+const signin = new Diagram({
+  id: 'article-enterprise-sign-in',
+  title: 'Who vouches for what at sign-in',
+  desc: 'The identity broker sends the sign-in to the customer\'s identity provider, which vouches for the employee; the broker then creates the platform account at the employee\'s first sign-in and issues a token carrying the user\'s current permissions, which the application reads, granting access when a membership matches and refusing it otherwise.',
+});
+
+signin.boundary({ id: 'customer', x: 40, y: 84, w: 260, label: 'The customer' });
+const employee = signin.node({ id: 'employee', kind: 'person', x: COL[0], y: 124, w: W, title: 'Employee', sub: 'signs in with a work address' });
+const provider = signin.node({ id: 'provider', kind: 'external', x: COL[0], y: 830, w: W, title: "Customer's identity provider", sub: 'the employee signs in here; holds the roles' });
+signin.boundaries[0].box.h = provider.y + provider.h + 24 - 84;
+
+signin.boundary({ id: 'platform', x: 548, y: 84, w: 308, label: 'The platform' });
+const app = signin.node({ id: 'app', kind: 'service', x: COL[1], y: 124, w: W, title: 'Application', sub: 'reads each token; keeps no role table' });
+const broker = signin.node({ id: 'broker', kind: 'service', x: COL[1], y: 490, w: W, title: 'Identity broker', sub: "trusts the provider for the customer's domain only" });
+const account = signin.node({ id: 'account', kind: 'store', x: COL[1], y: 830, w: W, title: 'Platform account', sub: "created at first sign-in; no password" });
+signin.boundaries[1].box.h = account.y + account.h + 24 - 84;
+
+signin.edge({ from: [broker.id, 'left'], to: [provider.id, 'top'], label: '1. sign-in sent to the provider', style: 'sync' });
+signin.edge({ from: [provider.id, 'right'], to: [broker.id, 'bottom'], label: '2. vouches for the employee', style: 'sync', exit: 230, approach: 8 });
+signin.edge({ from: [broker.id, 'bottom'], to: [account.id, 'top'], label: '3. creates the account', style: 'flow' });
+signin.edge({ from: [broker.id, 'top'], to: [app.id, 'bottom'], label: '4. token: permissions', style: 'flow' });
+signin.edge({ from: [app.id, 'left'], to: [employee.id, 'right'], label: '5. access on a match', style: 'flow' });
+
+/**
+ * "Architecting enterprise sign-in and authorization" (guide), second
+ * question: how a change in an employee's role reaches the application with
+ * no manual step. Two routes, each in its own labelled boundary, as the
+ * article's "Authorization" section describes them: an ordinary change
+ * travels to the next token; a high-risk removal or a departure ends the
+ * session once the broker is told, and every application signs out.
+ */
+const rolechange = new Diagram({
+  id: 'article-role-change',
+  title: 'A role change reaches the app',
+  desc: 'Two routes from a role change in the customer\'s directory: an ordinary change reaches the broker by a push or at the next sign-in, is mapped, and is carried by the next token to the application, which grants access on a match and refuses it otherwise; a high-risk removal or a departure ends the session at once and every application of that session signs out.',
+});
+
+const RW = 150;
+const RX = [24, 251, 478, 705];
+rolechange.boundary({ id: 'customer', x: 24, y: 84, w: 832, label: 'The customer' });
+const change = rolechange.node({ id: 'rc1', kind: 'external', x: 365, y: 124, w: RW, title: '1. Role changes', sub: 'in the customer\'s directory' });
+rolechange.boundaries[0].box.h = change.y + change.h + 24 - 84;
+
+rolechange.boundary({ id: 'ordinary', x: 24, y: 440, w: 832, label: 'The platform: an ordinary change', labelAt: 470 });
+const o2 = rolechange.node({ id: 'ro2', kind: 'service', x: RX[0], y: 480, w: RW, title: '2. Broker told', sub: 'nobody types the change in' });
+rolechange.node({ id: 'ro3', kind: 'service', x: RX[1], y: 480, w: RW, title: '3. Role mapped', sub: 'to a permission; others grant nothing' });
+rolechange.node({ id: 'ro4', kind: 'service', x: RX[2], y: 480, w: RW, title: '4. Next token', sub: 'carries the change; valid for five minutes' });
+rolechange.node({ id: 'ro5', kind: 'service', x: RX[3], y: 480, w: RW, title: '5. App reads token', sub: 'on each request; keeps no role table' });
+const o6 = rolechange.node({ id: 'ro6', kind: 'service', x: RX[0], y: 755, w: RW, title: '6. Access follows', sub: 'granted on a match, refused otherwise' });
+rolechange.boundaries[1].box.h = o6.y + o6.h + 24 - 440;
+
+rolechange.boundary({ id: 'removal', x: 24, y: 905, w: 832, label: 'The platform: a high-risk removal or a departure, once the broker is told' });
+const r7 = rolechange.node({ id: 'rr7', kind: 'service', x: RX[0], y: 945, w: RW, title: '7. Session ended', sub: 'at once, by the broker' });
+const r8 = rolechange.node({ id: 'rr8', kind: 'service', x: RX[1], y: 945, w: RW, title: '8. Sign-out', sub: 'every application of that session' });
+rolechange.boundaries[2].box.h = r8.y + r8.h + 24 - 905;
+
+rolechange.edge({ from: ['rc1', 'bottom'], to: ['ro2', 'top'], label: 'push, or at sign-in', style: 'sync' });
+rolechange.edge({ from: ['ro2', 'right'], to: ['ro3', 'left'], label: 'then', style: 'flow', exit: 6, approach: 6 });
+rolechange.edge({ from: ['ro3', 'right'], to: ['ro4', 'left'], label: 'then', style: 'flow', exit: 6, approach: 6 });
+rolechange.edge({ from: ['ro4', 'right'], to: ['ro5', 'left'], label: 'then', style: 'flow', exit: 6, approach: 6 });
+rolechange.edge({ from: ['ro5', 'bottom'], to: ['ro6', 'top'], label: 'then', style: 'flow', exit: 6, approach: 6 });
+rolechange.edge({ from: ['rr7', 'right'], to: ['rr8', 'left'], label: 'then', style: 'flow', exit: 6, approach: 6 });
+
+export const articles = [exporter, golden, records, signin, rolechange];

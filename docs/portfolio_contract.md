@@ -136,9 +136,10 @@ same builder, encoding and gate as a project figure. The article itself is
 the record: every box, arrow label and the `<desc>` rest on a line of the
 article, and a figure adds no claim, number or product name.
 
-- **One figure per article**, linked as `![alt](/blog/diagrams/article-<short-name>.svg)`.
-  It carries what the prose cannot: which part waits on which, and where a
-  route stops.
+- **One figure per article, two at most for a guide** (see `docs/guide_contract.md`; a lesson keeps one; the owner raised the maximum to two for a guide on 2026-12-31, because an architecture guide answers two questions: who trusts whom, and how a change travels). Each is linked as `![alt](/blog/diagrams/article-<short-name>.svg)`
+  and answers one question. Each carries what the prose cannot: which part
+  waits on which, and where a route stops. A second figure that restates the
+  first or the prose is removed.
 - **Two bands in one figure** when the article contrasts a route with its
   replacement (a boundary per band, labelled).
 - The spec lives in `diagrams/arch/articles.mts`, listed in

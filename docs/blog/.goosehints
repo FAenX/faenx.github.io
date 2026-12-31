@@ -1,10 +1,10 @@
 # goose hints for docs/blog/
 
-Article drafts and the content backlog. Binding contract: `docs/article_contract.md`. Writing guide: `docs/writing.md`. Process index and backlog: `README.md` in this directory. Where `README.md` overlaps the contract or the guide, they have precedence.
+Article drafts and the content backlog. Binding contracts: `docs/article_contract.md` for a lesson, `docs/guide_contract.md` for a guide (`kind: "guide"`). Writing guide: `docs/writing.md`. Process index and backlog: `README.md` in this directory. Where `README.md` overlaps the contract or the guide, they have precedence.
 
 - A diagram is one static architecture figure of the article's mechanism, built from `diagrams/arch/articles.mts` and gated by `diagrams/check_arch.py` (`npm run diagrams:arch`). Follow `docs/portfolio_contract.md` § Article figures and the `diagram-pipeline` skill.
 - Drafts live in `drafts/YYYY-MM-DD-slug.md`. Published articles live in `src/content/blog/<slug>.md`; that file is the canonical version. After publishing, move the draft to `published/`.
-- A draft starts from a kernel in real work: a failure, decision, or second-order surprise named in the AGENTS.md evidence map or the packet families. If the backlog topic has no kernel yet, say so instead of drafting.
+- A lesson draft starts from a kernel in real work: a failure, decision, or second-order surprise named in the AGENTS.md evidence map or the packet families. If the backlog topic has no kernel yet, say so instead of drafting. A guide draft starts from a mechanism the owner built: templates in `templates/`, `article-template.md` for a lesson and `guide-template.md` for a guide.
 - Facts come from `src/data/data.ts`, the AGENTS.md evidence map, and the repositories it links. If an article needs a number, date, or quote the owner has not confirmed, leave `[TODO(owner): ...]` and list it in the handoff.
 - Run the `article-revision` skill before an article moves to `src/content/blog/`.
 - The README backlog's numbers ("3.7 billion records", "142 Parties", "eight services", "49 commits ahead") are used as they appear there and in the evidence map; do not derive new numbers from them.

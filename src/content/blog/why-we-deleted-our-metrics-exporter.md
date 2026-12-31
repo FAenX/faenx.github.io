@@ -2,8 +2,9 @@
 title: "Why We Deleted Our Metrics Exporter"
 date: "2026-12-10"
 domain: "data-platform-engineering"
-description: "A KEDA-based metrics exporter counted running jobs to decide scaling. With zero executors, all jobs were pending. The system was stuck. The fix was deleting the exporter."
+description: "A metrics exporter counted running jobs to decide scaling. With zero executors, all jobs were pending. The system was stuck. The fix was deleting the exporter."
 keywords: ["data platform engineering", "elastic scaling", "kubernetes", "prometheus", "dremio", "autoscaling", "scale-to-zero"]
+updated: "2026-12-31"
 draft: false
 ---
 
@@ -56,7 +57,7 @@ Counting pending jobs also meant the exporter had to understand the difference b
 
 We deleted the exporter.
 
-The query engine coordinator already knows how many executors it needs. The work is documented in the [Dremio OSS Fork project](/projects/dremio-oss-fork/), 49 commits ahead of upstream. It classifies every incoming query as small or large using the queue name as the primary signal and the plan cost as a secondary fallback. It knows which tier the query should run on. It knows how many queries are in each queue. The information that the exporter was trying to reconstruct from the outside was already inside the coordinator.
+The query engine coordinator already knows how many executors it needs. The work is documented in the [Dremio OSS Fork project](/projects/dremio-oss-fork/), 49 commits ahead of upstream, which also carries two figures of the mechanism: how executors follow query load, and the sequence from a query arriving with no executor running. The coordinator classifies every incoming query as small or large using the queue name as the primary signal and the plan cost as a secondary fallback. It knows which tier the query should run on. It knows how many queries are in each queue. The information that the exporter was trying to reconstruct from the outside was already inside the coordinator.
 
 Instead of exporting a metric about the system's current state, the coordinator publishes its intent. For each tier, it publishes a Prometheus gauge that says how many executors it wants:
 
@@ -88,6 +89,8 @@ The first problem was cold start. When an executor starts, it takes time to regi
 We added a cold-start guard. The guard suppresses the idle-reset countdown during executor startup, when no jobs are registered yet. A wall-clock backstop force-resets the gauges after 90 minutes if they are stuck non-zero with no active jobs, so a broken executor does not keep the pool alive forever.
 
 The idle-reset thread itself runs in the background and resets the gauges to zero after 30 minutes of inactivity. This is what drives scale-to-zero. When the coordinator stops publishing non-zero desired counts, the gauges drop, and the autoscaler removes the executors.
+
+A separate guard trigger keeps executors alive while jobs are active, even during the idle-reset window. The countdown is therefore not the only thing that decides whether an executor stays. A running job holds its executor whatever the clock says, and only an executor with nothing running on it goes back to zero.
 
 The second problem was fail-fast. Large queries were queuing behind small executors when no large executors were available, waiting for the autoscaler to spin one up. The queue grew, latency spiked, and the query eventually ran on a small executor anyway because the allocator gave up waiting. We changed the allocator to fail fast: if no large-tagged executors are available, the query is rejected immediately instead of falling back to a small executor and risking OOM. The client retries, and by then the large executor has started.
 

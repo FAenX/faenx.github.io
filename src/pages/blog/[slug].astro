@@ -37,6 +37,7 @@ const blogPostSchema = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date,
+  ...(post.data.updated ? { dateModified: post.data.updated } : {}),
   image: `${SITE}/blog/social/${post.id}.png`,
   author: {
     "@type": "Person",
@@ -73,7 +74,7 @@ const breadcrumbSchema = {
   markdownUrl={`/blog/${post.id}.md`}
   ogType="article"
   image={{ url: `/blog/social/${post.id}.png`, width: 1200, height: 630, alt: `${post.data.title}. Article by ${info.name}.` }}
-  article={{ publishedTime: post.data.date, authorUrl: `${SITE}${PERSON_PATH}` }}
+  article={{ publishedTime: post.data.date, authorUrl: `${SITE}${PERSON_PATH}`, modifiedTime: post.data.updated }}
 >
   <main id="main" class={styles.main}>
     <div class={styles.container}>
@@ -93,6 +94,7 @@ const breadcrumbSchema = {
           <span class={styles.bylineMeta}>
             <span>{info.title}</span>
             <time datetime={post.data.date}>{displayDate(post.data.date)}</time>
+            {post.data.updated && <span>Updated <time datetime={post.data.updated}>{displayDate(post.data.updated)}</time></span>}
           </span>
         </p>
       </header>

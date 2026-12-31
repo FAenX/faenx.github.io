@@ -13,9 +13,13 @@ const blog = defineCollection({
       'applied-analytics',
     ]),
     description: z.string(),
+    /** 'lesson' (default) follows docs/article_contract.md; 'guide' follows docs/guide_contract.md. */
+    kind: z.enum(['lesson', 'guide']).default('lesson'),
     /** Canonical URL for cross-posted articles. Defaults to the portfolio URL. */
     canonicalUrl: z.string().optional(),
     keywords: z.array(z.string()).default([]),
+    /** ISO date of the last substantive change. Shown in the byline and emitted as dateModified; leave unset until the article is changed. */
+    updated: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

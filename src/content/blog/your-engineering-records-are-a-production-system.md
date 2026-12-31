@@ -2,7 +2,7 @@
 title: "Your Engineering Records Are a Production System"
 date: "2026-12-13"
 domain: "platform-engineering"
-description: "Locks pinned to versions that no longer exist, evidence referenced by paths nobody resolves, ownership recorded as a bare string. Process records rot like production data, and they need the same architecture: validation, integrity, identity, and garbage collection."
+description: "Locks pinned to versions that no longer exist, evidence at paths nobody resolves. Records rot and need validation, integrity, identity and garbage collection."
 keywords: ["platform engineering", "process architecture", "record validation", "ai-assisted development", "contract engineering", "data integrity"]
 draft: false
 ---
@@ -13,7 +13,7 @@ We found this the boring way: a validator failed on an unrelated change, and the
 
 ## What an AI-assisted process actually produces
 
-The contract-engineering protocol we run at Rusha-Corp is published as [contract-engineering-skills](https://github.com/Rusha-Corp/contract-engineering-skills). Each unit of work, a packet, carries a spec, decision records, a threat model, evidence files, a handoff record, tracker events, and a lock file that certifies which versions of which skills the work ran under. That is eight record types per packet, and the protocol has run task packets into the high thirties.
+The contract-driven engineering protocol we run on [Rusha](/projects/rusha/) is published as [contract-engineering-skills](https://github.com/Rusha-Corp/contract-engineering-skills). Each unit of work, a packet, carries a spec, decision records, a threat model, evidence files, a handoff record, tracker events, and a lock file that certifies which versions of which skills the work ran under. That is eight record types per packet, and the protocol has run task packets into the high thirties.
 
 The code lives in git. The reasoning lives in the records. If the records are wrong, the next session, human or agent, inherits a corrupted map of why the system is the way it is. You can rebuild code from first principles. You cannot rebuild decisions you never recorded correctly.
 

@@ -5,7 +5,15 @@ good engineering blogs are written (research summary and sources at the end).
 This contract governs `docs/blog/` and `src/content/blog/`. It has the same
 authority as `docs/writing.md`.
 
-## Selecting a topic
+## Two kinds
+
+A **lesson** is this contract: the story of a failure or a decision from real
+work. A **guide** is `docs/guide_contract.md`: a mechanism the owner has built,
+explained so a reader can design the same thing. An article is a lesson unless
+its frontmatter says `kind: "guide"`. The writing rules, the figure standard and
+the no-invented-facts rule apply to both.
+
+## Selecting a topic (lesson)
 
 An article starts from the kernel of a story in real work: a specific
 failure, decision, or second-order surprise. The kernel is found actively,
@@ -14,7 +22,7 @@ is no article yet.
 
 Every article must pass this test: could someone else have written it? If the
 piece could exist without the specific work behind it, it is a tutorial, and
-tutorials are not the blog's voice.
+tutorials are not the blog's voice. (A mechanism the owner built is a guide instead; see `docs/guide_contract.md`.)
 
 ## Specificity and generalization
 
@@ -60,7 +68,7 @@ Before an article ships, reread it as an editor and:
 
 ## Diagrams
 
-One diagram per article, and it must carry information the prose does not:
+One diagram per lesson (a guide may carry two; see `docs/guide_contract.md`), and it must carry information the prose does not:
 a dependency, a timeline, a comparison. A diagram that only restates a
 paragraph is deleted.
 

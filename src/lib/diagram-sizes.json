@@ -1,4 +1,8 @@
 {
+  "/blog/diagrams/article-enterprise-sign-in.svg": {
+    "width": 880,
+    "height": 1103
+  },
   "/blog/diagrams/article-golden-path.svg": {
     "width": 880,
     "height": 971
@@ -10,6 +14,10 @@
   "/blog/diagrams/article-records.svg": {
     "width": 880,
     "height": 663
+  },
+  "/blog/diagrams/article-role-change.svg": {
+    "width": 880,
+    "height": 1196
   },
   "/blog/diagrams/dremio-cold-start.svg": {
     "width": 880,
