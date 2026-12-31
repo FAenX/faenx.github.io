@@ -66,6 +66,8 @@ jobs:
         if: always()
         # A failure to publish the report must never block the deploy.
         continue-on-error: true
+        env:
+          GITHUB_ANNOTATIONS: '1'
         run: node scripts/lighthouse-report.mjs || true
 
       - name: Upload Lighthouse report artifact
