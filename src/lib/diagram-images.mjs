@@ -18,6 +18,16 @@
 
 import recordedSizes from './diagram-sizes.json';
 
+/** URL prefix of the rendered diagrams under public/. */
+const DIAGRAM_PREFIX = '/blog/diagrams/';
+
+/**
+ * Rendered size of every animated scene composition. Must match CANVAS in
+ * diagrams/src/theme.tsx (880x540); that file is excluded from the site's
+ * tsconfig, so the value is repeated here rather than imported.
+ */
+const SCENE_SIZE = { width: 880, height: 540 };
+
 /** The width and height attributes for a diagram URL, so the page reserves its box before it loads. */
 export function diagramSize(url) {
   if (typeof url === 'string' && url.endsWith('.svg')) {
