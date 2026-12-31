@@ -2,7 +2,7 @@
 
 Biweekly technical articles grounded in real work: Rusha, TierraViva, the Dremio OSS fork, and the contract-driven engineering protocol. Every claim traces to evidence in the repos or `data.ts`.
 
-Binding contract: `docs/article_contract.md` governs topic selection, structure, the revision pass, and diagrams. This README is the backlog and process index; the contract has precedence where they overlap.
+Binding contract: `docs/article_contract.md` governs topic selection, structure, the revision pass, and diagrams. `docs/writing.md` governs voice. This README is the backlog and process index; where it overlaps those documents, they have precedence.
 
 ## Voice
 
@@ -31,20 +31,18 @@ First-person, experience-driven. Opens with a specific failure or decision, argu
 
 Length: 1500-2500 words.
 
-## SVG diagrams
+## Diagrams
 
-Each article includes one inline SVG architecture diagram matching the site's earth/ochre palette:
-- Dark bg `#0f1412`, accent `#d9a441`. Light bg `#f6f4ef`, accent `#8a5a12`.
-- ChivoMono font, CSS variables, same visual style as the project diagrams in `data.ts`.
+Each article includes one diagram that carries information the prose does not (a dependency, a timeline, a comparison). Diagrams follow the site standard in `docs/portfolio_contract.md` § Diagrams: metaphor-scene explainer GIFs built as Remotion compositions in `diagrams/`, rendered to `public/blog/diagrams/<slug>.gif`, gated by `diagrams/analyze.py`, and reviewed by the diagram-reviewer agent. The `diagram-pipeline` skill runs the whole sequence. Hand-coded SVGs and box-and-arrow diagrams are not used.
 
 ## Process
 
 1. Pick the next topic from the backlog below.
 2. Draft the full article in `docs/blog/drafts/YYYY-MM-DD-slug.md`.
-3. Generate the SVG diagram as `docs/blog/drafts/YYYY-MM-DD-slug.svg`.
-4. Run the revision checklist (9 points from `docs/writing.md`).
-5. Produce a LinkedIn-ready version (shorter intro + link placeholder, same diagrams).
-6. Review, copy-paste to LinkedIn and Medium, move the file to `docs/blog/published/`.
+3. Build the diagram with the `diagram-pipeline` skill: a composition in `diagrams/src/`, rendered with `npm run diagrams -- <id>` to `public/blog/diagrams/<slug>.gif`.
+4. Run the `article-revision` skill (the structure in `docs/article_contract.md`, the nine-point checklist from `docs/writing.md`).
+5. Publish the canonical version as `src/content/blog/<slug>.md`, with the diagram linked as `![alt](/blog/diagrams/<slug>.gif)`.
+6. Produce the LinkedIn and Medium versions from the canonical file (same claims; the canonical URL is carried in cross-posts), then move the draft to `docs/blog/published/`.
 
 ## Topic backlog
 
@@ -104,6 +102,78 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 - **Evidence:** tierravivaai/cali-fund-allocation-model, inverted-un-scale, 142 Parties in six bands.
 - **Diagram:** Policy-to-code pipeline: CBD AHTEG requirements -> Inverted UN Scale -> six-band allocation -> sensitivity tests -> interactive overlays.
 
+## Candidate topics (added 2026-12-31)
+
+Each candidate names the kernel the evidence map already supports and what
+the owner still has to confirm before a draft starts. A candidate becomes a
+draft only when the kernel question is answered with a specific failure,
+decision, or second-order surprise. None of these should be written from
+the topic alone.
+
+### 10. Platform Engineering — "A Base Image Is a Dependency You Rebuild on a Schedule"
+- **Kernel (documented):** Rusha's base images for Python and web services are vulnerability-scanned and rebuilt weekly, and the starter templates inherit them. Rusha-Corp/base-image-python, Rusha-Corp/base-image-react.
+- **Teaches:** how to build a base-image pipeline (schedule, scan gate, tags), how consumers pin a channel instead of a digest, and how a template picks up a patched image without a commit.
+- **Rejected alternative to confirm:** pinning a digest forever, or letting each service build from `latest`.
+- **Second-order failure (owner):** what broke when a weekly rebuild changed underneath a consumer (a CVE fix that broke a dependency, a tag that moved too often), and the fix.
+- **Diagram:** conveyor of weekly crates; one crate swapped, the consumer picks it up; contrast with a rusting pinned crate.
+
+### 11. Platform Engineering — "Namespaces Are Not a Boundary: Network Policy as the Tenant Wall"
+- **Kernel (documented):** Rusha enforces network policy and namespace isolation per tenant with per-project stateful workloads.
+- **Teaches:** default-deny design, the exceptions every tenant needs (DNS, metrics, the vault sync), and how to test a policy rather than trust it.
+- **Rejected alternative to confirm:** relying on namespaces and RBAC alone, or a service mesh before policy.
+- **Second-order failure (owner):** a tenant workload that broke under default-deny and what it revealed.
+- **Diagram:** apartment building metaphor: shared corridors are the default; each unit gets a door and a list of who may knock.
+
+### 12. Agent Systems — "The Pod Spec That Keeps a Tool Call from Becoming a Cluster Problem"
+- **Kernel (documented):** TierraViva enforces Kubernetes security contexts, RBAC-gated agent operations, and secrets audits on agent workloads; agent systems run on Kubernetes with event-driven autoscaling.
+- **Teaches:** a pod spec for agent workers: no service-account token, read-only root filesystem, no privileged escalation, egress limited to the gateway, per-run timeouts.
+- **Rejected alternative to confirm:** running agents with the platform's default service account.
+- **Second-order failure (owner):** the case where the locked-down spec broke a legitimate tool call and how the blast-radius limit was set.
+- **Diagram:** locked toolbox on a workbench; the worker gets one tool at a time through a slot.
+
+### 13. Agent Systems — "Approval as a Queue, Not a Prompt"
+- **Kernel (documented):** TierraViva's orchestration has human-in-the-loop approval flows for research, monitoring, and governance tasks, with retry budgets, timeouts, partial completion, and rollback as failure-handling capabilities.
+- **Teaches:** modeling approval as durable state (pending, approved, rejected, expired), idempotent resume after approval, and what happens when the approver never answers.
+- **Rejected alternative to confirm:** a blocking call to a chat message or a human prompt in the loop.
+- **Second-order failure (owner):** an approval that arrived after the run had timed out or been retried.
+- **Diagram:** a tray of envelopes waiting at a desk; the machine stops at the tray and resumes on the exact envelope.
+
+### 14. Agent Systems — "Scaling Agent Workers on Queue Depth, Not CPU"
+- **Kernel (documented):** Rusha-Corp/contract-engineering-skills and the LLM gateway packet (LLMGW-003) cover model routing and deployment; agent systems are operationalized with event-driven autoscaling and observability.
+- **Teaches:** why CPU tells you nothing about an LLM-bound worker, scaling on queue length with bounded concurrency per pod, cold starts and connection warm-up, scaling to zero.
+- **Rejected alternative to confirm:** CPU or memory utilization targets.
+- **Second-order failure (owner):** a rate-limit or cold-start surprise at scale-up.
+- **Diagram:** ticket queue at a counter; more queues open when the line grows, each clerk handles one customer at a time.
+
+### 15. Applied Analytics — "Text-to-SQL Against a Modeled Layer, Not the Warehouse"
+- **Kernel (documented):** the platform runs text-to-SQL and chart-generation assistants grounded in real data products, with modeled analytics layers.
+- **Teaches:** exposing metrics and dimensions with definitions and owners to the model, a refusal path when the metric does not exist, and tests that compare the generated query against the modeled result.
+- **Rejected alternative to confirm:** letting the model read raw table schemas.
+- **Second-order failure (owner):** a confidently wrong answer and how the layer prevented or exposed it.
+- **Diagram:** menu with named dishes versus a walk-in pantry; the waiter can only offer what is on the menu.
+
+### 16. Data Platform Engineering — "Validation Is a Pipeline Stage, Not a Report"
+- **Kernel (documented):** data quality validation is a pipeline concern at TierraViva, and was built into AI/ML pipelines at The Jitu (private client, no client details). Great Expectations is in the skills line.
+- **Teaches:** where validation runs (ingest versus transform), what a failed row does (quarantine, fail, or pass with a flag), and how expectations are versioned with the pipeline.
+- **Rejected alternative to confirm:** a nightly report someone reads the next morning.
+- **Second-order failure (owner):** a validation rule that blocked good data or passed bad data, and how the rule was corrected.
+- **Diagram:** luggage scanner at an airport belt; suspect bags go to a side bin and the belt keeps moving.
+
+### 17. Architecture — "No Privileged Tenant: Running the Platform's Own Products as Tenants"
+- **Kernel (documented):** Task Master (api, web, gateway) and the LLM gateway (an adoption test tenant) run on Rusha as tenants, with golden-path templates they inherit like any other tenant.
+- **Teaches:** dogfooding as a validation method, and the rule that the platform team's own product gets no path a customer could not use.
+- **Rejected alternative to confirm:** a separate internal deployment path for the platform team's own services.
+- **Second-order failure (owner):** a time the platform team was tempted to (or did) give its own tenant a shortcut, and what it cost.
+- **Diagram:** a ferry that carries its own crew's cars in the same lanes as everyone else's.
+
+### 18. Platform Engineering — "When a Change Gets a Fast Track" (contract-driven engineering)
+- **Kernel (documented):** CENG-T036 defined user-request intake, dependency triage, fast-track, and onboarding in the contract-engineering protocol.
+- **Teaches:** a triage rule for what goes through full phases versus a fast track, and the record that a fast-tracked change still leaves.
+- **Rejected alternative to confirm:** every change through the full packet lifecycle.
+- **Second-order failure (owner):** a fast-tracked change that needed a full packet after the fact.
+- **Diagram:** airport security with a priority lane and the standard lane, both ending at the same gate.
+
+
 ## Publication status
 
 | # | Domain | Title | Status | Date |
@@ -121,6 +191,6 @@ Each article includes one inline SVG architecture diagram matching the site's ea
 ## Rules
 
 - Never invent claims, metrics, or experiences not in `data.ts` or confirmed by the owner.
-- The unconfirmed metrics (78% adoption, 25+ services, 3 environments, P95 target) stay out.
+- The unconfirmed metrics on the AGENTS.md ban list stay out.
 - Tool names appear only as proper names (publication titles, certifications, Kubernetes/AWS as platform context).
 - Describe skills, not tools.
