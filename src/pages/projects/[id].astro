@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { projects, info } from '../../data/data';
+import { DIAGRAM_WIDTH, DIAGRAM_HEIGHT } from '../../lib/diagram-images.mjs';
 import styles from '../../pages/ProjectDetail.module.css';
 
 export function getStaticPaths() {
@@ -92,7 +93,7 @@ const breadcrumbSchema = {
           <>
             <h2 class={styles.sectionTitle} id="architecture">Architecture</h2>
             <div class={styles.diagram}>
-              <img src={project.diagramUrl} alt={`${project.title} architecture: animated explainer diagram`} loading="lazy" />
+              <img src={project.diagramUrl} alt={`${project.title} architecture: animated explainer diagram`} width={DIAGRAM_WIDTH} height={DIAGRAM_HEIGHT} loading="lazy" decoding="async" />
             </div>
           </>
         )}

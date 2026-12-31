@@ -29,3 +29,5 @@ yarn-error.log*
 
 cv/
 .task-master.json
+# Lighthouse CI local reports
+.lighthouseci/

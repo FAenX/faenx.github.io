@@ -31,10 +31,31 @@ jobs:
           node-version: 24.x
           cache: 'npm'
 
-      - name: Install and Build
-        run: |
-          npm install --legacy-peer-deps
-          npm run build
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      # Content rules (banned metrics, tool names, proof points, diagram targets)
+      # and type checks run before the build; a failure stops the deploy.
+      - name: Test
+        run: npm run test
+
+      - name: Check types
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      # Rendered-HTML rules: image dimensions and alt text, unique titles,
+      # meta descriptions (docs/web_standards_research.md).
+      - name: Check build output
+        run: npm run check:build
+
+      # Lighthouse CI runs against the build with the budgets in lighthouserc.json
+      # (performance, accessibility, SEO). Chrome is preinstalled on the runner.
+      - name: Lighthouse CI
+        run: npm run lhci
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
