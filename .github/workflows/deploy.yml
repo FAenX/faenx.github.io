@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -56,6 +56,26 @@ jobs:
         run: npm run lhci
         env:
           CHROME_PATH: /usr/bin/google-chrome
+
+      # The scores per URL and every audit below full marks go to the job
+      # summary; the raw reports are pushed to the `lighthouse-reports`
+      # branch (one commit, replaced each run) so they can be read without
+      # repository administration rights.
+      - name: Publish Lighthouse report
+        if: always()
+        run: |
+          node scripts/lighthouse-report.mjs
+          if [ -d .lighthouseci ]; then
+            REPORT_DIR=$(mktemp -d)
+            git worktree add --detach "$REPORT_DIR" HEAD
+            cd "$REPORT_DIR"
+            git checkout --orphan lighthouse-reports
+            git rm -qrf .
+            cp -r "$GITHUB_WORKSPACE/.lighthouseci" .
+            git add .
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
+            git push -f origin HEAD:lighthouse-reports
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
