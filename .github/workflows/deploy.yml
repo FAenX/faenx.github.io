@@ -60,39 +60,13 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
 
       # The scores per URL and every audit below full marks go to the job
-      # summary; the raw reports are pushed to the `lighthouse-reports`
-      # branch (one commit, replaced each run) so they can be read without
-      # repository administration rights.
+      # summary and to job notices (readable without repository administration
+      # rights); the raw reports are attached to the run as an artifact.
       - name: Publish Lighthouse report
         if: always()
         # A failure to publish the report must never block the deploy.
         continue-on-error: true
-        env:
-          GITHUB_ANNOTATIONS: '1'
-          REPORT_REPO: ${{ github.repository }}
-        run: |
-          if [ -d .lighthouseci ]; then
-            echo "::notice title=Lighthouse reports found::$(find .lighthouseci -type f | wc -l) files: $(find .lighthouseci -type f | head -5 | tr '\n' ' ')"
-          else
-            echo "::warning title=No Lighthouse reports::.lighthouseci was not written by the Lighthouse step."
-          fi
-          node scripts/lighthouse-report.mjs || true
-          if [ -d .lighthouseci ]; then
-            REPORT_DIR=$(mktemp -d)
-            cd "$REPORT_DIR"
-            git init -q
-            cp -r "$GITHUB_WORKSPACE/.lighthouseci" .
-            git add -f .
-            if git diff --cached --quiet; then
-              echo "::warning title=Lighthouse reports::No report files were staged."
-            else
-              git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
-              PUSH_OUTPUT=$(git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPORT_REPO}.git" HEAD:lighthouse-reports 2>&1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/g')
-              if [ -n "$PUSH_OUTPUT" ]; then
-                echo "::warning title=Lighthouse reports branch::$(echo "$PUSH_OUTPUT" | head -3 | tr '\n' ' ')"
-              fi
-            fi
-          fi
+        run: node scripts/lighthouse-report.mjs || true
 
       - name: Upload Lighthouse report artifact
         if: always()

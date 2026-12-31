@@ -3,9 +3,10 @@
  * Summarize the Lighthouse CI reports in .lighthouseci/ for people who cannot
  * open the job log: category scores per URL, then every audit with a score
  * below 1 in the categories the site budgets (performance, accessibility,
- * SEO). Prints to stdout and, when GITHUB_STEP_SUMMARY is set, to the job
- * summary. The raw reports are pushed to the `lighthouse-reports` branch by
- * the workflow, so they can be read without repository administration rights.
+ * SEO), for the median run of each URL. Prints to stdout, to the job summary
+ * when GITHUB_STEP_SUMMARY is set, and as job notices when GITHUB_ANNOTATIONS
+ * is set, so the scores can be read without repository administration rights.
+ * The workflow also attaches the raw reports to the run as an artifact.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,10 +14,11 @@ import path from 'node:path';
 const dir = path.join(process.cwd(), '.lighthouseci');
 // Reports sit in .lighthouseci or in the configured outputDir below it.
 const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.json') ? [path.join(d, e.name)] : []) : [];
-const files = fs.existsSync(dir) ? walk(dir).filter((f) => !f.endsWith('manifest.json')).sort() : [];
+// The filesystem upload writes the median run of each URL under reports/; those come first.
+const files = fs.existsSync(dir) ? walk(dir).filter((f) => !f.endsWith('manifest.json')).sort((a, b) => b.includes(`${path.sep}reports${path.sep}`) - a.includes(`${path.sep}reports${path.sep}`) || a.localeCompare(b)) : [];
 const budgeted = ['performance', 'accessibility', 'seo'];
 const out = [];
-// Collect saves one result per URL and the filesystem upload copies each as a report; keep the first.
+// Collect saves every run and the filesystem upload the median one; keep the median.
 const seen = new Set();
 for (const file of files) {
   try {
