@@ -34,10 +34,22 @@ for (const file of files) {
       out.push(`- [${cat}] ${a.id} (${a.score}): ${a.title}${a.displayValue ? ` — ${a.displayValue}` : ''}`);
     }
   }
-  out.push('');
 }
 const text = out.join('\n');
 console.log(text);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
+}
+// Workflow annotations: readable through the public checks API by someone who
+// cannot open the job log. One notice per report, bounded in length.
+if (process.env.GITHUB_ANNOTATIONS) {
+  for (const block of `\n${out.join('\n')}`.split('\n## ').slice(1)) {
+    const firstBreak = block.indexOf('\n');
+    const title = block.slice(0, firstBreak).trim();
+    const body = block.slice(firstBreak).replace(/^\s+|\s+$/g, '').replace(/\n{2,}/g, '\n').replace(/%/g, '%25').replace(/\n/g, '%0A').slice(0, 1800);
+    console.log(`::notice title=${title.replace(/,/g, '%2C').slice(0, 120)}::${body}`);
+  }
+}
 if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
 }
