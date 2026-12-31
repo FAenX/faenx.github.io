@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 1109" width="880" height="1109" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Why the exporter never scaled up from zero</title>
+<desc id="d-desc">Top: with the exporter, the autoscaler read a count of running jobs, which stays at zero while no executor runs, so nothing scales up. Bottom: the coordinator publishes how many executors it wants and the autoscaler scales to that number.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="493" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Why the exporter never scaled up from zero</text>
+<rect id="b-old" class="a-boundary" x="40" y="84" width="800" height="439" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="53.6" y="71" width="366" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="236.6" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">With the exporter: a loop with no way in</text>
+<rect id="b-new" class="a-boundary" x="40" y="556" width="800" height="433" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="53.68" y="543" width="470" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="288.68" y="561.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">With the coordinator&apos;s own gauge: the loop is broken</text>
+<path class="a-edge a-sync" data-from="coord1" data-to="exp" d="M 268 158.5 L 564 158.5 L 564 168 L 592 168" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="333" y="145.5" width="166" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="416" y="163.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">every job pending</text>
+<path class="a-edge a-sync" data-from="exp" data-to="scaler1" d="M 690 212 L 690 430" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="615.5" y="308" width="149" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="690" y="326.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">running jobs: 0</text>
+<path class="a-edge a-sync" data-from="scaler1" data-to="exec1" d="M 592 464.5 L 268 464.5" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="334" y="451.5" width="192" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="430" y="469.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">scales on that count</text>
+<path class="a-edge a-dep" data-from="coord1" data-to="exec1" d="M 170 193 L 170 430" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="69.5" y="298.5" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="170" y="316.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">need executors to run</text>
+<path class="a-edge a-sync" data-from="coord2" data-to="scaler2" d="M 268 630.5 L 592 630.5" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="303.5" y="617.5" width="253" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="430" y="635.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">how many executors it wants</text>
+<path class="a-edge a-sync" data-from="scaler2" data-to="exec2" d="M 690 665 L 690 896" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="589.5" y="767.5" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="690" y="785.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">scales to that number</text>
+<rect id="n-coord1" class="a-node" data-kind="service" x="72" y="124" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-coord1" x="84" y="148.48" font-size="16" font-weight="700" fill="#16213a">Query coordinator</text>
+<text class="a-text a-node-sub" data-on="n-coord1" x="84" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">holds the job queue</text>
+<rect id="n-exp" class="a-node" data-kind="service" x="592" y="124" width="196" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-exp" x="604" y="148.48" font-size="16" font-weight="700" fill="#16213a">Metrics exporter</text>
+<text class="a-text a-node-sub" data-on="n-exp" x="604" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">sidecar, later</text>
+<text class="a-text a-node-sub" data-on="n-exp" x="604" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">deleted</text>
+<rect id="n-scaler1" class="a-node" data-kind="infra" x="592" y="430" width="196" height="69" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-scaler1" x="604" y="454.48" font-size="16" font-weight="700" fill="#16213a">Autoscaler</text>
+<text class="a-text a-node-sub" data-on="n-scaler1" x="604" y="480.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">reads one metric</text>
+<rect id="n-exec1" class="a-node" data-kind="service" x="72" y="430" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-exec1" x="84" y="454.48" font-size="16" font-weight="700" fill="#16213a">Executors</text>
+<text class="a-text a-node-sub" data-on="n-exec1" x="84" y="480.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">zero when idle</text>
+<rect id="n-coord2" class="a-node" data-kind="service" x="72" y="596" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-coord2" x="84" y="620.48" font-size="16" font-weight="700" fill="#16213a">Query coordinator</text>
+<text class="a-text a-node-sub" data-on="n-coord2" x="84" y="646.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">knows the queue</text>
+<rect id="n-scaler2" class="a-node" data-kind="infra" x="592" y="596" width="196" height="69" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-scaler2" x="604" y="620.48" font-size="16" font-weight="700" fill="#16213a">Autoscaler</text>
+<text class="a-text a-node-sub" data-on="n-scaler2" x="604" y="646.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">reads the gauge</text>
+<rect id="n-exec2" class="a-node" data-kind="service" x="592" y="896" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-exec2" x="604" y="920.48" font-size="16" font-weight="700" fill="#16213a">Executors</text>
+<text class="a-text a-node-sub" data-on="n-exec2" x="604" y="946.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">start from zero</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="1017" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="1026.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1039" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="1026.08" width="22" height="14" rx="4" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="1039" font-size="14" font-weight="400" fill="#16213a">shared infrastructure</text>
+<g class="a-legend"><rect x="490.52" y="1028.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="522.52" y="1039" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 1062.08 L 58 1062.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1067" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 1062.08 L 359.03999999999996 1062.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="1067" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+</svg>

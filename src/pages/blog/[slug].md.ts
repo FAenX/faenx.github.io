@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { info } from '../../data/data';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -26,6 +27,7 @@ export const GET: APIRoute = async ({ params }) => {
 
 ${post.data.description}
 
+- Author: ${info.name} (${SITE}/emmanuel-davidson/)
 - Date: ${post.data.date}
 - Domain: ${post.data.domain}
 ${post.data.canonicalUrl ? `- Canonical: ${post.data.canonicalUrl}\n` : ''}

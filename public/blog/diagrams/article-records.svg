@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 663" width="880" height="663" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">How records enter the store and how rot is found</title>
+<desc id="d-desc">A work packet carries a spec, decisions and evidence to the validators; only valid records merge into the record store. A grooming check, still in design, would read the whole store on demand and send corrections back as packets.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="560" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">How records enter the store and how rot is found</text>
+<rect id="b-store-boundary" class="a-boundary" x="40" y="84" width="800" height="459" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="53.94" y="71" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="132.44" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The record store</text>
+<path class="a-edge a-sync" data-from="packet" data-to="validators" d="M 268 158.5 L 564 158.5 L 564 168 L 592 168" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="298.5" y="145.5" width="235" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="416" y="163.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">spec, decisions, evidence</text>
+<path class="a-edge a-sync" data-from="validators" data-to="records" d="M 690 212 L 690 450" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="576.5" y="318" width="227" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="690" y="336.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">only valid records merge</text>
+<path class="a-edge a-event" data-from="records" data-to="grooming" d="M 592 484.5 L 268 484.5" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="351.5" y="471.5" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="430" y="489.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">walked on demand</text>
+<path class="a-edge a-event" data-from="grooming" data-to="packet" d="M 170 450 L 170 193" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="56.5" y="308.5" width="227" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="170" y="326.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">fixes go back as packets</text>
+<rect id="n-packet" class="a-node" data-kind="service" x="72" y="124" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-packet" x="84" y="148.48" font-size="16" font-weight="700" fill="#16213a">Work packet</text>
+<text class="a-text a-node-sub" data-on="n-packet" x="84" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">carries the records</text>
+<rect id="n-validators" class="a-node" data-kind="infra" x="592" y="124" width="196" height="88" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-validators" x="604" y="148.48" font-size="16" font-weight="700" fill="#16213a">Validators</text>
+<text class="a-text a-node-sub" data-on="n-validators" x="604" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">types, references,</text>
+<text class="a-text a-node-sub" data-on="n-validators" x="604" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">lineage</text>
+<rect id="n-records" class="a-node" data-kind="store" x="592" y="450" width="196" height="69" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-records" x="604" y="474.48" font-size="16" font-weight="700" fill="#16213a">Record store</text>
+<text class="a-text a-node-sub" data-on="n-records" x="604" y="500.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">what merged</text>
+<rect id="n-grooming" class="a-node" data-kind="infra" x="72" y="450" width="196" height="69" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-grooming" x="84" y="474.48" font-size="16" font-weight="700" fill="#16213a">Grooming check</text>
+<text class="a-text a-node-sub" data-on="n-grooming" x="84" y="500.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">still in design</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="571" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="580.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="593" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="580.08" width="22" height="14" rx="4" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="593" font-size="14" font-weight="400" fill="#16213a">shared infrastructure</text>
+<g class="a-legend"><rect x="490.52" y="580.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="522.52" y="593" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><rect x="644" y="582.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="676" y="593" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 616.08 L 58 616.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="621" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 616.08 L 359.03999999999996 616.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="621" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+</svg>

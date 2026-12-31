@@ -5,23 +5,26 @@ The diagram toolchain, separate from the Astro site (excluded from the root `tsc
 ## Architecture figures (project pages): `arch/`
 
 - `arch/svg.mts` is the builder. A diagram is a declarative spec (`node`, `boundary`, `edge`, `render`); the API and the color encoding are in its header comment. Change the builder only together with `check_arch.py`; they must agree on how text is measured.
-- `arch/<project>.mts` holds one project's diagrams; `arch/index.mts` lists every file. `npm run diagrams:arch` (or `node diagrams/arch/render.mts <id>`) writes `public/blog/diagrams/<id>.svg`, updates `src/lib/diagram-sizes.json` (read by the project page and the markdown image plugin) and runs `check_arch.py`.
+- `arch/articles.mts` holds the article figures; `arch/<project>.mts` holds one project's diagrams; `arch/index.mts` lists every file. `npm run diagrams:arch` (or `node diagrams/arch/render.mts <id>`) writes `public/blog/diagrams/<id>.svg`, updates `src/lib/diagram-sizes.json` (read by the project page and the markdown image plugin) and runs `check_arch.py`.
 - `arch/palette.json` is the only source of colors. A color must stay visible on every page background listed in it; the gate measures that.
 - `node diagrams/arch/screenshot.mjs <id>` renders a figure on the dark page and the white card into `build/arch-shots/`; look at it before calling a figure done.
 - A figure is wired in the project's `diagrams` array in `src/data/data.ts` (url, heading, caption). Tests in `src/data/data.test.ts` read the SVG text: no tool names, no banned metrics, a title and a description, nothing external loaded.
 - Every box, arrow and label must rest on a line of `data.ts`, the AGENTS.md evidence map or a public repository. If the record lacks it, leave it out and report the gap; do not fill it with something plausible.
 - Do not relax a check in `check_arch.py` to make a figure pass. Fix the spec.
 
-## Metaphor scenes (articles)
+## Article figures (`arch/articles.mts`)
 
-- `src/theme.tsx` is the design system (`Scene`, `Headline`, `Label`, `Panel`, `FlowLine`, `Ball`, `COLORS`, `cycle`, `easeInOut`, `easeOutCubic`). All text sits on opaque shapes; the canvas background stays transparent.
-- A scene touches: `src/<Name>.tsx`; `Root.tsx` (register a `<Composition id="..." durationInFrames={LOOP} fps={30} width={CANVAS.W} height={CANVAS.H} />`); the `DIAGRAMS` list in `render.mts` (`{ id, gif: path.join(OUT_DIR, '<file>.webp') }`, the key is still named `gif`); the `FILES` lists in `analyze.py` and `review.py`; and the article's markdown image link `![alt](/blog/diagrams/<slug>.webp)`.
-- `npm run diagrams -- <id>` renders one scene and runs `analyze.py`. `npm run diagrams` renders all; slow, run it only when the theme changed.
-- `python3 diagrams/review.py --json build/diagram-review.json [file ...]` writes the measured report the reviewer reads.
-- Never route a render through MP4 or the Remotion GIF route. Both drop alpha.
-- Do not relax thresholds in `analyze.py`. They were measured from the reference scene. Fix the scene.
+- One figure per article, built with the same builder and gate as a project figure. Every box, arrow label and `<desc>` is a line of the article (`src/content/blog/<slug>.md`); the figure adds no claim. Linked as `![alt](/blog/diagrams/article-<short-name>.svg)`; a test in `src/data/data.test.ts` checks existence, title, description, no external load, no tool or banned metric.
+
+## Remotion (`social.mts`)
+
+- Remotion stays only for link-preview cards (`src/SocialCard.tsx`, fonts from `src/theme.tsx`). Animated scenes and their gate were removed on 2026-12-31 when the owner chose static article figures.
+
+## Social preview cards (`npm run social`)
+
+- `diagrams/src/SocialCard.tsx` is the card (1200 x 630). `diagrams/social.mts` renders one per published article into `public/blog/social/<slug>.png` and the default card into `public/social/default.png`. Every string comes from the article frontmatter or `src/data/data.ts`.
+- Re-run it after adding an article or changing a title. The test in `src/data/data.test.ts` fails when a card is missing, not when it is stale.
 
 ## Rules for both
 
-- If `PALETTE`-like color lists change in `src/theme.tsx`, update `PALETTE` in `analyze.py`; its fidelity check reads that list.
 - Labels, captions and headlines carry no invented numbers and no banned strings from the root `AGENTS.md`.

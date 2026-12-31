@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 971" width="880" height="971" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Where the signing key travels</title>
+<desc id="d-desc">A service secret goes from the secrets vault through the sync controller into a cluster secret and is mounted by the service pod. The account controller reads the signing key from the vault directly, follows the contract that records the exception, and the key is never synced into a cluster secret.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="348" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Where the signing key travels</text>
+<rect id="b-cluster" class="a-boundary" x="40" y="84" width="800" height="739" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="53.76" y="71" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="123.76" y="89.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Rusha platform</text>
+<path class="a-edge a-sync" data-from="vault" data-to="sync" d="M 268 158.5 L 592 158.5" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="347" y="145.5" width="166" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="430" y="163.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">syncs each secret</text>
+<path class="a-edge a-sync" data-from="sync" data-to="store" d="M 690 193 L 690 430" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="589.5" y="298.5" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="690" y="316.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">into a cluster secret</text>
+<path class="a-edge a-sync" data-from="store" data-to="pod" d="M 690 518 L 690 730" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="602.5" y="611" width="175" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="690" y="629.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">mounted at startup</text>
+<path class="a-edge a-event" data-from="vault" data-to="controller" d="M 170 193 L 170 730" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="30.5" y="448.5" width="279" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="170" y="466.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">reads the signing key directly</text>
+<path class="a-edge a-dep" data-from="controller" data-to="contract" d="M 170 730 L 170 624 L 430 624 L 430 518" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="204" y="611" width="192" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="300" y="629.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">follows the contract</text>
+<rect id="n-vault" class="a-node" data-kind="external" x="72" y="124" width="196" height="69" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-vault" x="84" y="148.48" font-size="16" font-weight="700" fill="#16213a">Secrets vault</text>
+<text class="a-text a-node-sub" data-on="n-vault" x="84" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">holds every secret</text>
+<rect id="n-sync" class="a-node" data-kind="infra" x="592" y="124" width="196" height="69" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-sync" x="604" y="148.48" font-size="16" font-weight="700" fill="#16213a">Sync controller</text>
+<text class="a-text a-node-sub" data-on="n-sync" x="604" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the standard route</text>
+<rect id="n-store" class="a-node" data-kind="store" x="592" y="430" width="196" height="88" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-store" x="604" y="454.48" font-size="16" font-weight="700" fill="#16213a">Cluster secret</text>
+<text class="a-text a-node-sub" data-on="n-store" x="604" y="480.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">readable in its</text>
+<text class="a-text a-node-sub" data-on="n-store" x="604" y="499.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">namespace</text>
+<rect id="n-pod" class="a-node" data-kind="service" x="592" y="730" width="196" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-pod" x="604" y="754.48" font-size="16" font-weight="700" fill="#16213a">Service pod</text>
+<text class="a-text a-node-sub" data-on="n-pod" x="604" y="780.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">uses it at startup</text>
+<rect id="n-controller" class="a-node" data-kind="service" x="72" y="730" width="196" height="91" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-controller" x="84" y="754.48" font-size="16" font-weight="700" fill="#16213a">Account</text>
+<text class="a-text a-node-title" data-on="n-controller" x="84" y="776.48" font-size="16" font-weight="700" fill="#16213a">controller</text>
+<text class="a-text a-node-sub" data-on="n-controller" x="84" y="802.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">key stays in memory</text>
+<rect id="n-contract" class="a-node" data-kind="store" x="332" y="430" width="196" height="88" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-contract" x="344" y="454.48" font-size="16" font-weight="700" fill="#16213a">Contract</text>
+<text class="a-text a-node-sub" data-on="n-contract" x="344" y="480.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">writes the exception</text>
+<text class="a-text a-node-sub" data-on="n-contract" x="344" y="499.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">down</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="851" width="848" height="96" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="860.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="873" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="860.08" width="22" height="14" rx="4" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="873" font-size="14" font-weight="400" fill="#16213a">shared infrastructure</text>
+<g class="a-legend"><rect x="490.52" y="860.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="522.52" y="873" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="670.04" y="860.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="702.04" y="873" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><rect x="36" y="890.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="901" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 163.44 896.08 L 185.44 896.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="195.44" y="901" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 464.47999999999996 896.08 L 486.47999999999996 896.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="496.48" y="901" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+<g class="a-legend"><path d="M 36 924.08 L 58 924.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="929" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+</svg>

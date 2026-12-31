@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { displayDate } from '../../lib/dates';
 import styles from '../../pages/Blog.module.css';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -45,7 +46,7 @@ const blogSchema = {
           <a class={styles.articleLink} href={`/blog/${post.id}/`}>
             <article class={styles.articleCard}>
               <div class={styles.articleMeta}>
-                <time class={styles.articleDate} datetime={post.data.date}>{post.data.date}</time>
+                <time class={styles.articleDate} datetime={post.data.date}>{displayDate(post.data.date)}</time>
                 <span class={styles.domainTag}>{domainLabels[post.data.domain]}</span>
               </div>
               <h2 class={styles.articleTitle}>{post.data.title}</h2>

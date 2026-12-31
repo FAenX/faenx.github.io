@@ -45,7 +45,7 @@ export const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
 // ── scene wrapper ──────────────────────────────────────────────────────
 let fontCssCache: string | null = null;
-const fontCss = () => {
+export const fontCss = () => {
   if (!fontCssCache) {
     const face = (family: string, file: string) =>
       `@font-face { font-family: '${family}'; src: url('${staticFile(`fonts/${file}`)}') format('woff2-variations'); font-weight: 100 900; font-style: normal; }`;

@@ -122,6 +122,40 @@
   margin-bottom: var(--space-8);
 }
 
+/* Byline: the author's name, linked to the person page, with title and date. */
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.bylineName {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bylineName:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.bylineMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.bylineMeta > * + *::before {
+  content: '·';
+  margin-right: var(--space-2);
+  color: var(--text-dim);
+}
+
 .articleCategory {
   color: var(--accent);
   font-family: var(--font-mono);
@@ -164,6 +198,12 @@
   font-size: var(--text-md);
   line-height: 1.8;
   margin-bottom: var(--space-6);
+}
+
+/* An architecture figure keeps its 880px width and scrolls inside the figure
+   on narrow screens, instead of shrinking its text (as on project pages). */
+.articleBody :global(img[src$='.svg']) {
+  max-width: none;
 }
 
 .articleBody pre {

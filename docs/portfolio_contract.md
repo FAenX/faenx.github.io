@@ -63,13 +63,13 @@ hunting.
 - Anything that does not trace to `data.ts`, a public repository, a
   publication, or owner confirmation.
 
-## Diagrams: architecture figures for projects, metaphor scenes for articles
+## Diagrams: architecture figures
 
-The site has two diagram kinds. They answer different questions and use
-different rules. Both are plain `<img>` tags in the page; no client-side
-JavaScript is involved.
+The site has one diagram kind, the architecture figure, used on project
+pages and in articles. Every figure is a static SVG in a plain `<img>` tag;
+no client-side JavaScript is involved.
 
-### Architecture figures (project pages)
+### Architecture figures
 
 A project diagram shows the system as it is built: its parts, the
 boundaries between them, and how they interact. The reference genre is the
@@ -129,33 +129,26 @@ dark and light page colors, the diagram-reviewer agent has critiqued it
 and each Critical or Important finding is fixed or accepted in writing,
 and `npm run test` passes.
 
-### Metaphor scenes (articles)
+### Article figures
 
-An article diagram explains one mechanism to a reader who does not know
-the system, so it is a **metaphor scene**: a flat vector illustration of a
-physical metaphor that carries one idea, animated to tell one story.
-Reference genre: flat-design product-explainer motion graphics.
+An article's figure shows the mechanism the article describes, with the
+same builder, encoding and gate as a project figure. The article itself is
+the record: every box, arrow label and the `<desc>` rest on a line of the
+article, and a figure adds no claim, number or product name.
 
-- **One idea per scene**, and the metaphor must be factual: it represents
-  a mechanism recorded in the evidence map, a project entry, or the
-  article itself. Labels stay symbolic (many versus one).
-- **A headline baked into the frame** states the idea in plain words.
-- **All ink on opaque pastel shapes; transparent gutters** so the scene
-  blends into dark mode.
-- **Minimums:** headline 34px, labels 15px+, 3-5 objects per scene, one
-  hero motion, ambient motion elsewhere, clean loop at 150 frames @ 30fps.
-- **Measured, not eyeballed:** every rendered scene must pass
-  `python3 diagrams/analyze.py` (transparent fraction 20-50%, opaque
-  coverage >= 40%, motion energy >= 1.2% of pixels per frame, navy ink
-  present, top colors within the intended palette). The reference scene
-  set these numbers.
+- **One figure per article**, linked as `![alt](/blog/diagrams/article-<short-name>.svg)`.
+  It carries what the prose cannot: which part waits on which, and where a
+  route stops.
+- **Two bands in one figure** when the article contrasts a route with its
+  replacement (a boundary per band, labelled).
+- The spec lives in `diagrams/arch/articles.mts`, listed in
+  `diagrams/arch/index.mts`, rendered and gated by the same commands as a
+  project figure.
 
-Pipeline: Remotion compositions in `diagrams/` -> PNG frames with alpha ->
-animated WebP through ffmpeg `libwebp_anim`. (Neither MP4 nor the
-Remotion GIF route preserves transparency.) Output to
-`public/blog/diagrams/*.webp`, wired as a markdown image link in the
-article. A scene is done when the gate passes and the diagram-reviewer
-agent has critiqued it against its motion and illustration rubric.
+Before 2026-12-31 an article used an animated metaphor scene (a flat
+illustration of a physical metaphor, as WebP). The owner replaced it: the
+scenes carried one idea but not the parts, and a figure of the real parts
+passes the same gate at about a tenth of the file size.
 
 ## Sources
 

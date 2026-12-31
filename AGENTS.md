@@ -12,8 +12,8 @@ npm run build    # builds static site to build/
 npm run check    # astro check (TypeScript + Astro type checking)
 npm run test     # vitest unit tests
 npm run preview  # preview the built site
-npm run diagrams # render article metaphor scenes to WebP (Remotion); `npm run diagrams -- <id>` renders one
-npm run diagrams:arch # render project architecture figures to SVG and run their gate
+npm run diagrams:arch # render architecture figures (projects and articles) to SVG and run their gate
+npm run social    # render link-preview cards (1200x630 PNG) for articles and the default card; run after adding or retitling an article
 npm run check:build # after a build: rendered-HTML rules (image dimensions and alt text, unique titles, meta descriptions)
 npm run lhci      # after a build: Lighthouse CI against three pages with the budgets in lighthouserc.json (needs Chrome)
 ```
@@ -35,18 +35,15 @@ The site has two diagram kinds, with the full contract in
   renders one on the page colors for a visual check. Every box, arrow and
   label rests on a line of `data.ts`, the evidence map, or a public
   repository; figures use role names, not tool names.
-- **Articles: metaphor scenes.** Animated WebP scenes that explain one
-  mechanism to a reader who does not know the system. Remotion
-  compositions in `diagrams/src/*.tsx` on the design system in
-  `diagrams/src/theme.tsx`, rendered by `npm run diagrams -- <id>` through
-  `diagrams/render.mts` (PNG frames with alpha, then animated WebP; never
-  MP4 or the GIF route, both drop alpha) to `public/blog/diagrams/*.webp`,
-  and gated by `diagrams/analyze.py`.
+- **Articles: one architecture figure.** A static figure of the
+  mechanism the article describes, with the real parts named as the article
+  names them. The spec is `diagrams/arch/articles.mts`, rendered and gated by
+  `npm run diagrams:arch` (`diagrams/check_arch.py`), wired as a markdown
+  image link in `src/content/blog/*.md`. The article is the figure's record.
 
-Both kinds get a diagram-reviewer agent pass (`.agents/agents/`) before
-shipping, with `diagrams/review.py` as the measured report for scenes.
-Project figures are listed in a project's `diagrams` array in `data.ts`
-(url, heading, caption); article diagrams are markdown image links in
+Every figure gets a diagram-reviewer agent pass (`.agents/agents/`) before
+shipping. Project figures are listed in a project's `diagrams` array in `data.ts`
+(url, heading, caption); article figures are markdown image links in
 `src/content/blog/*.md`. Tests in `src/data/data.test.ts` guard that the
 files exist, carry a title and description, load nothing external, and
 name no tool or banned metric. `diagrams/` is excluded from the site
@@ -109,7 +106,7 @@ src/
     fonts.css       # font-face declarations
 public/
   robots.txt, manifest.json, resume.pdf, logo.svg, logo.png, favicon.ico, BingSiteAuth.xml
-  blog/diagrams/*.svg, *.webp  # architecture figures (project pages) and metaphor scenes (articles)
+  blog/diagrams/*.svg  # architecture figures (project pages and articles)
 docs/
   portfolio_contract.md            # portfolio content contract (proof points, first screen, diagrams standard)
   article_contract.md              # article contract (kernel, structure, revision pass)

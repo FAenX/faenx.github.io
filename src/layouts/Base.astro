@@ -13,12 +13,18 @@ export interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   markdownUrl?: string;
   ogType?: string;
+  /** Preview image for link shares (Open Graph, X card). Defaults to the site card. */
+  image?: { url: string; width: number; height: number; alt: string };
+  /** Article tags for Open Graph; `publishedTime` is an ISO date. */
+  article?: { publishedTime: string; authorUrl: string };
 }
 
-const { title, description, path, keywords, jsonLd, markdownUrl, ogType } = Astro.props;
+const { title, description, path, keywords, jsonLd, markdownUrl, ogType, image, article } = Astro.props;
 const SITE = 'https://faenx.github.io';
-// TODO(owner): consider per-page OG images instead of one shared logo
-const OG_IMAGE = `${SITE}/logo.png`;
+// Every page shares one card unless it passes its own (articles pass theirs).
+// Rendered by `npm run social` into public/social/ and public/blog/social/.
+const DEFAULT_IMAGE = { url: '/social/default.png', width: 1200, height: 630, alt: 'Emmanuel K. Davidson' };
+const OG_IMAGE = `${SITE}${(image ?? DEFAULT_IMAGE).url}`;
 const url = `${SITE}${path}`;
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -51,10 +57,17 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:url" content={url} />
     <meta property="og:type" content={ogType ?? 'website'} />
     <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String((image ?? DEFAULT_IMAGE).width)} />
+    <meta property="og:image:height" content={String((image ?? DEFAULT_IMAGE).height)} />
+    <meta property="og:image:alt" content={(image ?? DEFAULT_IMAGE).alt} />
+    {article && <meta property="article:published_time" content={article.publishedTime} />}
+    {article && <meta property="article:author" content={article.authorUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={OG_IMAGE} />
+    <meta name="twitter:image:alt" content={(image ?? DEFAULT_IMAGE).alt} />
     {keywords && keywords.length > 0 && (
       <meta name="keywords" content={keywords.join(', ')} />
     )}

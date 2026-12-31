@@ -1,4 +1,16 @@
 {
+  "/blog/diagrams/article-golden-path.svg": {
+    "width": 880,
+    "height": 971
+  },
+  "/blog/diagrams/article-metrics-exporter.svg": {
+    "width": 880,
+    "height": 1109
+  },
+  "/blog/diagrams/article-records.svg": {
+    "width": 880,
+    "height": 663
+  },
   "/blog/diagrams/dremio-cold-start.svg": {
     "width": 880,
     "height": 539

@@ -33,18 +33,21 @@ Length: 1500-2500 words.
 
 ## Diagrams
 
-Each article includes one diagram that carries information the prose does not (a dependency, a timeline, a comparison). Diagrams follow the site standard in `docs/portfolio_contract.md` § Diagrams: metaphor-scene explainer GIFs built as Remotion compositions in `diagrams/`, rendered to `public/blog/diagrams/<slug>.gif`, gated by `diagrams/analyze.py`, and reviewed by the diagram-reviewer agent. The `diagram-pipeline` skill runs the whole sequence. Hand-coded SVGs and box-and-arrow diagrams are not used.
+Each article includes one diagram that carries information the prose does not (a dependency, a timeline, a comparison). Diagrams follow the site standard in `docs/portfolio_contract.md` § Diagrams: one static architecture figure of the article's mechanism, built from a spec in `diagrams/arch/articles.mts`, rendered and gated by `npm run diagrams:arch`, and reviewed by the diagram-reviewer agent. The `diagram-pipeline` skill runs the whole sequence.
 
 ## Process
 
 1. Pick the next topic from the backlog below.
 2. Draft the full article in `docs/blog/drafts/YYYY-MM-DD-slug.md`.
-3. Build the diagram with the `diagram-pipeline` skill: a composition in `diagrams/src/`, rendered with `npm run diagrams -- <id>` to `public/blog/diagrams/<slug>.gif`.
+3. Build the figure with the `diagram-pipeline` skill: a spec in `diagrams/arch/articles.mts`, rendered and gated with `npm run diagrams:arch` to `public/blog/diagrams/article-<short-name>.svg`.
 4. Run the `article-revision` skill (the structure in `docs/article_contract.md`, the nine-point checklist from `docs/writing.md`).
-5. Publish the canonical version as `src/content/blog/<slug>.md`, with the diagram linked as `![alt](/blog/diagrams/<slug>.webp)`.
-6. Produce the LinkedIn and Medium versions from the canonical file (same claims; the canonical URL is carried in cross-posts), then move the draft to `docs/blog/published/`.
+5. Publish the canonical version as `src/content/blog/<slug>.md`, with the figure linked as `![alt](/blog/diagrams/article-<short-name>.svg)`.
+6. Run `npm run social` to render the article's link-preview card (`public/blog/social/<slug>.png`); the article page points at it through `og:image`, and a test fails if it is missing.
+7. Produce the LinkedIn and Medium versions from the canonical file (same claims; the canonical URL is carried in cross-posts), then move the draft to `docs/blog/published/`.
 
 ## Topic backlog
+
+The **Diagram** notes below record the idea each figure must carry. A figure is then built per `docs/portfolio_contract.md` § Article figures: the real parts of the mechanism, role names only, no product names.
 
 ### 1. Platform Engineering — "Your Golden Path Is Only as Good as Its Exceptions"
 - **Status:** Published (2026-12-08)

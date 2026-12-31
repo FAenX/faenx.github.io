@@ -18,6 +18,10 @@ Live at [https://faenx.github.io](https://faenx.github.io).
 | `npm run dev` | Start dev server |
 | `npm run build` | Production build to `build/` |
 | `npm run preview` | Preview the production build |
+| `npm run diagrams:arch` | Render the architecture figures (projects and articles) to SVG and run their gate |
+| `npm run social` | Render the link-preview cards for articles and the default card |
+| `npm run diagrams:arch` | Render the architecture figures (projects and articles) to SVG and run their gate |
+| `npm run social` | Render the link-preview cards for articles and the default card |
 | `npm test` | Run the test suite |
 | `npm run check` | Astro check (TypeScript + Astro type checking) |
 
@@ -55,8 +59,8 @@ src/
   layouts/        Base.astro — HTML head, SEO meta, JSON-LD, inline consent scripts, GA
   pages/          Route pages: index, emmanuel-davidson, projects/[id], blog/, expertise/[slug], privacy, 404; plus the markdown, llms.txt and ai.txt endpoints
   styles/         Design tokens (variables.css), reset, fonts
-public/            Static assets (robots.txt, resume.pdf, manifest.json), blog/diagrams/*.svg and *.webp (rendered by diagrams/)
-diagrams/         Diagram toolchain: architecture figures as SVG (arch/, gated by check_arch.py) and article metaphor scenes as WebP (Remotion, gated by analyze.py)
+public/            Static assets (robots.txt, resume.pdf, manifest.json), blog/diagrams/*.svg (architecture figures, rendered by diagrams/arch), blog/social/*.png link-preview cards (rendered by `npm run social`)
+diagrams/         Diagram toolchain: architecture figures as SVG (arch/, gated by check_arch.py) and link-preview cards (social.mts, a Remotion still)
 docs/              Contracts (portfolio, article), writing guide, design directive, blog backlog
 build/             Build output (gitignored)
 ```

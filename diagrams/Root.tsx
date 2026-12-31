@@ -1,37 +1,11 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
-import { MetricsExporterDiagram } from './src/MetricsExporterDiagram';
-import { RecordsDiagram } from './src/RecordsDiagram';
-import { GoldenPathDiagram } from './src/GoldenPathDiagram';
-import { CANVAS, LOOP } from './src/theme';
+import { SocialCard } from './src/SocialCard';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="metrics-exporter"
-        component={MetricsExporterDiagram}
-        durationInFrames={LOOP}
-        fps={30}
-        width={CANVAS.W}
-        height={CANVAS.H}
-      />
-      <Composition
-        id="records"
-        component={RecordsDiagram}
-        durationInFrames={LOOP}
-        fps={30}
-        width={CANVAS.W}
-        height={CANVAS.H}
-      />
-      <Composition
-        id="golden-path"
-        component={GoldenPathDiagram}
-        durationInFrames={LOOP}
-        fps={30}
-        width={CANVAS.W}
-        height={CANVAS.H}
-      />
+      <Composition id="social-card" component={SocialCard} durationInFrames={1} fps={1} width={1200} height={630} defaultProps={{ kicker: 'Article', title: 'Title', author: 'Author', line: '', site: 'faenx.github.io' }} />
     </>
   );
 };

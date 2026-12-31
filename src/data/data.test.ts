@@ -14,6 +14,8 @@ import {
 } from "./data";
 import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGen";
 
+const blogDir = path.join(process.cwd(), "src/content/blog");
+
 describe("portfolio data", () => {
   it("identity is Emmanuel K. Davidson, Platform Engineer & Architect", () => {
     expect(info.name).toBe("Emmanuel K. Davidson");
@@ -106,6 +108,11 @@ describe("portfolio data", () => {
       "Trivy", "Redis", "Docker",
     ];
     const bannedRe = new RegExp("\\b(" + banned.join("|") + ")\\b", "i");
+    // Every rendered figure, project or article, names no tool.
+    for (const file of fs.readdirSync(path.join(process.cwd(), "public", "blog", "diagrams")).filter((f) => f.endsWith(".svg"))) {
+      const words = [...fs.readFileSync(path.join(process.cwd(), "public", "blog", "diagrams", file), "utf8").matchAll(/>([^<>]+)<\//g)].map((m) => m[1]).join(" ");
+      expect(words, `${file} names no tools`).not.toMatch(bannedRe);
+    }
 
     for (const project of projects) {
       expect(project.capabilities.length, `project ${project.id} needs 3-6 capabilities`).toBeGreaterThanOrEqual(3);
@@ -269,21 +276,45 @@ describe("portfolio data", () => {
     }
   });
 
-  it("article markdown diagram references point at rendered animations", () => {
-    const blogDir = path.join(process.cwd(), "src/content/blog");
+  it("every article links one architecture figure that exists and carries no banned text", () => {
+    const banned = /\b(78%|25\+ services|3 environments|P95|60[–-]80%|2\/week|8\/day|25 minutes)\b/i;
     const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
-    const refs: string[] = [];
+    let count = 0;
     for (const article of articles) {
       const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
-      for (const m of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
-        refs.push(m[1]);
+      const refs = [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
+      expect(refs.length, `${article} has one figure`).toBe(1);
+      for (const ref of refs) {
+        count++;
+        expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.svg$/);
+        const file = path.join(process.cwd(), "public", ref);
+        expect(fs.existsSync(file), `article diagram exists: ${ref}`).toBe(true);
+        const svg = fs.readFileSync(file, "utf8");
+        const words = [...svg.matchAll(/>([^<>]+)<\//g)].map((m) => m[1]).join(" ");
+        expect(words, `${ref} banned metrics`).not.toMatch(banned);
+        expect(svg, `${ref} has a title`).toMatch(/<title[^>]*>[^<]{4,}<\/title>/);
+        expect(svg, `${ref} has a description`).toMatch(/<desc[^>]*>[^<]{40,}<\/desc>/);
+        expect(svg, `${ref} loads nothing external`).not.toMatch(/<(script|image|foreignObject|a)\b|href=/);
       }
     }
-    expect(refs.length).toBeGreaterThanOrEqual(3);
-    for (const ref of refs) {
-      expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.webp$/);
-      expect(fs.existsSync(path.join(process.cwd(), "public", ref)), `article diagram exists: ${ref}`).toBe(true);
+    expect(count).toBeGreaterThanOrEqual(3);
+  });
+
+  it("every published article has a 1200x630 link-preview card, and the default card exists", () => {
+    const pngSize = (file: string) => {
+      const buf = fs.readFileSync(file);
+      expect(buf.subarray(1, 4).toString("latin1"), `PNG signature: ${file}`).toBe("PNG");
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    };
+    const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
+    for (const article of articles) {
+      const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
+      if (/^draft:\s*true$/m.test(text)) continue;
+      const card = path.join(process.cwd(), "public/blog/social", article.replace(/\.md$/, ".png"));
+      expect(fs.existsSync(card), `run npm run social: ${card}`).toBe(true);
+      expect(pngSize(card), card).toEqual({ width: 1200, height: 630 });
     }
+    expect(pngSize(path.join(process.cwd(), "public/social/default.png"))).toEqual({ width: 1200, height: 630 });
   });
 
   it("no unconfirmed metrics in data or generated markdown (AGENTS.md ban list)", () => {

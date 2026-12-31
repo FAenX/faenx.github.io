@@ -65,20 +65,14 @@ a dependency, a timeline, a comparison. A diagram that only restates a
 paragraph is deleted.
 
 Diagrams follow the site standard defined in `docs/portfolio_contract.md`
-§ Diagrams (§ Metaphor scenes): metaphor-scene explainer animations
-produced by the Remotion pipeline in `diagrams/` — not architecture
-topology; project pages use static architecture figures instead. Each article's diagram is a composition in `diagrams/src/`,
-rendered via `npm run diagrams` (transparent gutters, opaque pastel
-shapes, all text on shapes), gated by `diagrams/analyze.py`, and reviewed
-by the diagram-reviewer agent before shipping. The metaphor must stay
-factual: it represents a documented mechanism, with no invented metrics
-in labels, captions, or headlines.
-
-## Publishing
-
-Articles publish on this domain first (`src/content/blog/`). Cross-posting
-carries the canonical URL. The Medium and LinkedIn versions never diverge
-in claims from the canonical.
+§ Diagrams (§ Article figures). An article figure is a static
+architecture figure of the mechanism the article describes: its real
+parts, named as the article names them, joined by labelled arrows, in the
+same encoding as the project figures. The article is its record; the figure
+adds no claim. The spec is in `diagrams/arch/articles.mts`, rendered and
+gated by `npm run diagrams:arch`, and reviewed by the diagram-reviewer
+agent before shipping. The alt text of the image link states what the
+figure shows, in plain words.
 
 ## Sources
 
