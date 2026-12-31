@@ -21,6 +21,7 @@ const seen = new Set();
 for (const file of files) {
   try {
     const lh = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!lh.categories) continue; // assertion-results.json and manifest.json are not reports
     const url = lh.finalDisplayedUrl ?? lh.finalUrl ?? file;
     const key = lh.finalDisplayedUrl ?? lh.finalUrl ?? file;
     if (seen.has(key)) continue;
