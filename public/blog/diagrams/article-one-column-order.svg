@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 797" width="880" height="797" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">One new column: the order of a safe change</title>
+<desc id="d-desc">Twelve steps from a stakeholder requesting a column to the finished column being shown to them: the impact and the source limits are checked and the rollback plan written before any table is altered, the code and tests change, the change is delivered, the history is backfilled within the source limits, metadata and access rules are refreshed, the consumers are updated, and the rollout is watched.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="493" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">One new column: the order of a safe change</text>
+<path class="a-edge a-flow" data-from="o1" data-to="o2" d="M 172 148.5 L 248 148.5 L 248 139 L 252 139" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-3" class="a-pill a-edge-label" x="183.5" y="135.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-3" x="210" y="153.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o2" data-to="o3" d="M 400 139 L 476 139 L 476 148.5 L 480 148.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="411.5" y="126" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="438" y="144.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o3" data-to="o4" d="M 628 148.5 L 704 148.5 L 704 139 L 708 139" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="639.5" y="135.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="666" y="153.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o4" data-to="o5" d="M 782 194 L 782 247 L 98 247 L 98 300" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="413.5" y="234" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="440" y="252.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o5" data-to="o6" d="M 172 383.5 L 248 383.5 L 248 364.5 L 252 364.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="183.5" y="370.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="210" y="388.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o6" data-to="o7" d="M 400 364.5 L 476 364.5 L 476 372.5 L 480 372.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="411.5" y="351.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="438" y="369.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o7" data-to="o8" d="M 628 372.5 L 704 372.5 L 704 364.5 L 708 364.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="639.5" y="359.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="666" y="377.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o8" data-to="o9" d="M 782 429 L 782 472.5 L 98 472.5 L 98 516" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="413.5" y="459.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="440" y="477.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o9" data-to="o10" d="M 172 610.5 L 248 610.5 L 248 591.5 L 252 591.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="183.5" y="597.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="210" y="615.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o10" data-to="o11" d="M 400 591.5 L 476 591.5 L 476 571 L 480 571" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-30" class="a-pill a-edge-label" x="411.5" y="578.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-30" x="438" y="596.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="o11" data-to="o12" d="M 628 571 L 708 571" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-33" class="a-pill a-edge-label" x="641.5" y="558" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-33" x="668" y="576.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<rect id="n-o1" class="a-node" data-kind="person" x="24" y="84" width="148" height="129" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o1" x="36" y="108.48" font-size="16" font-weight="700" fill="#16213a">1. Column</text>
+<text class="a-text a-node-title" data-on="n-o1" x="36" y="130.48" font-size="16" font-weight="700" fill="#16213a">requested</text>
+<text class="a-text a-node-sub" data-on="n-o1" x="36" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a stakeholder</text>
+<text class="a-text a-node-sub" data-on="n-o1" x="36" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">asks; one</text>
+<text class="a-text a-node-sub" data-on="n-o1" x="36" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">line, it seems</text>
+<rect id="n-o2" class="a-node" data-kind="service" x="252" y="84" width="148" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o2" x="264" y="108.48" font-size="16" font-weight="700" fill="#16213a">2. Impact</text>
+<text class="a-text a-node-title" data-on="n-o2" x="264" y="130.48" font-size="16" font-weight="700" fill="#16213a">mapped</text>
+<text class="a-text a-node-sub" data-on="n-o2" x="264" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">every consumer</text>
+<text class="a-text a-node-sub" data-on="n-o2" x="264" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">of the table</text>
+<rect id="n-o3" class="a-node" data-kind="service" x="480" y="84" width="148" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o3" x="492" y="108.48" font-size="16" font-weight="700" fill="#16213a">3. Source</text>
+<text class="a-text a-node-title" data-on="n-o3" x="492" y="130.48" font-size="16" font-weight="700" fill="#16213a">checked</text>
+<text class="a-text a-node-sub" data-on="n-o3" x="492" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the field&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-o3" x="492" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">origin and its</text>
+<text class="a-text a-node-sub" data-on="n-o3" x="492" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">rate limits</text>
+<rect id="n-o4" class="a-node" data-kind="service" x="708" y="84" width="148" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o4" x="720" y="108.48" font-size="16" font-weight="700" fill="#16213a">4. Rollback</text>
+<text class="a-text a-node-title" data-on="n-o4" x="720" y="130.48" font-size="16" font-weight="700" fill="#16213a">plan written</text>
+<text class="a-text a-node-sub" data-on="n-o4" x="720" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">how each later</text>
+<text class="a-text a-node-sub" data-on="n-o4" x="720" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">step is undone</text>
+<rect id="n-o5" class="a-node" data-kind="service" x="24" y="300" width="148" height="167" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o5" x="36" y="324.48" font-size="16" font-weight="700" fill="#16213a">5. Tables</text>
+<text class="a-text a-node-title" data-on="n-o5" x="36" y="346.48" font-size="16" font-weight="700" fill="#16213a">altered</text>
+<text class="a-text a-node-sub" data-on="n-o5" x="36" y="372.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">staging and</text>
+<text class="a-text a-node-sub" data-on="n-o5" x="36" y="391.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">target; added,</text>
+<text class="a-text a-node-sub" data-on="n-o5" x="36" y="410.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">so existing</text>
+<text class="a-text a-node-sub" data-on="n-o5" x="36" y="429.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">queries keep</text>
+<text class="a-text a-node-sub" data-on="n-o5" x="36" y="448.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">running</text>
+<rect id="n-o6" class="a-node" data-kind="service" x="252" y="300" width="148" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o6" x="264" y="324.48" font-size="16" font-weight="700" fill="#16213a">6. Code and</text>
+<text class="a-text a-node-title" data-on="n-o6" x="264" y="346.48" font-size="16" font-weight="700" fill="#16213a">tests</text>
+<text class="a-text a-node-sub" data-on="n-o6" x="264" y="372.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">logic written;</text>
+<text class="a-text a-node-sub" data-on="n-o6" x="264" y="391.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tests cover</text>
+<text class="a-text a-node-sub" data-on="n-o6" x="264" y="410.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the new column</text>
+<rect id="n-o7" class="a-node" data-kind="service" x="480" y="300" width="148" height="145" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o7" x="492" y="324.48" font-size="16" font-weight="700" fill="#16213a">7. Delivered</text>
+<text class="a-text a-node-sub" data-on="n-o7" x="492" y="350.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">test</text>
+<text class="a-text a-node-sub" data-on="n-o7" x="492" y="369.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">environment</text>
+<text class="a-text a-node-sub" data-on="n-o7" x="492" y="388.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">and pipeline;</text>
+<text class="a-text a-node-sub" data-on="n-o7" x="492" y="407.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">same engine as</text>
+<text class="a-text a-node-sub" data-on="n-o7" x="492" y="426.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">production</text>
+<rect id="n-o8" class="a-node" data-kind="service" x="708" y="300" width="148" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o8" x="720" y="324.48" font-size="16" font-weight="700" fill="#16213a">8. History</text>
+<text class="a-text a-node-title" data-on="n-o8" x="720" y="346.48" font-size="16" font-weight="700" fill="#16213a">backfilled</text>
+<text class="a-text a-node-sub" data-on="n-o8" x="720" y="372.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">earlier rows,</text>
+<text class="a-text a-node-sub" data-on="n-o8" x="720" y="391.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">within the</text>
+<text class="a-text a-node-sub" data-on="n-o8" x="720" y="410.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">source limits</text>
+<rect id="n-o9" class="a-node" data-kind="service" x="24" y="516" width="148" height="189" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o9" x="36" y="540.48" font-size="16" font-weight="700" fill="#16213a">9. Metadata</text>
+<text class="a-text a-node-title" data-on="n-o9" x="36" y="562.48" font-size="16" font-weight="700" fill="#16213a">and access</text>
+<text class="a-text a-node-title" data-on="n-o9" x="36" y="584.48" font-size="16" font-weight="700" fill="#16213a">refreshed</text>
+<text class="a-text a-node-sub" data-on="n-o9" x="36" y="610.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">lineage,</text>
+<text class="a-text a-node-sub" data-on="n-o9" x="36" y="629.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">documentation,</text>
+<text class="a-text a-node-sub" data-on="n-o9" x="36" y="648.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">quality rules;</text>
+<text class="a-text a-node-sub" data-on="n-o9" x="36" y="667.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">who may read</text>
+<text class="a-text a-node-sub" data-on="n-o9" x="36" y="686.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the field</text>
+<rect id="n-o10" class="a-node" data-kind="service" x="252" y="516" width="148" height="151" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o10" x="264" y="540.48" font-size="16" font-weight="700" fill="#16213a">10.</text>
+<text class="a-text a-node-title" data-on="n-o10" x="264" y="562.48" font-size="16" font-weight="700" fill="#16213a">Consumers</text>
+<text class="a-text a-node-title" data-on="n-o10" x="264" y="584.48" font-size="16" font-weight="700" fill="#16213a">updated</text>
+<text class="a-text a-node-sub" data-on="n-o10" x="264" y="610.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">dashboards,</text>
+<text class="a-text a-node-sub" data-on="n-o10" x="264" y="629.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">applications,</text>
+<text class="a-text a-node-sub" data-on="n-o10" x="264" y="648.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">exports</text>
+<rect id="n-o11" class="a-node" data-kind="service" x="480" y="516" width="148" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o11" x="492" y="540.48" font-size="16" font-weight="700" fill="#16213a">11. Rollout</text>
+<text class="a-text a-node-title" data-on="n-o11" x="492" y="562.48" font-size="16" font-weight="700" fill="#16213a">watched</text>
+<text class="a-text a-node-sub" data-on="n-o11" x="492" y="588.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">pipeline run,</text>
+<text class="a-text a-node-sub" data-on="n-o11" x="492" y="607.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">alerts, cost</text>
+<rect id="n-o12" class="a-node" data-kind="person" x="708" y="516" width="148" height="110" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-o12" x="720" y="540.48" font-size="16" font-weight="700" fill="#16213a">12. Column</text>
+<text class="a-text a-node-title" data-on="n-o12" x="720" y="562.48" font-size="16" font-weight="700" fill="#16213a">shown</text>
+<text class="a-text a-node-sub" data-on="n-o12" x="720" y="588.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a demo for the</text>
+<text class="a-text a-node-sub" data-on="n-o12" x="720" y="607.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">stakeholders</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="733" width="848" height="40" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="742.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="755" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="742.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="755" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><path d="M 360.32 750.08 L 382.32 750.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="392.32" y="755" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

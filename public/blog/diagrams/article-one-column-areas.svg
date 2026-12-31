@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 964" width="880" height="964" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">One column, nine areas to change</title>
+<desc id="d-desc">A new field arrives from a source with a request limit, the stored tables are altered and earlier rows are backfilled, the transformation code and its tests change and the column is served to consumers, while access rules, metadata and quality checks and operations are each set for the same column.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="382" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">One column, nine areas to change</text>
+<rect id="b-band-data" class="a-boundary" x="12" y="92" width="856" height="172" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="25.72" y="79" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="69.72" y="97.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The data</text>
+<rect id="b-band-change" class="a-boundary" x="12" y="358" width="856" height="196" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="25.9" y="345" width="105" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="78.4" y="363.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The change</text>
+<rect id="b-band-running" class="a-boundary" x="12" y="648" width="856" height="196" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-9" class="a-pill a-boundary-label" x="25.62" y="635" width="175" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-9" x="113.12" y="653.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">The running system</text>
+<path class="a-edge a-flow" data-from="src" data-to="tbl" d="M 194 188.5 L 349 188.5 L 349 177.5 L 355 177.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="223" y="175.5" width="97" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="271.5" y="193.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">new field</text>
+<path class="a-edge a-flow" data-from="tbl" data-to="hist" d="M 525 177.5 L 680 177.5 L 680 168 L 686 168" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="537" y="164.5" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="602.5" y="182.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">backfill rows</text>
+<path class="a-edge a-flow" data-from="tbl" data-to="code" d="M 440 231 L 440 390" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="391.5" y="297.5" width="97" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="440" y="315.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">filled in</text>
+<path class="a-edge a-flow" data-from="code" data-to="tests" d="M 525 454.5 L 680 454.5 L 680 464 L 686 464" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="541" y="441.5" width="123" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="602.5" y="459.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">code changed</text>
+<path class="a-edge a-flow" data-from="code" data-to="users" d="M 440 519 L 440 680" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="374.5" y="586.5" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="440" y="604.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">column served</text>
+<rect id="n-src" class="a-node" data-kind="external" x="24" y="124" width="170" height="129" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-src" x="36" y="148.48" font-size="16" font-weight="700" fill="#16213a">Source and its</text>
+<text class="a-text a-node-title" data-on="n-src" x="36" y="170.48" font-size="16" font-weight="700" fill="#16213a">limits</text>
+<text class="a-text a-node-sub" data-on="n-src" x="36" y="196.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the field&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-src" x="36" y="215.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">origin; a limited</text>
+<text class="a-text a-node-sub" data-on="n-src" x="36" y="234.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">request rate</text>
+<rect id="n-tbl" class="a-node" data-kind="store" x="355" y="124" width="170" height="107" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tbl" x="367" y="148.48" font-size="16" font-weight="700" fill="#16213a">Tables altered</text>
+<text class="a-text a-node-sub" data-on="n-tbl" x="367" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">staging and</text>
+<text class="a-text a-node-sub" data-on="n-tbl" x="367" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">target, in a</text>
+<text class="a-text a-node-sub" data-on="n-tbl" x="367" y="212.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">migration</text>
+<rect id="n-hist" class="a-node" data-kind="store" x="686" y="124" width="170" height="88" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-hist" x="698" y="148.48" font-size="16" font-weight="700" fill="#16213a">Earlier rows</text>
+<text class="a-text a-node-sub" data-on="n-hist" x="698" y="174.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">lack the column</text>
+<text class="a-text a-node-sub" data-on="n-hist" x="698" y="193.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">until backfilled</text>
+<rect id="n-acl" class="a-node" data-kind="service" x="24" y="390" width="170" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-acl" x="36" y="414.48" font-size="16" font-weight="700" fill="#16213a">Access rules</text>
+<text class="a-text a-node-sub" data-on="n-acl" x="36" y="440.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">who may read the</text>
+<text class="a-text a-node-sub" data-on="n-acl" x="36" y="459.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">new field</text>
+<rect id="n-code" class="a-node" data-kind="service" x="355" y="390" width="170" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-code" x="367" y="414.48" font-size="16" font-weight="700" fill="#16213a">Transformation</text>
+<text class="a-text a-node-title" data-on="n-code" x="367" y="436.48" font-size="16" font-weight="700" fill="#16213a">code</text>
+<text class="a-text a-node-sub" data-on="n-code" x="367" y="462.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">logic for the</text>
+<text class="a-text a-node-sub" data-on="n-code" x="367" y="481.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">column; merges</text>
+<text class="a-text a-node-sub" data-on="n-code" x="367" y="500.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">with other work</text>
+<rect id="n-tests" class="a-node" data-kind="service" x="686" y="390" width="170" height="148" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tests" x="698" y="414.48" font-size="16" font-weight="700" fill="#16213a">Tests and</text>
+<text class="a-text a-node-title" data-on="n-tests" x="698" y="436.48" font-size="16" font-weight="700" fill="#16213a">delivery</text>
+<text class="a-text a-node-sub" data-on="n-tests" x="698" y="462.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">unit tests</text>
+<text class="a-text a-node-sub" data-on="n-tests" x="698" y="481.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">rewritten; test</text>
+<text class="a-text a-node-sub" data-on="n-tests" x="698" y="500.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">environment;</text>
+<text class="a-text a-node-sub" data-on="n-tests" x="698" y="519.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">pipeline</text>
+<rect id="n-meta" class="a-node" data-kind="store" x="24" y="680" width="170" height="148" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-meta" x="36" y="704.48" font-size="16" font-weight="700" fill="#16213a">Metadata and</text>
+<text class="a-text a-node-title" data-on="n-meta" x="36" y="726.48" font-size="16" font-weight="700" fill="#16213a">quality</text>
+<text class="a-text a-node-sub" data-on="n-meta" x="36" y="752.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">lineage,</text>
+<text class="a-text a-node-sub" data-on="n-meta" x="36" y="771.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">documentation,</text>
+<text class="a-text a-node-sub" data-on="n-meta" x="36" y="790.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">checks on the</text>
+<text class="a-text a-node-sub" data-on="n-meta" x="36" y="809.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">values</text>
+<rect id="n-users" class="a-node" data-kind="tenant" x="355" y="680" width="170" height="129" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-users" x="367" y="704.48" font-size="16" font-weight="700" fill="#16213a">Consumers and</text>
+<text class="a-text a-node-title" data-on="n-users" x="367" y="726.48" font-size="16" font-weight="700" fill="#16213a">exports</text>
+<text class="a-text a-node-sub" data-on="n-users" x="367" y="752.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">dashboards,</text>
+<text class="a-text a-node-sub" data-on="n-users" x="367" y="771.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">applications,</text>
+<text class="a-text a-node-sub" data-on="n-users" x="367" y="790.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">exports</text>
+<rect id="n-ops" class="a-node" data-kind="service" x="686" y="680" width="170" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ops" x="698" y="704.48" font-size="16" font-weight="700" fill="#16213a">Operations</text>
+<text class="a-text a-node-sub" data-on="n-ops" x="698" y="730.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">cost, query</text>
+<text class="a-text a-node-sub" data-on="n-ops" x="698" y="749.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">speed, alerts,</text>
+<text class="a-text a-node-sub" data-on="n-ops" x="698" y="768.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">rollback plan</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="872" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="881.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="894" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="881.08" width="22" height="14" rx="4" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="894" font-size="14" font-weight="400" fill="#16213a">tenant workload</text>
+<g class="a-legend"><rect x="438.44" y="881.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="470.44" y="894" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="617.96" y="881.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="649.96" y="894" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><rect x="36" y="911.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="922" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 163.44 917.08 L 185.44 917.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="195.44" y="922" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

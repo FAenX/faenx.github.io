@@ -9,6 +9,22 @@ never the subject. The first guide is about enterprise sign-in through
 an identity provider the customer already owns. The rules here have the same
 authority as `docs/article_contract.md` and `docs/writing.md`.
 
+## Direction set by the owner (2026-12-31)
+
+New articles use this kind by default. The owner approved the first guide's
+style and asked that future articles follow it. Topics centre on
+architecture, infrastructure and enterprise systems, and on the questions
+around them: who trusts whom, how the parts connect, how a change travels,
+and what breaks. A lesson (`docs/article_contract.md`) stays available for a
+failure or decision that deserves its own story.
+
+Some guides are general informative pieces (owner direction, 2026-12-31,
+on the second guide, about adding a column). Such a guide names no
+repository and no platform or project of the author's, and is written around
+the reader's design, not around the author. Its "Where this comes from"
+shrinks to one factual sentence stating the author's part, with no project
+link. The first guide keeps the fuller section.
+
 ## When a topic is a guide
 
 A topic is a guide when the owner has built the mechanism and wants to explain

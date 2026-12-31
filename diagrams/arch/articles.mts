@@ -4,7 +4,7 @@
  * Product names stay off the drawing (the site rule is skills, not tools):
  * "autoscaler", "secrets vault", "sync controller", "validators".
  */
-import { Diagram } from './svg.mts';
+import { Diagram, grid } from './svg.mts';
 
 /** Two 196px columns on the 880px canvas: a 324px gap leaves room for a label on a horizontal arrow. */
 const COL = [72, 592];
@@ -158,4 +158,72 @@ rolechange.edge({ from: ['ro4', 'right'], to: ['ro5', 'left'], label: 'then', st
 rolechange.edge({ from: ['ro5', 'bottom'], to: ['ro6', 'top'], label: 'then', style: 'flow', exit: 6, approach: 6 });
 rolechange.edge({ from: ['rr7', 'right'], to: ['rr8', 'left'], label: 'then', style: 'flow', exit: 6, approach: 6 });
 
-export const articles = [exporter, golden, records, signin, rolechange];
+/**
+ * "Adding one column" (guide, in drafting). First question: what one new
+ * column touches in a data platform. Nine areas in a 3x3 grid, in three
+ * bands: the data (the source, the tables, the earlier rows), the change
+ * (access rules, the transformation code and its tests) and the running
+ * system (metadata and quality, the consumers, the operational plan).
+ * Only the data path is drawn as arrows; the other areas are named by
+ * their box, because their connection to the column is not a flow.
+ */
+const column = new Diagram({
+  id: 'article-one-column-areas',
+  title: 'One column, nine areas to change',
+  desc: 'A new field arrives from a source with a request limit, the stored tables are altered and earlier rows are backfilled, the transformation code and its tests change and the column is served to consumers, while access rules, metadata and quality checks and operations are each set for the same column.',
+});
+const GX = [24, 355, 686];
+const GW = 170;
+const GY = [124, 390, 680];
+column.boundary({ id: 'band-data', x: 12, y: 92, w: 856, h: 172, label: 'The data' });
+column.boundary({ id: 'band-change', x: 12, y: 358, w: 856, h: 196, label: 'The change' });
+column.boundary({ id: 'band-running', x: 12, y: 648, w: 856, h: 196, label: 'The running system' });
+const g = (id: string, c: number, r: number, kind: 'external' | 'service' | 'tenant' | 'store', title: string, sub: string) =>
+  column.node({ id, kind, x: GX[c], y: GY[r], w: GW, title, sub });
+g('src', 0, 0, 'external', 'Source and its limits', "the field's origin; a limited request rate");
+g('tbl', 1, 0, 'store', 'Tables altered', 'staging and target, in a migration');
+g('hist', 2, 0, 'store', 'Earlier rows', 'lack the column until backfilled');
+g('acl', 0, 1, 'service', 'Access rules', 'who may read the new field');
+g('code', 1, 1, 'service', 'Transformation code', 'logic for the column; merges with other work');
+g('tests', 2, 1, 'service', 'Tests and delivery', 'unit tests rewritten; test environment; pipeline');
+g('meta', 0, 2, 'store', 'Metadata and quality', 'lineage, documentation, checks on the values');
+g('users', 1, 2, 'tenant', 'Consumers and exports', 'dashboards, applications, exports');
+g('ops', 2, 2, 'service', 'Operations', 'cost, query speed, alerts, rollback plan');
+
+column.edge({ from: ['src', 'right'], to: ['tbl', 'left'], label: 'new field', style: 'flow', exit: 6, approach: 6 });
+column.edge({ from: ['tbl', 'right'], to: ['hist', 'left'], label: 'backfill rows', style: 'flow', exit: 6, approach: 6 });
+column.edge({ from: ['tbl', 'bottom'], to: ['code', 'top'], label: 'filled in', style: 'flow' });
+column.edge({ from: ['code', 'right'], to: ['tests', 'left'], label: 'code changed', style: 'flow', exit: 6, approach: 6 });
+column.edge({ from: ['code', 'bottom'], to: ['users', 'top'], label: 'column served', style: 'flow' });
+
+/**
+ * "Adding one column" (guide, in drafting). Second question: the order of a
+ * safe change, twelve numbered steps in three rows of four.
+ */
+const columnOrder = new Diagram({
+  id: 'article-one-column-order',
+  title: 'One new column: the order of a safe change',
+  desc: 'Twelve steps from a stakeholder requesting a column to the finished column being shown to them: the impact and the source limits are checked and the rollback plan written before any table is altered, the code and tests change, the change is delivered, the history is backfilled within the source limits, metadata and access rules are refreshed, the consumers are updated, and the rollout is watched.',
+});
+const O4 = grid(4, 80);
+const OY = [84, 300, 516];
+const o = (i: number, title: string, sub: string) =>
+  columnOrder.node({ id: `o${i}`, kind: i === 1 || i === 12 ? 'person' : 'service', x: O4.x((i - 1) % 4), y: OY[Math.floor((i - 1) / 4)], w: O4.w(), title, sub });
+o(1, '1. Column requested', 'a stakeholder asks; one line, it seems');
+o(2, '2. Impact mapped', 'every consumer of the table');
+o(3, '3. Source checked', "the field's origin and its rate limits");
+o(4, '4. Rollback plan written', 'how each later step is undone');
+o(5, '5. Tables altered', 'staging and target; added, so existing queries keep running');
+o(6, '6. Code and tests', 'logic written; tests cover the new column');
+o(7, '7. Delivered', 'test environment and pipeline; same engine as production');
+o(8, '8. History backfilled', 'earlier rows, within the source limits');
+o(9, '9. Metadata and access refreshed', 'lineage, documentation, quality rules; who may read the field');
+o(10, '10. Consumers updated', 'dashboards, applications, exports');
+o(11, '11. Rollout watched', 'pipeline run, alerts, cost');
+o(12, '12. Column shown', 'a demo for the stakeholders');
+for (let i = 1; i < 12; i++) {
+  const wrap = i % 4 === 0;
+  columnOrder.edge({ from: [`o${i}`, wrap ? 'bottom' : 'right'], to: [`o${i + 1}`, wrap ? 'top' : 'left'], label: 'then', style: 'flow', exit: 4, approach: 4 });
+}
+
+export const articles = [exporter, golden, records, signin, rolechange, column, columnOrder];

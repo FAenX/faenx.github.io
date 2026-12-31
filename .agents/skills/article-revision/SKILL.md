@@ -46,7 +46,7 @@ Then pick the five sentences most likely to read as machine-written, name the ha
 
 ## 4. The diagram
 
-One diagram per lesson, up to two for a guide (each answering one question), produced with the `diagram-pipeline` skill. Check that it carries information the prose does not: a dependency, a timeline, a comparison. If it only restates a paragraph, remove it. The image link in the article points at `/blog/diagrams/<slug>.gif`, and `npm run test` confirms the file exists.
+One diagram per lesson, up to two for a guide (each answering one question), produced with the `diagram-pipeline` skill. Check that it carries information the prose does not: a dependency, a timeline, a comparison. If it only restates a paragraph, remove it. The image link in the article points at `/blog/diagrams/<file>.svg`, and `npm run test` confirms the file exists.
 
 ## 5. Handoff
 
