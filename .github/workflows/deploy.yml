@@ -63,17 +63,31 @@ jobs:
       # repository administration rights.
       - name: Publish Lighthouse report
         if: always()
+        # A failure to publish the report must never block the deploy.
+        continue-on-error: true
         run: |
-          node scripts/lighthouse-report.mjs
+          node scripts/lighthouse-report.mjs || true
           if [ -d .lighthouseci ]; then
             REPORT_DIR=$(mktemp -d)
             cd "$REPORT_DIR"
             git init -q
             cp -r "$GITHUB_WORKSPACE/.lighthouseci" .
-            git add .
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
-            git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" HEAD:lighthouse-reports
+            git add -f .
+            if git diff --cached --quiet; then
+              echo "No report files to publish."
+            else
+              git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
+              git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" HEAD:lighthouse-reports || echo "Push of the reports branch failed."
+            fi
           fi
+
+      - name: Upload Lighthouse report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci
+          if-no-files-found: ignore
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
