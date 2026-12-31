@@ -81,10 +81,13 @@ jobs:
             cp -r "$GITHUB_WORKSPACE/.lighthouseci" .
             git add -f .
             if git diff --cached --quiet; then
-              echo "::warning title=Nothing to publish::No report files were staged."
+              echo "::warning title=Lighthouse reports::No report files were staged."
             else
               git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Lighthouse reports for run ${{ github.run_id }} (commit ${{ github.sha }})"
-              git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" HEAD:lighthouse-reports 2>&1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/g' || echo "Push of the reports branch failed."
+              PUSH_OUTPUT=$(git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" HEAD:lighthouse-reports 2>&1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/g')
+              if [ -n "$PUSH_OUTPUT" ]; then
+                echo "::warning title=Lighthouse reports branch::$(echo "$PUSH_OUTPUT" | head -3 | tr '\n' ' ')"
+              fi
             fi
           fi
 
@@ -94,6 +97,7 @@ jobs:
         with:
           name: lighthouse-report
           path: .lighthouseci
+          include-hidden-files: true
           if-no-files-found: ignore
 
       - name: Setup Pages
