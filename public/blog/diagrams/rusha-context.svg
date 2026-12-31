@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 702" width="880" height="702" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Rusha in its surroundings</title>
+<desc id="d-desc">Rusha as one box. A developer pushes code to a source repository, the repository signals Rusha, Rusha hosts tenant workloads such as the LLM gateway and Task Master, and an operator tracks work packets in Task Master.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="303" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Rusha in its surroundings</text>
+<rect id="b-platform" class="a-boundary" x="336" y="292" width="540" height="290" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="525.76" y="279" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="595.76" y="297.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Rusha platform</text>
+<path class="a-edge a-sync" data-from="dev" data-to="repo" d="M 192 128 L 328 128 L 328 139 L 356 139" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="203" y="115" width="114" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="260" y="133.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">pushes code</text>
+<path class="a-edge a-event" data-from="repo" data-to="rusha" d="M 440 194 L 440 324" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="383" y="246" width="114" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="440" y="264.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">push signal</text>
+<path class="a-edge a-dep" data-from="rusha" data-to="gw" d="M 524 387 L 660 387 L 660 368 L 688 368" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="561" y="374" width="62" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="592" y="392.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">hosts</text>
+<path class="a-edge a-dep" data-from="rusha" data-to="tm" d="M 440 450 L 440 460 L 772 460 L 772 470" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="575" y="447" width="62" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="606" y="465.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">hosts</text>
+<path class="a-edge a-sync" data-from="op" data-to="tm" d="M 192 514 L 688 514" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="348.5" y="501" width="183" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="440" y="519.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">tracks work packets</text>
+<rect id="n-dev" class="a-node" data-kind="person" x="24" y="84" width="168" height="88" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-dev" x="36" y="108.48" font-size="16" font-weight="700" fill="#16213a">Developer</text>
+<text class="a-text a-node-sub" data-on="n-dev" x="36" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">writes a tenant&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-dev" x="36" y="153.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">code</text>
+<rect id="n-repo" class="a-node" data-kind="external" x="356" y="84" width="168" height="110" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-repo" x="368" y="108.48" font-size="16" font-weight="700" fill="#16213a">Source</text>
+<text class="a-text a-node-title" data-on="n-repo" x="368" y="130.48" font-size="16" font-weight="700" fill="#16213a">repository</text>
+<text class="a-text a-node-sub" data-on="n-repo" x="368" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tenant code on a</text>
+<text class="a-text a-node-sub" data-on="n-repo" x="368" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">git host</text>
+<rect id="n-rusha" class="a-node" data-kind="service" x="356" y="324" width="168" height="126" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rusha" x="368" y="348.48" font-size="16" font-weight="700" fill="#16213a">Rusha platform</text>
+<text class="a-text a-node-sub" data-on="n-rusha" x="368" y="374.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">builds, deploys</text>
+<text class="a-text a-node-sub" data-on="n-rusha" x="368" y="393.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">and operates</text>
+<text class="a-text a-node-sub" data-on="n-rusha" x="368" y="412.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tenants on</text>
+<text class="a-text a-node-sub" data-on="n-rusha" x="368" y="431.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">Kubernetes</text>
+<rect id="n-gw" class="a-node" data-kind="tenant" x="688" y="324" width="168" height="88" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-gw" x="700" y="348.48" font-size="16" font-weight="700" fill="#16213a">LLM gateway</text>
+<text class="a-text a-node-sub" data-on="n-gw" x="700" y="374.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">model gateway</text>
+<text class="a-text a-node-sub" data-on="n-gw" x="700" y="393.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">service</text>
+<rect id="n-tm" class="a-node" data-kind="tenant" x="688" y="470" width="168" height="88" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tm" x="700" y="494.48" font-size="16" font-weight="700" fill="#16213a">Task Master</text>
+<text class="a-text a-node-sub" data-on="n-tm" x="700" y="520.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">work-packet</text>
+<text class="a-text a-node-sub" data-on="n-tm" x="700" y="539.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tracker</text>
+<rect id="n-op" class="a-node" data-kind="person" x="24" y="470" width="168" height="88" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-op" x="36" y="494.48" font-size="16" font-weight="700" fill="#16213a">Operator</text>
+<text class="a-text a-node-sub" data-on="n-op" x="36" y="520.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tracks work</text>
+<text class="a-text a-node-sub" data-on="n-op" x="36" y="539.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">packets</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="610" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="619.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="632" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="619.08" width="22" height="14" rx="4" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="632" font-size="14" font-weight="400" fill="#16213a">tenant workload</text>
+<g class="a-legend"><rect x="438.44" y="619.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="470.44" y="632" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="617.96" y="619.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="649.96" y="632" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><rect x="728.0400000000001" y="621.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="760.04" y="632" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 655.08 L 58 655.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="660" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 655.08 L 359.03999999999996 655.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="660" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+<g class="a-legend"><path d="M 551.28 655.08 L 573.28 655.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="583.28" y="660" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+</svg>

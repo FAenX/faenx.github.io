@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 960" width="880" height="960" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">What a delivery passes through inside Rusha</title>
+<desc id="d-desc">A developer or operator requests a delivery at the API and console. Inside the Rusha platform the delivery goes from build through the validating services gate, scan and verify to deploy, then on to pod-monitor and billing.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="504" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">What a delivery passes through inside Rusha</text>
+<rect id="b-platform" class="a-boundary" x="24" y="300" width="832" height="540" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.76" y="287" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="107.76" y="305.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Rusha platform</text>
+<path class="a-edge a-sync" data-from="requester" data-to="api" d="M 192 124 L 192 328" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="100.5" y="213" width="183" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="192" y="231.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">requests a delivery</text>
+<path class="a-edge a-flow" data-from="api" data-to="build" d="M 280 381.5 L 360 381.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="293.5" y="368.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="320" y="386.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="build" data-to="scan" d="M 448 404.5 L 448 520" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="421.5" y="449.25" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="448" y="467.29" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="build" data-to="gate" d="M 448 404.5 L 448 462.25 L 192 462.25 L 192 520" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="293.5" y="449.25" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="320" y="467.29" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="build" data-to="verify" d="M 448 404.5 L 448 462.25 L 704 462.25 L 704 520" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="549.5" y="449.25" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="576" y="467.29" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="gate" data-to="deploy" d="M 192 566 L 192 606 L 332 606 L 332 663 L 360 663" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="235.5" y="593" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="262" y="611.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="scan" data-to="deploy" d="M 448 566 L 448 640" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="421.5" y="590" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="448" y="608.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="verify" data-to="deploy" d="M 704 566 L 704 606 L 564 606 L 564 663 L 536 663" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="607.5" y="593" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="634" y="611.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="deploy" data-to="pod-monitor" d="M 448 686 L 448 772" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-30" class="a-pill a-edge-label" x="421.5" y="716" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-30" x="448" y="734.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="pod-monitor" data-to="billing" d="M 360 795 L 280 795" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-33" class="a-pill a-edge-label" x="293.5" y="782" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-33" x="320" y="800.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<rect id="n-requester" class="a-node" data-kind="person" x="72" y="78" width="240" height="46" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-requester" x="84" y="102.48" font-size="16" font-weight="700" fill="#16213a">Developer or operator</text>
+<rect id="n-api" class="a-node" data-kind="service" x="104" y="328" width="176" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-api" x="116" y="352.48" font-size="16" font-weight="700" fill="#16213a">api</text>
+<text class="a-text a-node-sub" data-on="n-api" x="116" y="378.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">API and console;</text>
+<text class="a-text a-node-sub" data-on="n-api" x="116" y="397.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">streams logs in</text>
+<text class="a-text a-node-sub" data-on="n-api" x="116" y="416.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">real time</text>
+<rect id="n-build" class="a-node" data-kind="service" x="360" y="358.5" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-build" x="372" y="382.98" font-size="16" font-weight="700" fill="#16213a">build</text>
+<rect id="n-gate" class="a-node" data-kind="service" x="104" y="520" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-gate" x="116" y="544.48" font-size="16" font-weight="700" fill="#16213a">gate</text>
+<rect id="n-scan" class="a-node" data-kind="service" x="360" y="520" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-scan" x="372" y="544.48" font-size="16" font-weight="700" fill="#16213a">scan</text>
+<rect id="n-verify" class="a-node" data-kind="service" x="616" y="520" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-verify" x="628" y="544.48" font-size="16" font-weight="700" fill="#16213a">verify</text>
+<rect id="n-deploy" class="a-node" data-kind="service" x="360" y="640" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-deploy" x="372" y="664.48" font-size="16" font-weight="700" fill="#16213a">deploy</text>
+<rect id="n-pod-monitor" class="a-node" data-kind="service" x="360" y="772" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-pod-monitor" x="372" y="796.48" font-size="16" font-weight="700" fill="#16213a">pod-monitor</text>
+<rect id="n-billing" class="a-node" data-kind="service" x="104" y="772" width="176" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-billing" x="116" y="796.48" font-size="16" font-weight="700" fill="#16213a">billing</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="868" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="877.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="890" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="877.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="890" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><rect x="360.32" y="879.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="392.32" y="890" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 487.76 885.08 L 509.76 885.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="519.76" y="890" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 36 913.08 L 58 913.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="918" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

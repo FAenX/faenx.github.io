@@ -149,6 +149,17 @@
   overflow-x: auto;
 }
 
+.diagramSection {
+  margin-bottom: var(--space-8);
+}
+
+.diagramCaption {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .outcomeList {
   margin: var(--space-2) 0 var(--space-6);
   padding-left: 20px;
@@ -207,4 +218,10 @@
     padding: var(--space-2) var(--space-4);
     font-size: var(--text-xs);
   }
+}
+
+/* An architecture figure keeps its 880px width and scrolls inside the figure
+   on narrow screens; scaling it down would make its 14px labels unreadable. */
+.archDiagram {
+  max-width: none;
 }

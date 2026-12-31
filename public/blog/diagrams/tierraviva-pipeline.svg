@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 1151" width="880" height="1151" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">From source data to served results</title>
+<desc id="d-desc">Source data enters the ingest and mining pipelines, is validated, processed and stored in the lakehouse, then modelled or served: the query-serving layer feeds the APIs and web UIs that serve an analyst; the transformation layers feed domain models such as the Cali Fund allocation model.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="404" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">From source data to served results</text>
+<rect id="b-platform" class="a-boundary" x="24" y="250" width="832" height="707" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.78" y="237" width="383" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="229.28" y="255.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">TierraViva platform on Amazon Web Services</text>
+<path class="a-edge a-flow" data-from="sources" data-to="ingest" d="M 748 210 L 748 340" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="691" y="262" width="114" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="748" y="280.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">source data</text>
+<path class="a-edge a-flow" data-from="ingest" data-to="quality" d="M 664 385 L 552 385 L 552 395 L 524 395" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="572.5" y="372" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="608" y="390.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">checks</text>
+<path class="a-edge a-flow" data-from="quality" data-to="processing" d="M 356 395 L 244 395 L 244 374 L 216 374" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="251.5" y="382" width="97" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="300" y="400.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">processes</text>
+<path class="a-edge a-flow" data-from="processing" data-to="lakehouse" d="M 132 408 L 132 560" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="96.5" y="471" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="132" y="489.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">stores</text>
+<path class="a-edge a-flow" data-from="lakehouse" data-to="transformation" d="M 216 605.5 L 328 605.5 L 328 594 L 356 594" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="219.5" y="592.5" width="105" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="272" y="610.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">transforms</text>
+<path class="a-edge a-flow" data-from="transformation" data-to="models" d="M 524 594 L 636 594 L 636 613.5 L 664 613.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="549" y="581" width="62" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="580" y="599.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">feeds</text>
+<path class="a-edge a-flow" data-from="lakehouse" data-to="query" d="M 132 651 L 132 806" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="62" y="715.5" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="132" y="733.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">serves queries</text>
+<path class="a-edge a-flow" data-from="query" data-to="apis" d="M 216 870.5 L 328 870.5 L 328 840 L 356 840" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="236.5" y="857.5" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="272" y="875.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">serves</text>
+<path class="a-edge a-flow" data-from="apis" data-to="analyst" d="M 440 874 L 440 985" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-30" class="a-pill a-edge-label" x="400.5" y="916.5" width="79" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-30" x="440" y="934.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">results</text>
+<rect id="n-sources" class="a-node" data-kind="external" x="664" y="84" width="168" height="126" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-sources" x="676" y="108.48" font-size="16" font-weight="700" fill="#16213a">Source data</text>
+<text class="a-text a-node-sub" data-on="n-sources" x="676" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">policy,</text>
+<text class="a-text a-node-sub" data-on="n-sources" x="676" y="153.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">biodiversity,</text>
+<text class="a-text a-node-sub" data-on="n-sources" x="676" y="172.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">patent and</text>
+<text class="a-text a-node-sub" data-on="n-sources" x="676" y="191.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">research data</text>
+<rect id="n-ingest" class="a-node" data-kind="service" x="664" y="340" width="168" height="90" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ingest" x="676" y="364.48" font-size="16" font-weight="700" fill="#16213a">Ingest and</text>
+<text class="a-text a-node-title" data-on="n-ingest" x="676" y="386.48" font-size="16" font-weight="700" fill="#16213a">mining</text>
+<text class="a-text a-node-title" data-on="n-ingest" x="676" y="408.48" font-size="16" font-weight="700" fill="#16213a">pipelines</text>
+<rect id="n-quality" class="a-node" data-kind="service" x="356" y="340" width="168" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-quality" x="368" y="364.48" font-size="16" font-weight="700" fill="#16213a">Data quality</text>
+<text class="a-text a-node-title" data-on="n-quality" x="368" y="386.48" font-size="16" font-weight="700" fill="#16213a">validation</text>
+<text class="a-text a-node-sub" data-on="n-quality" x="368" y="412.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a pipeline</text>
+<text class="a-text a-node-sub" data-on="n-quality" x="368" y="431.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">concern</text>
+<rect id="n-processing" class="a-node" data-kind="service" x="48" y="340" width="168" height="68" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-processing" x="60" y="364.48" font-size="16" font-weight="700" fill="#16213a">Distributed</text>
+<text class="a-text a-node-title" data-on="n-processing" x="60" y="386.48" font-size="16" font-weight="700" fill="#16213a">processing</text>
+<rect id="n-transformation" class="a-node" data-kind="service" x="356" y="560" width="168" height="68" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-transformation" x="368" y="584.48" font-size="16" font-weight="700" fill="#16213a">Transformation</text>
+<text class="a-text a-node-title" data-on="n-transformation" x="368" y="606.48" font-size="16" font-weight="700" fill="#16213a">layers</text>
+<rect id="n-lakehouse" class="a-node" data-kind="store" x="48" y="560" width="168" height="91" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-lakehouse" x="60" y="584.48" font-size="16" font-weight="700" fill="#16213a">Lakehouse</text>
+<text class="a-text a-node-title" data-on="n-lakehouse" x="60" y="606.48" font-size="16" font-weight="700" fill="#16213a">storage</text>
+<text class="a-text a-node-sub" data-on="n-lakehouse" x="60" y="632.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">transactional</text>
+<rect id="n-models" class="a-node" data-kind="service" x="664" y="560" width="168" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-models" x="676" y="584.48" font-size="16" font-weight="700" fill="#16213a">Domain models</text>
+<text class="a-text a-node-sub" data-on="n-models" x="676" y="610.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">including the</text>
+<text class="a-text a-node-sub" data-on="n-models" x="676" y="629.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">Cali Fund</text>
+<text class="a-text a-node-sub" data-on="n-models" x="676" y="648.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">allocation model</text>
+<rect id="n-apis" class="a-node" data-kind="service" x="356" y="806" width="168" height="68" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-apis" x="368" y="830.48" font-size="16" font-weight="700" fill="#16213a">APIs and web</text>
+<text class="a-text a-node-title" data-on="n-apis" x="368" y="852.48" font-size="16" font-weight="700" fill="#16213a">UIs</text>
+<rect id="n-query" class="a-node" data-kind="service" x="48" y="806" width="168" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-query" x="60" y="830.48" font-size="16" font-weight="700" fill="#16213a">Query-serving</text>
+<text class="a-text a-node-title" data-on="n-query" x="60" y="852.48" font-size="16" font-weight="700" fill="#16213a">layer</text>
+<text class="a-text a-node-sub" data-on="n-query" x="60" y="878.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">two executor</text>
+<text class="a-text a-node-sub" data-on="n-query" x="60" y="897.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tiers, scale to</text>
+<text class="a-text a-node-sub" data-on="n-query" x="60" y="916.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">zero when idle</text>
+<rect id="n-analyst" class="a-node" data-kind="person" x="356" y="985" width="168" height="46" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-analyst" x="368" y="1009.48" font-size="16" font-weight="700" fill="#16213a">Analyst</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="1059" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="1068.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1081" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="1068.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="1081" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="429.76" y="1068.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="461.76" y="1081" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><rect x="539.84" y="1068.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="571.84" y="1081" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><rect x="693.32" y="1070.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="725.32" y="1081" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 1104.08 L 58 1104.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="1109" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

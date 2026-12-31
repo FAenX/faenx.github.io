@@ -26,12 +26,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'blog' / 'diagrams'
 
-GIFS = [
-    'rusha.gif',
-    'tierraviva.gif',
-    'why-we-deleted-our-metrics-exporter.gif',
-    'your-engineering-records-are-a-production-system.gif',
-    'your-golden-path-is-only-as-good-as-its-exceptions.gif',
+FILES = [
+    'why-we-deleted-our-metrics-exporter.webp',
+    'your-engineering-records-are-a-production-system.webp',
+    'your-golden-path-is-only-as-good-as-its-exceptions.webp',
 ]
 
 # Surfaces (pastel, opaque) and inks from diagrams/src/theme.tsx
@@ -300,7 +298,7 @@ def main():
         i = argv.index('--json')
         json_out = Path(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
-    gifs = argv or GIFS
+    gifs = argv or FILES
     reports = []
     for name in gifs:
         p = OUT / name

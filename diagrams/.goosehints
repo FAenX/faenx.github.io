@@ -1,25 +1,27 @@
 # goose hints for diagrams/
 
-Remotion project that renders the site's diagram GIFs. Separate toolchain from the Astro site (excluded from the root `tsconfig.json`). The contract is `docs/portfolio_contract.md` § Diagrams; the workflow is the `diagram-pipeline` skill; the independent critique is the `diagram-reviewer` agent in `.agents/agents/`.
+The diagram toolchain, separate from the Astro site (excluded from the root `tsconfig.json`). The contract is `docs/portfolio_contract.md` § Diagrams; the workflow is the `diagram-pipeline` skill; the independent critique is the `diagram-reviewer` agent in `.agents/agents/`. There are two kinds.
 
-## Adding or changing a diagram touches six places
+## Architecture figures (project pages): `arch/`
 
-1. `src/<Name>.tsx` — the composition. Build it from the helpers in `src/theme.tsx` (`Scene`, `Headline`, `Label`, `Caption`, `Panel`, `FlowLine`, `Ball`, the `COLORS` palette, `cycle`, `easeInOut`, `easeOutCubic`). All text sits on opaque shapes; the canvas background stays transparent.
-2. `Root.tsx` — register a `<Composition id="..." component={...} durationInFrames={LOOP} fps={30} width={CANVAS.W} height={CANVAS.H} />`. The `id` is the render key.
-3. `render.mts` — add `{ id, gif: path.join(OUT_DIR, '<file>.gif') }` to `DIAGRAMS`. A composition missing from this list never renders.
-4. `analyze.py` and `review.py` — add the gif filename to each `GIFS` list. `render.mts` passes rendered names to `analyze.py` directly, but a default run of either script uses the list.
-5. The reference surface: `diagramUrl` on a project in `src/data/data.ts`, or a markdown image link in `src/content/blog/<slug>.md`. Tests in `src/data/data.test.ts` check both resolve to a file in `public/blog/diagrams/`.
-6. If the palette in `src/theme.tsx` changes, update `PALETTE` in `analyze.py`; its fidelity check reads that list.
+- `arch/svg.mts` is the builder. A diagram is a declarative spec (`node`, `boundary`, `edge`, `render`); the API and the color encoding are in its header comment. Change the builder only together with `check_arch.py`; they must agree on how text is measured.
+- `arch/<project>.mts` holds one project's diagrams; `arch/index.mts` lists every file. `npm run diagrams:arch` (or `node diagrams/arch/render.mts <id>`) writes `public/blog/diagrams/<id>.svg`, updates `src/lib/diagram-sizes.json` (read by the project page and the markdown image plugin) and runs `check_arch.py`.
+- `arch/palette.json` is the only source of colors. A color must stay visible on every page background listed in it; the gate measures that.
+- `node diagrams/arch/screenshot.mjs <id>` renders a figure on the dark page and the white card into `build/arch-shots/`; look at it before calling a figure done.
+- A figure is wired in the project's `diagrams` array in `src/data/data.ts` (url, heading, caption). Tests in `src/data/data.test.ts` read the SVG text: no tool names, no banned metrics, a title and a description, nothing external loaded.
+- Every box, arrow and label must rest on a line of `data.ts`, the AGENTS.md evidence map or a public repository. If the record lacks it, leave it out and report the gap; do not fill it with something plausible.
+- Do not relax a check in `check_arch.py` to make a figure pass. Fix the spec.
 
-## Commands
+## Metaphor scenes (articles)
 
-- `npm run diagrams -- <id>` renders one composition and runs `analyze.py` on it.
-- `npm run diagrams` renders all five current compositions. Slow; run it only when the theme changed.
-- `python3 diagrams/review.py --json build/diagram-review.json [gif ...]` writes the measured report the reviewer reads.
+- `src/theme.tsx` is the design system (`Scene`, `Headline`, `Label`, `Panel`, `FlowLine`, `Ball`, `COLORS`, `cycle`, `easeInOut`, `easeOutCubic`). All text sits on opaque shapes; the canvas background stays transparent.
+- A scene touches: `src/<Name>.tsx`; `Root.tsx` (register a `<Composition id="..." durationInFrames={LOOP} fps={30} width={CANVAS.W} height={CANVAS.H} />`); the `DIAGRAMS` list in `render.mts` (`{ id, gif: path.join(OUT_DIR, '<file>.webp') }`, the key is still named `gif`); the `FILES` lists in `analyze.py` and `review.py`; and the article's markdown image link `![alt](/blog/diagrams/<slug>.webp)`.
+- `npm run diagrams -- <id>` renders one scene and runs `analyze.py`. `npm run diagrams` renders all; slow, run it only when the theme changed.
+- `python3 diagrams/review.py --json build/diagram-review.json [file ...]` writes the measured report the reviewer reads.
+- Never route a render through MP4 or the Remotion GIF route. Both drop alpha.
+- Do not relax thresholds in `analyze.py`. They were measured from the reference scene. Fix the scene.
 
-## Rules
+## Rules for both
 
-- Never route a render through MP4 or Remotion's GIF codec. Both drop alpha; `render.mts` exists because of that.
-- Keep the ffmpeg filter chain (`palettegen=reserve_transparent` + `paletteuse=alpha_threshold`) as written.
-- Do not relax thresholds in `analyze.py` to make a GIF pass. They were measured from the reference GIF. Fix the scene.
-- Scene labels, captions, and headlines carry no invented metrics and no banned strings from the root `AGENTS.md`.
+- If `PALETTE`-like color lists change in `src/theme.tsx`, update `PALETTE` in `analyze.py`; its fidelity check reads that list.
+- Labels, captions and headlines carry no invented numbers and no banned strings from the root `AGENTS.md`.

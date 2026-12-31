@@ -12,46 +12,45 @@ npm run build    # builds static site to build/
 npm run check    # astro check (TypeScript + Astro type checking)
 npm run test     # vitest unit tests
 npm run preview  # preview the built site
-npm run diagrams # render diagram GIFs (Remotion); `npm run diagrams -- <id>` renders one
+npm run diagrams # render article metaphor scenes to WebP (Remotion); `npm run diagrams -- <id>` renders one
+npm run diagrams:arch # render project architecture figures to SVG and run their gate
 npm run check:build # after a build: rendered-HTML rules (image dimensions and alt text, unique titles, meta descriptions)
 npm run lhci      # after a build: Lighthouse CI against three pages with the budgets in lighthouserc.json (needs Chrome)
 ```
 
 ### Diagram pipeline
 
-This is the standard way technical diagrams are made on this site — articles,
-project pages, and any future surface. Do not add hand-coded SVG diagrams or
-box-and-arrow architecture diagrams for readers; a component graph only means
-something to someone who already knows the system. Every new diagram is a
-metaphor-scene composition in `diagrams/` (see `docs/portfolio_contract.md`
-§ Diagrams for the full contract), passes the analyze.py gate, and gets a
-diagram-reviewer agent pass before shipping.
+The site has two diagram kinds, with the full contract in
+`docs/portfolio_contract.md` § Diagrams:
 
-Animated diagram GIFs live in `public/blog/diagrams/*.gif` and are embedded
-as plain `<img>` tags (zero client-side JavaScript is unchanged). They are
-produced by the Remotion project in `diagrams/`:
+- **Project pages: architecture figures.** Static SVGs that show a system
+  as it is built: a context figure (who uses it and what it talks to), a
+  container figure (its parts and how they interact), a deployment figure
+  (what runs where and what guards it), or a numbered sequence figure.
+  A project has one to three figures. A figure is written as a spec in
+  `diagrams/arch/<project>.mts` with the builder in `diagrams/arch/svg.mts`,
+  rendered by `npm run diagrams:arch` to `public/blog/diagrams/<id>.svg`,
+  and gated by `diagrams/check_arch.py` (contrast, text containment,
+  overlaps, arrow routing, legend). `node diagrams/arch/screenshot.mjs <id>`
+  renders one on the page colors for a visual check. Every box, arrow and
+  label rests on a line of `data.ts`, the evidence map, or a public
+  repository; figures use role names, not tool names.
+- **Articles: metaphor scenes.** Animated WebP scenes that explain one
+  mechanism to a reader who does not know the system. Remotion
+  compositions in `diagrams/src/*.tsx` on the design system in
+  `diagrams/src/theme.tsx`, rendered by `npm run diagrams -- <id>` through
+  `diagrams/render.mts` (PNG frames with alpha, then animated WebP; never
+  MP4 or the GIF route, both drop alpha) to `public/blog/diagrams/*.webp`,
+  and gated by `diagrams/analyze.py`.
 
-- `diagrams/src/theme.tsx` — the design system: metaphor-scene genre rules,
-  pastel palette, text-on-shape helpers. All rules are enforced structurally.
-- `diagrams/src/*.tsx` — one composition per diagram. Genre contract
-  (metaphor scenes, not box-and-arrow topology) is in
-  `docs/portfolio_contract.md` § Diagrams.
-- `diagrams/render.mts` — renders PNG frames with alpha, stitches to GIF via
-  ffmpeg `palettegen=reserve_transparent` + `paletteuse=alpha_threshold`.
-  Neither MP4 nor Remotion's native GIF codec preserves transparency — do
-  not route renders through them.
-- `diagrams/analyze.py` — the verification gate. Every GIF must pass it
-  (transparent fraction, opaque coverage, motion energy, ink presence,
-  palette fidelity; thresholds measured from the reference GIF). Run it
-  after every render; a failing GIF does not ship.
-- `diagrams/review.py` — the measured design review (composition, WCAG
-  contrast ratios from observed adjacencies, motion curve, loop seam),
-  consumed by the diagram-reviewer agent in `.agents/agents/` before a
-  diagram ships.
-- Project diagrams are referenced by `diagramUrl` in `data.ts` (path into
-  `/public/blog/diagrams/`); article diagrams by markdown image links in
-  `src/content/blog/*.md`. Tests guard that both resolve to real files.
-- `diagrams/` is excluded from the site tsconfig; it has its own toolchain.
+Both kinds get a diagram-reviewer agent pass (`.agents/agents/`) before
+shipping, with `diagrams/review.py` as the measured report for scenes.
+Project figures are listed in a project's `diagrams` array in `data.ts`
+(url, heading, caption); article diagrams are markdown image links in
+`src/content/blog/*.md`. Tests in `src/data/data.test.ts` guard that the
+files exist, carry a title and description, load nothing external, and
+name no tool or banned metric. `diagrams/` is excluded from the site
+tsconfig; it has its own toolchain.
 
 ### Agent setup (goose and compatible tools)
 
@@ -110,7 +109,7 @@ src/
     fonts.css       # font-face declarations
 public/
   robots.txt, manifest.json, resume.pdf, logo.svg, logo.png, favicon.ico, BingSiteAuth.xml
-  blog/diagrams/*.gif  # rendered diagram GIFs (see Diagram pipeline), referenced from data.ts and articles
+  blog/diagrams/*.svg, *.webp  # architecture figures (project pages) and metaphor scenes (articles)
 docs/
   portfolio_contract.md            # portfolio content contract (proof points, first screen, diagrams standard)
   article_contract.md              # article contract (kernel, structure, revision pass)

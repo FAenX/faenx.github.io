@@ -31,3 +31,5 @@ cv/
 .task-master.json
 # Lighthouse CI local reports
 .lighthouseci/
+
+__pycache__/

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Render diagram compositions to animated GIFs with a transparent background.
+ * Render diagram compositions to animated WebP with a transparent background.
  *
  * Remotion's native GIF codec feeds ffmpeg a fixed palette filter chain that
  * drops the alpha channel, and any MP4 route has no alpha at all. To keep
- * transparency, we render PNG frames (alpha-preserving) via renderFrames,
- * then stitch them ourselves with palettegen=reserve_transparent +
- * paletteuse=alpha_threshold.
+ * transparency we render PNG frames (alpha-preserving) via renderFrames,
+ * then encode animated WebP (libwebp_anim) ourselves. WebP keeps alpha
+ * without thresholding it and is far smaller than GIF at this canvas size.
  *
  * Usage:
  *   npm run diagrams             render all compositions
@@ -30,11 +30,9 @@ const OUT_DIR = path.resolve(ROOT, 'public/blog/diagrams');
 const ENTRY = path.resolve(__dirname, 'Root.tsx');
 
 const DIAGRAMS = [
-  { id: 'rusha', gif: path.join(OUT_DIR, 'rusha.gif') },
-  { id: 'tierraviva', gif: path.join(OUT_DIR, 'tierraviva.gif') },
-  { id: 'metrics-exporter', gif: path.join(OUT_DIR, 'why-we-deleted-our-metrics-exporter.gif') },
-  { id: 'records', gif: path.join(OUT_DIR, 'your-engineering-records-are-a-production-system.gif') },
-  { id: 'golden-path', gif: path.join(OUT_DIR, 'your-golden-path-is-only-as-good-as-its-exceptions.gif') },
+  { id: 'metrics-exporter', gif: path.join(OUT_DIR, 'why-we-deleted-our-metrics-exporter.webp') },
+  { id: 'records', gif: path.join(OUT_DIR, 'your-engineering-records-are-a-production-system.webp') },
+  { id: 'golden-path', gif: path.join(OUT_DIR, 'your-golden-path-is-only-as-good-as-its-exceptions.webp') },
 ];
 
 const only = process.argv[2];
@@ -64,19 +62,20 @@ async function renderOne(serveUrl, d) {
   process.stdout.write('\n');
 
   const { input } = framePattern(tmp);
-  const filter = [
-    '[0:v]split[a][b]',
-    '[a]palettegen=max_colors=64:reserve_transparent=1[p]',
-    '[b][p]paletteuse=alpha_threshold=128:dither=none',
-  ].join(';');
-
+  // Animated WebP keeps the alpha channel (unlike the GIF palette route, which
+  // had to threshold it) at a fraction of the GIF size. libwebp_anim must be
+  // present in the ffmpeg build (ffmpeg-static includes it).
   execFileSync(ffmpegPath, [
     '-y',
     '-framerate', String(composition.fps),
     '-i', path.join(tmp, input),
-    '-filter_complex', filter,
-    '-gifflags', '+transdiff+offsetting',
+    '-c:v', 'libwebp_anim',
+    '-lossless', '0',
+    '-q:v', '82',
+    '-compression_level', '6',
     '-loop', '0',
+    '-an',
+    '-vsync', '0',
     d.gif,
   ], { stdio: 'inherit' });
 

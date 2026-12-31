@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 872" width="880" height="872" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Where the platform runs and what guards it</title>
+<desc id="d-desc">All infrastructure runs on Amazon Web Services with GitOps delivery, which delivers the ingest and mining pipelines, query serving, the APIs and web UIs and the agent workloads inside the Kubernetes workloads boundary, where RBAC gates the agent operations with secrets held in a vault.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="493" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Where the platform runs and what guards it</text>
+<rect id="b-aws" class="a-boundary" x="24" y="106" width="832" height="674" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.56" y="93" width="314" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="194.56" y="111.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Amazon Web Services infrastructure</text>
+<rect id="b-k8s" class="a-boundary" x="350" y="144" width="480" height="423" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="363.8" y="131" width="192" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="459.8" y="149.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Kubernetes workloads</text>
+<path class="a-edge a-dep" data-from="gitops" data-to="ingest-wl" d="M 198 265 L 344 265 L 344 255 L 372 255" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="227" y="252" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="271" y="270.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers</text>
+<path class="a-edge a-dep" data-from="gitops" data-to="query-wl" d="M 123 210 L 123 182 L 724 182 L 724 210" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="379.5" y="169" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="423.5" y="187.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers</text>
+<path class="a-edge a-dep" data-from="gitops" data-to="agents-wl" d="M 123 320 L 123 375 L 456 375 L 456 430" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="245.5" y="362" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="289.5" y="380.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers</text>
+<path class="a-edge a-dep" data-from="gitops" data-to="apis-wl" d="M 123 320 L 123 375 L 724 375 L 724 430" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="379.5" y="362" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="423.5" y="380.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers</text>
+<path class="a-edge a-dep" data-from="rbac" data-to="agents-wl" d="M 724 670 L 724 603.5 L 456 603.5 L 456 537" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="511.5" y="590.5" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="590" y="608.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">gates operations</text>
+<rect id="n-gitops" class="a-node" data-kind="service" x="48" y="210" width="150" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-gitops" x="60" y="234.48" font-size="16" font-weight="700" fill="#16213a">GitOps</text>
+<text class="a-text a-node-title" data-on="n-gitops" x="60" y="256.48" font-size="16" font-weight="700" fill="#16213a">delivery</text>
+<text class="a-text a-node-sub" data-on="n-gitops" x="60" y="282.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">delivers all</text>
+<text class="a-text a-node-sub" data-on="n-gitops" x="60" y="301.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">infrastructure</text>
+<rect id="n-ingest-wl" class="a-node" data-kind="service" x="372" y="210" width="168" height="90" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ingest-wl" x="384" y="234.48" font-size="16" font-weight="700" fill="#16213a">Ingest and</text>
+<text class="a-text a-node-title" data-on="n-ingest-wl" x="384" y="256.48" font-size="16" font-weight="700" fill="#16213a">mining</text>
+<text class="a-text a-node-title" data-on="n-ingest-wl" x="384" y="278.48" font-size="16" font-weight="700" fill="#16213a">pipelines</text>
+<rect id="n-query-wl" class="a-node" data-kind="service" x="640" y="210" width="168" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-query-wl" x="652" y="234.48" font-size="16" font-weight="700" fill="#16213a">Query-serving</text>
+<text class="a-text a-node-title" data-on="n-query-wl" x="652" y="256.48" font-size="16" font-weight="700" fill="#16213a">layer</text>
+<text class="a-text a-node-sub" data-on="n-query-wl" x="652" y="282.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">two executor</text>
+<text class="a-text a-node-sub" data-on="n-query-wl" x="652" y="301.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tiers, scale to</text>
+<text class="a-text a-node-sub" data-on="n-query-wl" x="652" y="320.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">zero when idle</text>
+<rect id="n-agents-wl" class="a-node" data-kind="service" x="372" y="430" width="168" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-agents-wl" x="384" y="454.48" font-size="16" font-weight="700" fill="#16213a">Agent workloads</text>
+<text class="a-text a-node-sub" data-on="n-agents-wl" x="384" y="480.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">run inside</text>
+<text class="a-text a-node-sub" data-on="n-agents-wl" x="384" y="499.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">Kubernetes</text>
+<text class="a-text a-node-sub" data-on="n-agents-wl" x="384" y="518.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">security contexts</text>
+<rect id="n-apis-wl" class="a-node" data-kind="service" x="640" y="430" width="168" height="68" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-apis-wl" x="652" y="454.48" font-size="16" font-weight="700" fill="#16213a">APIs and web</text>
+<text class="a-text a-node-title" data-on="n-apis-wl" x="652" y="476.48" font-size="16" font-weight="700" fill="#16213a">UIs</text>
+<rect id="n-rbac" class="a-node" data-kind="service" x="640" y="670" width="168" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rbac" x="652" y="694.48" font-size="16" font-weight="700" fill="#16213a">RBAC</text>
+<text class="a-text a-node-sub" data-on="n-rbac" x="652" y="720.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">gates agent</text>
+<text class="a-text a-node-sub" data-on="n-rbac" x="652" y="739.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">operations</text>
+<rect id="n-vault" class="a-node" data-kind="service" x="48" y="440" width="150" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-vault" x="60" y="464.48" font-size="16" font-weight="700" fill="#16213a">Secrets vault</text>
+<text class="a-text a-node-sub" data-on="n-vault" x="60" y="490.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">lifecycle</text>
+<text class="a-text a-node-sub" data-on="n-vault" x="60" y="509.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">management</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="808" width="848" height="40" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="817.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="830" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="819.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="830" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 377.68 825.08 L 399.68 825.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="409.68" y="830" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 471" width="880" height="471" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">The life of a work packet</title>
+<desc id="d-desc">A work packet moves through the four phases of the protocol in order, spec, implementation, verification and handoff, with decision records, spec files and commit references attached as evidence.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="303" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">The life of a work packet</text>
+<path class="a-edge a-flow" data-from="p1" data-to="p2" d="M 148 118.5 L 216 118.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-3" class="a-pill a-edge-label" x="155.5" y="105.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-3" x="182" y="123.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="p2" data-to="p3" d="M 406 118.5 L 474 118.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="413.5" y="105.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="440" y="123.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="p3" data-to="p4" d="M 642 118.5 L 710 118.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="649.5" y="105.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="676" y="123.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-dep" data-from="p1" data-to="evidence" d="M 86 153 L 86 208 L 440 208 L 440 263" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="154" y="195" width="218" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="263" y="213.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">attached at every phase</text>
+<rect id="n-p1" class="a-node" data-kind="service" x="24" y="84" width="124" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-p1" x="36" y="108.48" font-size="16" font-weight="700" fill="#16213a">1. Spec</text>
+<text class="a-text a-node-sub" data-on="n-p1" x="36" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a spec file</text>
+<rect id="n-p2" class="a-node" data-kind="service" x="216" y="84" width="190" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-p2" x="228" y="108.48" font-size="16" font-weight="700" fill="#16213a">2. Implementation</text>
+<text class="a-text a-node-sub" data-on="n-p2" x="228" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">commit references</text>
+<rect id="n-p3" class="a-node" data-kind="service" x="474" y="84" width="168" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-p3" x="486" y="108.48" font-size="16" font-weight="700" fill="#16213a">3. Verification</text>
+<text class="a-text a-node-sub" data-on="n-p3" x="486" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a packet phase</text>
+<rect id="n-p4" class="a-node" data-kind="service" x="710" y="84" width="146" height="69" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-p4" x="722" y="108.48" font-size="16" font-weight="700" fill="#16213a">4. Handoff</text>
+<text class="a-text a-node-sub" data-on="n-p4" x="722" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a packet phase</text>
+<rect id="n-evidence" class="a-node" data-kind="store" x="300" y="263" width="280" height="88" rx="10" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-evidence" x="312" y="287.48" font-size="16" font-weight="700" fill="#16213a">Evidence</text>
+<text class="a-text a-node-sub" data-on="n-evidence" x="312" y="313.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">decision records, spec files</text>
+<text class="a-text a-node-sub" data-on="n-evidence" x="312" y="332.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">and commit references</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="379" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="388.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="401" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="388.08" width="22" height="14" rx="4" fill="#c5d6f0" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="401" font-size="14" font-weight="400" fill="#16213a">stored data</text>
+<g class="a-legend"><path d="M 403.72 396.08 L 425.72 396.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="435.72" y="401" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+<g class="a-legend"><path d="M 36 424.08 L 58 424.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="429" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

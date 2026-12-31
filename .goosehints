@@ -4,10 +4,10 @@
 
 ## Verify before you call a change done
 
-- `npm run test` runs the vitest guards in `src/data/data.test.ts` (banned metrics, banned tool names, proof-point shape, `diagramUrl` and article-diagram targets). Run it after any content change. When a mistake should never repeat, the fix is a new guard in that file, not a reminder.
+- `npm run test` runs the vitest guards in `src/data/data.test.ts` (banned metrics, banned tool names, proof-point shape, `diagrams` on projects and article-diagram targets, SVG text checks). Run it after any content change. When a mistake should never repeat, the fix is a new guard in that file, not a reminder.
 - `npm run check` then `npm run build` after any change under `src/`. The build also writes the markdown copies, `llms.txt`, and `llms-full.txt` into `build/`; grep there when a content test fails and the cause is not obvious in `src/`.
 - `npm run check:build` after the build. It checks the rendered HTML (image dimensions and alt text, unique titles, meta descriptions) and is part of CI.
-- `python3 diagrams/analyze.py <gif>` after any diagram render. `npm run diagrams` runs render and gate together.
+- `python3 diagrams/analyze.py <file>.webp` after rendering an article scene (`npm run diagrams` renders and gates together). `npm run diagrams:arch` renders project architecture figures and runs `diagrams/check_arch.py`.
 - Deploys happen only through GitHub Actions on push to `main`. There is no manual deploy; do not add one.
 - Leave changes in the working tree for the owner to review unless asked to commit. Recorded decisions in AGENTS.md show the owner reviews before merge.
 
@@ -25,15 +25,15 @@
 
 | Agent | Use for |
 |---|---|
-| `diagram-reviewer` | Independent critique of a rendered diagram GIF against the measured report from `diagrams/review.py` and the rubric in its file. Advisory only; it never edits. |
+| `diagram-reviewer` | Independent critique of a rendered diagram (architecture figure or metaphor scene) against the gate output from `diagrams/review.py` and the rubric in its file. Advisory only; it never edits. |
 | `profile-factuality-checker` | Verifying `data.ts`, the CV, and external profiles agree: dates, titles, company names, banned metrics, skills, certifications, TierraViva authorship framing. |
 | `profile-recruiter-reviewer` | Reviewing the public profiles against recruiter and ATS practice, with the portfolio contract's rule on numbers (only confirmed numbers, never the banned metrics). |
 
-Delegate when the task needs an independent pass (`Delegate to diagram-reviewer: review the rusha gif`). Load when the current session should adopt the role (`Load the profile-factuality-checker agent, then audit data.ts`).
+Delegate when the task needs an independent pass (`Delegate to diagram-reviewer: review rusha-services.svg`). Load when the current session should adopt the role (`Load the profile-factuality-checker agent, then audit data.ts`).
 
 ## Project skills in `.agents/skills/`
 
-- `diagram-pipeline` creates or changes a diagram end to end: composition, render, gate, measured review, reviewer pass, wiring into `data.ts` or an article, tests.
+- `diagram-pipeline` creates or changes a diagram end to end: it picks the kind (architecture figure for a project page, metaphor scene for an article), then spec or composition, render, gate, visual check, reviewer pass, wiring into `data.ts` or an article, tests.
 - `article-revision` runs the editorial pass on a draft in `docs/blog/drafts/` against `docs/article_contract.md` and `docs/writing.md` before it moves to `src/content/blog/`.
 
 ## Known drift to keep in view

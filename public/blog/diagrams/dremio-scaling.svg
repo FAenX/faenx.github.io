@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 970" width="880" height="970" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">How executors follow query load</title>
+<desc id="d-desc">A query from a client reaches the query coordinator, which classifies it and publishes the desired executor count per tier as gauges; the autoscaler reads those gauges and scales the two executor tiers, and the idle reset zeroes the gauges after 30 minutes.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="370" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">How executors follow query load</text>
+<path class="a-edge a-sync" data-from="client" data-to="coord" d="M 184 333.5 L 356 333.5" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-3" class="a-pill a-edge-label" x="208.5" y="320.5" width="123" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-3" x="270" y="338.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">runs a query</text>
+<path class="a-edge a-event" data-from="coord" data-to="metrics" d="M 516 333.5 L 688 333.5" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="523.5" y="320.5" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="602" y="338.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">publishes gauges</text>
+<path class="a-edge a-sync" data-from="metrics" data-to="scaler" d="M 768 398 L 768 479.5 L 436 479.5 L 436 561" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="532" y="466.5" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="602" y="484.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">desired counts</text>
+<path class="a-edge a-event" data-from="coord" data-to="scaler" d="M 436 417 L 436 445 L 328 445 L 328 614.5 L 356 614.5" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="271" y="516.75" width="114" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="328" y="534.79" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">active jobs</text>
+<path class="a-edge a-sync" data-from="scaler" data-to="small" d="M 516 614.5 L 688 614.5" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="566.5" y="601.5" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="602" y="619.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">scales</text>
+<path class="a-edge a-sync" data-from="scaler" data-to="large" d="M 436 668 L 436 704 L 768 704 L 768 740" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="566.5" y="691" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="602" y="709.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">scales</text>
+<path class="a-edge a-event" data-from="idle" data-to="coord" d="M 104 191 L 104 220.5 L 436 220.5 L 436 250" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="204.5" y="207.5" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="270" y="225.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">resets gauges</text>
+<rect id="n-idle" class="a-node" data-kind="service" x="24" y="84" width="160" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-idle" x="36" y="108.48" font-size="16" font-weight="700" fill="#16213a">Idle reset</text>
+<text class="a-text a-node-sub" data-on="n-idle" x="36" y="134.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">resets the</text>
+<text class="a-text a-node-sub" data-on="n-idle" x="36" y="153.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">gauges to zero</text>
+<text class="a-text a-node-sub" data-on="n-idle" x="36" y="172.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">after 30 minutes</text>
+<rect id="n-client" class="a-node" data-kind="external" x="24" y="289.5" width="160" height="88" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-client" x="36" y="313.98" font-size="16" font-weight="700" fill="#16213a">Query client</text>
+<text class="a-text a-node-sub" data-on="n-client" x="36" y="339.98" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">runs a query or</text>
+<text class="a-text a-node-sub" data-on="n-client" x="36" y="358.98" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">a dashboard</text>
+<rect id="n-coord" class="a-node" data-kind="service" x="356" y="250" width="160" height="167" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-coord" x="368" y="274.48" font-size="16" font-weight="700" fill="#16213a">Query</text>
+<text class="a-text a-node-title" data-on="n-coord" x="368" y="296.48" font-size="16" font-weight="700" fill="#16213a">coordinator</text>
+<text class="a-text a-node-sub" data-on="n-coord" x="368" y="322.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">classifies each</text>
+<text class="a-text a-node-sub" data-on="n-coord" x="368" y="341.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">query small or</text>
+<text class="a-text a-node-sub" data-on="n-coord" x="368" y="360.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">large by queue</text>
+<text class="a-text a-node-sub" data-on="n-coord" x="368" y="379.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">name, then by</text>
+<text class="a-text a-node-sub" data-on="n-coord" x="368" y="398.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">plan cost</text>
+<rect id="n-metrics" class="a-node" data-kind="service" x="688" y="269" width="160" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-metrics" x="700" y="293.48" font-size="16" font-weight="700" fill="#16213a">Metrics</text>
+<text class="a-text a-node-title" data-on="n-metrics" x="700" y="315.48" font-size="16" font-weight="700" fill="#16213a">endpoint</text>
+<text class="a-text a-node-sub" data-on="n-metrics" x="700" y="341.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">gauges published</text>
+<text class="a-text a-node-sub" data-on="n-metrics" x="700" y="360.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">in-process by</text>
+<text class="a-text a-node-sub" data-on="n-metrics" x="700" y="379.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the coordinator</text>
+<rect id="n-scaler" class="a-node" data-kind="service" x="356" y="561" width="160" height="107" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-scaler" x="368" y="585.48" font-size="16" font-weight="700" fill="#16213a">Autoscaler</text>
+<text class="a-text a-node-sub" data-on="n-scaler" x="368" y="611.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">event-driven;</text>
+<text class="a-text a-node-sub" data-on="n-scaler" x="368" y="630.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">reads the gauges</text>
+<text class="a-text a-node-sub" data-on="n-scaler" x="368" y="649.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">for each tier</text>
+<rect id="n-small" class="a-node" data-kind="infra" x="688" y="559.5" width="160" height="110" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-small" x="700" y="583.98" font-size="16" font-weight="700" fill="#16213a">Small</text>
+<text class="a-text a-node-title" data-on="n-small" x="700" y="605.98" font-size="16" font-weight="700" fill="#16213a">executors</text>
+<text class="a-text a-node-sub" data-on="n-small" x="700" y="631.98" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">scales to zero</text>
+<text class="a-text a-node-sub" data-on="n-small" x="700" y="650.98" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">when idle</text>
+<rect id="n-large" class="a-node" data-kind="infra" x="688" y="740" width="160" height="110" rx="10" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-large" x="700" y="764.48" font-size="16" font-weight="700" fill="#16213a">Large</text>
+<text class="a-text a-node-title" data-on="n-large" x="700" y="786.48" font-size="16" font-weight="700" fill="#16213a">executors</text>
+<text class="a-text a-node-sub" data-on="n-large" x="700" y="812.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">scales to zero</text>
+<text class="a-text a-node-sub" data-on="n-large" x="700" y="831.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">when idle</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="878" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="887.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="900" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="887.08" width="22" height="14" rx="4" fill="#f8d3c4" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="900" font-size="14" font-weight="400" fill="#16213a">shared infrastructure</text>
+<g class="a-legend"><rect x="490.52" y="887.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="522.52" y="900" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><path d="M 36 923.08 L 58 923.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="928" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 923.08 L 359.03999999999996 923.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="928" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+</svg>

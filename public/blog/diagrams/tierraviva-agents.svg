@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 986" width="880" height="986" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">How an agent request is approved and watched</title>
+<desc id="d-desc">An analyst sends a request to the model gateway, which routes it to the agent orchestrator and calls model providers outside the platform; the orchestrator assigns specialist agents after asking a human approver and checking permission with RBAC, records its actions to observability, and returns the specialists results.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="516" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">How an agent request is approved and watched</text>
+<rect id="b-platform" class="a-boundary" x="24" y="250" width="832" height="616" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.78" y="237" width="383" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="229.28" y="255.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">TierraViva platform on Amazon Web Services</text>
+<path class="a-edge a-sync" data-from="analyst" data-to="gateway" d="M 463 130 L 463 300" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="388.5" y="202" width="149" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="463" y="220.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">sends a request</text>
+<path class="a-edge a-sync" data-from="gateway" data-to="orchestrator" d="M 463 388 L 463 474" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="427.5" y="418" width="71" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="463" y="436.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">routes</text>
+<path class="a-edge a-sync" data-from="gateway" data-to="providers" d="M 538 344 L 566 344 L 566 180 L 753 180 L 753 152" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="594" y="167" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="659.5" y="185.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">calls a model</text>
+<path class="a-edge a-sync" data-from="orchestrator" data-to="approver" d="M 388 529 L 360 529 L 360 456 L 123 456 L 123 484" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="176" y="443" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="241.5" y="461.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">asks approval</text>
+<path class="a-edge a-sync" data-from="approver" data-to="orchestrator" d="M 198 529.5 L 388 529" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="249" y="516.25" width="88" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="293" y="534.29" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">approves</text>
+<path class="a-edge a-sync" data-from="orchestrator" data-to="specialists" d="M 538 529 L 678 529" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="568.5" y="516" width="79" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="608" y="534.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">assigns</text>
+<path class="a-edge a-sync" data-from="specialists" data-to="orchestrator" d="M 753 474 L 753 446 L 566 446 L 566 529 L 538 529" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="585" y="433" width="149" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="659.5" y="451.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">returns results</text>
+<path class="a-edge a-sync" data-from="orchestrator" data-to="rbac" d="M 463 584 L 463 612 L 650 612 L 650 800 L 678 800" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="567" y="693" width="166" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="650" y="711.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">checks permission</text>
+<path class="a-edge a-event" data-from="orchestrator" data-to="observability" d="M 463 584 L 463 746" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-30" class="a-pill a-edge-label" x="388.5" y="652" width="149" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-30" x="463" y="670.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">records actions</text>
+<rect id="n-analyst" class="a-node" data-kind="person" x="388" y="84" width="150" height="46" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-analyst" x="400" y="108.48" font-size="16" font-weight="700" fill="#16213a">Analyst</text>
+<rect id="n-providers" class="a-node" data-kind="external" x="678" y="84" width="150" height="68" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-providers" x="690" y="108.48" font-size="16" font-weight="700" fill="#16213a">Model</text>
+<text class="a-text a-node-title" data-on="n-providers" x="690" y="130.48" font-size="16" font-weight="700" fill="#16213a">providers</text>
+<rect id="n-gateway" class="a-node" data-kind="service" x="388" y="300" width="150" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-gateway" x="400" y="324.48" font-size="16" font-weight="700" fill="#16213a">Model gateway</text>
+<text class="a-text a-node-sub" data-on="n-gateway" x="400" y="350.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">compatible</text>
+<text class="a-text a-node-sub" data-on="n-gateway" x="400" y="369.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">interface</text>
+<rect id="n-approver" class="a-node" data-kind="person" x="48" y="484" width="150" height="91" rx="10" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-approver" x="60" y="508.48" font-size="16" font-weight="700" fill="#16213a">Human</text>
+<text class="a-text a-node-title" data-on="n-approver" x="60" y="530.48" font-size="16" font-weight="700" fill="#16213a">approver</text>
+<text class="a-text a-node-sub" data-on="n-approver" x="60" y="556.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">approval flows</text>
+<rect id="n-orchestrator" class="a-node" data-kind="service" x="388" y="474" width="150" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-orchestrator" x="400" y="498.48" font-size="16" font-weight="700" fill="#16213a">Agent</text>
+<text class="a-text a-node-title" data-on="n-orchestrator" x="400" y="520.48" font-size="16" font-weight="700" fill="#16213a">orchestrator</text>
+<text class="a-text a-node-sub" data-on="n-orchestrator" x="400" y="546.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">multi-agent</text>
+<text class="a-text a-node-sub" data-on="n-orchestrator" x="400" y="565.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">orchestration</text>
+<rect id="n-specialists" class="a-node" data-kind="service" x="678" y="474" width="150" height="110" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-specialists" x="690" y="498.48" font-size="16" font-weight="700" fill="#16213a">Specialist</text>
+<text class="a-text a-node-title" data-on="n-specialists" x="690" y="520.48" font-size="16" font-weight="700" fill="#16213a">agents</text>
+<text class="a-text a-node-sub" data-on="n-specialists" x="690" y="546.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">specialist</text>
+<text class="a-text a-node-sub" data-on="n-specialists" x="690" y="565.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">routing</text>
+<rect id="n-observability" class="a-node" data-kind="service" x="388" y="746" width="150" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-observability" x="400" y="770.48" font-size="16" font-weight="700" fill="#16213a">Observability</text>
+<rect id="n-rbac" class="a-node" data-kind="service" x="678" y="756" width="150" height="88" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-rbac" x="690" y="780.48" font-size="16" font-weight="700" fill="#16213a">RBAC</text>
+<text class="a-text a-node-sub" data-on="n-rbac" x="690" y="806.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">gates agent</text>
+<text class="a-text a-node-sub" data-on="n-rbac" x="690" y="825.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">operations</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="894" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="903.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="916" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="903.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="916" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="429.76" y="903.08" width="22" height="14" rx="4" fill="#ffffff" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="461.76" y="916" font-size="14" font-weight="400" fill="#16213a">person</text>
+<g class="a-legend"><rect x="539.84" y="905.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="571.84" y="916" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 939.08 L 58 939.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="944" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 939.08 L 359.03999999999996 939.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="944" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+</svg>

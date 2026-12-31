@@ -1,0 +1,42 @@
+{
+  "/blog/diagrams/dremio-cold-start.svg": {
+    "width": 880,
+    "height": 539
+  },
+  "/blog/diagrams/dremio-scaling.svg": {
+    "width": 880,
+    "height": 970
+  },
+  "/blog/diagrams/rusha-context.svg": {
+    "width": 880,
+    "height": 702
+  },
+  "/blog/diagrams/rusha-isolation.svg": {
+    "width": 880,
+    "height": 990
+  },
+  "/blog/diagrams/rusha-services.svg": {
+    "width": 880,
+    "height": 960
+  },
+  "/blog/diagrams/task-master-packet.svg": {
+    "width": 880,
+    "height": 471
+  },
+  "/blog/diagrams/task-master-tenant.svg": {
+    "width": 880,
+    "height": 718
+  },
+  "/blog/diagrams/tierraviva-agents.svg": {
+    "width": 880,
+    "height": 986
+  },
+  "/blog/diagrams/tierraviva-deployment.svg": {
+    "width": 880,
+    "height": 872
+  },
+  "/blog/diagrams/tierraviva-pipeline.svg": {
+    "width": 880,
+    "height": 1151
+  }
+}

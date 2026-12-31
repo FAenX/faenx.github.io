@@ -55,8 +55,8 @@ src/
   layouts/        Base.astro — HTML head, SEO meta, JSON-LD, inline consent scripts, GA
   pages/          Route pages: index, emmanuel-davidson, projects/[id], blog/, expertise/[slug], privacy, 404; plus the markdown, llms.txt and ai.txt endpoints
   styles/         Design tokens (variables.css), reset, fonts
-public/            Static assets (robots.txt, resume.pdf, manifest.json), blog/diagrams/*.gif (rendered by diagrams/)
-diagrams/         Remotion project that renders the diagram GIFs; gated by analyze.py, reviewed by review.py
+public/            Static assets (robots.txt, resume.pdf, manifest.json), blog/diagrams/*.svg and *.webp (rendered by diagrams/)
+diagrams/         Diagram toolchain: architecture figures as SVG (arch/, gated by check_arch.py) and article metaphor scenes as WebP (Remotion, gated by analyze.py)
 docs/              Contracts (portfolio, article), writing guide, design directive, blog backlog
 build/             Build output (gitignored)
 ```

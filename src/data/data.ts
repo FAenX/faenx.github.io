@@ -405,8 +405,17 @@ export interface Project {
   approach?: string;
   /** Case study: concrete outcomes. */
   projectOutcomes?: string[];
-  /** Path to an animated GIF diagram in /public/blog/diagrams/. */
-  diagramUrl?: string;
+  /** Metaphor scenes for the project's mechanisms, in reading order (see docs/portfolio_contract.md § Diagrams). */
+  diagrams?: ProjectDiagram[];
+}
+
+export interface ProjectDiagram {
+  /** Path to a rendered animation in /public/blog/diagrams/. */
+  url: string;
+  /** Section heading above the diagram; names the mechanism. */
+  heading: string;
+  /** What the scene shows, in plain words. Also the image alt text. */
+  caption: string;
 }
 
 /**
@@ -442,7 +451,15 @@ export const projects: Project[] = [
       "Multi-tenant isolation with namespace boundaries and per-project stateful workloads",
       "Task Master and the LLM gateway deployed as Rusha tenants, proving the platform hosts real products",
     ],
-    diagramUrl: "/blog/diagrams/rusha.gif",
+    diagrams: [
+      { url: "/blog/diagrams/rusha-context.svg", heading: "Context: who uses Rusha and what it talks to", caption:
+        "Rusha in its surroundings. A developer pushes code to a source repository, the repository signals Rusha on a push, Rusha hosts tenant workloads such as the LLM gateway and Task Master, and an operator tracks work packets in Task Master." },
+      { url: "/blog/diagrams/rusha-services.svg", heading: "Container: the eight services inside the platform", caption:
+        "Inside the platform a request from a developer or operator reaches the api, and a delivery then moves through build, the validating services gate, scan and verify, deploy, pod-monitor and billing, in the order the platform description gives." },
+      { url: "/blog/diagrams/rusha-isolation.svg", heading: "Deployment: two tenants on one cluster", caption:
+        "Two tenants share one Kubernetes cluster in separate namespaces: Task Master with its api, web and gateway services, and the LLM gateway. Ingress and TLS, a secrets sync and network policy sit in the cluster outside the namespaces, and the secrets sync reads a vault outside it." },
+    ],
+
   },
   {
     id: "tierraviva",
@@ -474,7 +491,15 @@ export const projects: Project[] = [
       "GBIF 3.7B-record occurrence analysis and Glottolog linguistic diversity mapping, running on the platform's data pipeline, published as public repos",
       "Agent systems running in production behind approval, RBAC, and observability layers",
     ],
-    diagramUrl: "/blog/diagrams/tierraviva.gif",
+    diagrams: [
+      { url: "/blog/diagrams/tierraviva-pipeline.svg", heading: "Container: from source data to served results", caption:
+        "Source data on policy, biodiversity, patents and research is ingested and mined, validated, processed and stored in the lakehouse, then transformed into domain models such as the Cali Fund allocation model or served through the query layer, the APIs and web UIs to an analyst." },
+      { url: "/blog/diagrams/tierraviva-deployment.svg", heading: "Deployment: where the platform runs and what guards it", caption:
+        "All infrastructure runs on AWS, delivered by GitOps: the ingest and mining pipelines, query serving with two executor tiers that scale to zero when idle, the APIs and web UIs, and agent workloads that RBAC gates, with secrets held in a vault." },
+      { url: "/blog/diagrams/tierraviva-agents.svg", heading: "Container: how an agent request is approved and watched", caption:
+        "An analyst's request goes through the model gateway, which calls model providers outside the platform and routes the request to the agent orchestrator. The orchestrator asks a human approver and checks RBAC before assigning specialist agents, and records its actions to observability." },
+    ],
+
   },
   {
     id: "dremio-oss-fork",
@@ -503,7 +528,13 @@ export const projects: Project[] = [
       "Fail-fast for large queries on small executors instead of silent OOM",
       "30-minute idle reset with 90-minute wall-clock backstop for stuck gauges",
     ],
-    diagramUrl: "/blog/diagrams/why-we-deleted-our-metrics-exporter.gif",
+    diagrams: [
+      { url: "/blog/diagrams/dremio-scaling.svg", heading: "Container: how executors follow query load", caption:
+        "The coordinator classifies each query as small or large, by queue name and then by plan cost, and publishes the desired executor count as gauges. An event-driven autoscaler reads the gauges and scales each executor tier, which returns to zero when idle. An idle reset zeroes the gauges after 30 minutes." },
+      { url: "/blog/diagrams/dremio-cold-start.svg", heading: "Sequence: a query arrives with no executor running", caption:
+        "The steps from a query arriving at zero executors to the tier scaling back to zero: classification, the published gauge, the autoscaler reading it, executors starting, the cold-start guard holding the countdown, the plan running, and the reset after 30 idle minutes." },
+    ],
+
   },
   {
     id: "task-master",
@@ -530,6 +561,13 @@ export const projects: Project[] = [
       "Phased delivery with evidence: decisions, specs, and commits recorded per packet",
       "Protocol published as open-source, usable independently of the tracker",
     ],
+    diagrams: [
+      { url: "/blog/diagrams/task-master-tenant.svg", heading: "Container: Task Master as a tenant on Rusha", caption:
+        "Task Master runs on Rusha as a tenant with three services: the web interface an operator uses, the gateway that routes, and the API that reads and writes work packets together with their decision records, spec files and commit references." },
+      { url: "/blog/diagrams/task-master-packet.svg", heading: "Sequence: the life of a work packet", caption:
+        "A work packet moves through four phases: spec, implementation, verification and handoff. Evidence is attached along the way: decision records, spec files and commit references." },
+    ],
+
   },
 ];
 

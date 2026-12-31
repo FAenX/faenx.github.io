@@ -41,7 +41,7 @@ Each article includes one diagram that carries information the prose does not (a
 2. Draft the full article in `docs/blog/drafts/YYYY-MM-DD-slug.md`.
 3. Build the diagram with the `diagram-pipeline` skill: a composition in `diagrams/src/`, rendered with `npm run diagrams -- <id>` to `public/blog/diagrams/<slug>.gif`.
 4. Run the `article-revision` skill (the structure in `docs/article_contract.md`, the nine-point checklist from `docs/writing.md`).
-5. Publish the canonical version as `src/content/blog/<slug>.md`, with the diagram linked as `![alt](/blog/diagrams/<slug>.gif)`.
+5. Publish the canonical version as `src/content/blog/<slug>.md`, with the diagram linked as `![alt](/blog/diagrams/<slug>.webp)`.
 6. Produce the LinkedIn and Medium versions from the canonical file (same claims; the canonical URL is carried in cross-posts), then move the draft to `docs/blog/published/`.
 
 ## Topic backlog

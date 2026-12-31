@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 990" width="880" height="990" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">How tenants stay separated on one cluster</title>
+<desc id="d-desc">Two tenants share one Kubernetes cluster in separate namespaces: Task Master with its api, web and gateway services, and the LLM gateway. Ingress and TLS, a secrets sync and network policy sit in the cluster outside the namespaces. The secrets sync reads a vault outside the cluster and delivers secrets to both tenants, and the Rusha platform deploys and monitors Task Master through its gateway.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="482" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">How tenants stay separated on one cluster</text>
+<rect id="b-cluster" class="a-boundary" x="24" y="326" width="832" height="382" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-3" class="a-pill a-boundary-label" x="37.62" y="313" width="175" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-3" x="125.12" y="331.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Kubernetes cluster</text>
+<rect id="b-tm-ns" class="a-boundary" x="228" y="358" width="578" height="196" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-6" class="a-pill a-boundary-label" x="241.64" y="345" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-6" x="342.14" y="363.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">Task Master namespace</text>
+<rect id="b-llm-ns" class="a-boundary" x="46" y="592" width="176" height="94" rx="14" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="p-9" class="a-pill a-boundary-label" x="59.64" y="579" width="201" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-boundary-label-text" data-on="p-9" x="160.14" y="597.04" font-size="14" font-weight="700" fill="#16213a" text-anchor="middle">LLM gateway namespace</text>
+<path class="a-edge a-sync" data-from="sync" data-to="vault" d="M 554 664 L 554 824" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="488.5" y="731" width="131" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="554" y="749.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">reads secrets</text>
+<path class="a-edge a-event" data-from="sync" data-to="tm-gw" d="M 554 618 L 554 436" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="475.5" y="514" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="554" y="532.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers secrets</text>
+<path class="a-edge a-sync" data-from="ingress" data-to="tm-gw" d="M 214 413 L 484 413" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="279" y="400" width="140" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="349" y="418.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">routes traffic</text>
+<path class="a-edge a-dep" data-from="policy" data-to="tm-api" d="M 734 618 L 734 436" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="651" y="514" width="166" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="734" y="532.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">restricts traffic</text>
+<path class="a-edge a-dep" data-from="platform" data-to="tm-gw" d="M 554 130 L 554 390" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/>
+<rect id="p-24" class="a-pill a-edge-label" x="458" y="247" width="192" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-24" x="554" y="265.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">deploys and monitors</text>
+<path class="a-edge a-event" data-from="sync" data-to="llm" d="M 474 641 L 198 641" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/>
+<rect id="p-27" class="a-pill a-edge-label" x="257.5" y="628" width="157" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-27" x="336" y="646.04" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">delivers secrets</text>
+<rect id="n-vault" class="a-node" data-kind="external" x="474" y="824" width="160" height="46" rx="10" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-vault" x="486" y="848.48" font-size="16" font-weight="700" fill="#16213a">Secrets vault</text>
+<rect id="n-platform" class="a-node" data-kind="service" x="464" y="84" width="180" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-platform" x="476" y="108.48" font-size="16" font-weight="700" fill="#16213a">Rusha platform</text>
+<rect id="n-tm-gw" class="a-node" data-kind="tenant" x="484" y="390" width="140" height="46" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tm-gw" x="496" y="414.48" font-size="16" font-weight="700" fill="#16213a">gateway</text>
+<rect id="n-tm-api" class="a-node" data-kind="tenant" x="664" y="390" width="140" height="46" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tm-api" x="676" y="414.48" font-size="16" font-weight="700" fill="#16213a">api</text>
+<rect id="n-tm-web" class="a-node" data-kind="tenant" x="286" y="460" width="140" height="46" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-tm-web" x="298" y="484.48" font-size="16" font-weight="700" fill="#16213a">web</text>
+<rect id="n-llm" class="a-node" data-kind="tenant" x="68" y="618" width="130" height="46" rx="10" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-llm" x="80" y="642.48" font-size="16" font-weight="700" fill="#16213a">LLM gateway</text>
+<rect id="n-sync" class="a-node" data-kind="service" x="474" y="618" width="160" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-sync" x="486" y="642.48" font-size="16" font-weight="700" fill="#16213a">Secrets sync</text>
+<rect id="n-ingress" class="a-node" data-kind="service" x="46" y="390" width="168" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-ingress" x="58" y="414.48" font-size="16" font-weight="700" fill="#16213a">Ingress and TLS</text>
+<rect id="n-policy" class="a-node" data-kind="service" x="654" y="618" width="160" height="46" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-policy" x="666" y="642.48" font-size="16" font-weight="700" fill="#16213a">Network policy</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="898" width="848" height="68" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="907.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="920" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><rect x="250.24" y="907.08" width="22" height="14" rx="4" fill="#ddf3e6" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="920" font-size="14" font-weight="400" fill="#16213a">tenant workload</text>
+<g class="a-legend"><rect x="438.44" y="907.08" width="22" height="14" rx="4" fill="#fde9e2" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="470.44" y="920" font-size="14" font-weight="400" fill="#16213a">outside system</text>
+<g class="a-legend"><rect x="617.96" y="909.08" width="22" height="12" rx="4" fill="none" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="8 6"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="649.96" y="920" font-size="14" font-weight="400" fill="#16213a">boundary</text>
+<g class="a-legend"><path d="M 36 943.08 L 58 943.08" fill="none" stroke="#9a7b34" stroke-width="2" marker-end="url(#arrow-sync)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="948" font-size="14" font-weight="400" fill="#16213a">request, waits for its reply</text>
+<g class="a-legend"><path d="M 337.03999999999996 943.08 L 359.03999999999996 943.08" fill="none" stroke="#4e7a66" stroke-width="2" marker-end="url(#arrow-event)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="369.04" y="948" font-size="14" font-weight="400" fill="#16213a">asynchronous event</text>
+<g class="a-legend"><path d="M 551.28 943.08 L 573.28 943.08" fill="none" stroke="#6b7686" stroke-width="2" marker-end="url(#arrow-dep)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="583.28" y="948" font-size="14" font-weight="400" fill="#16213a">depends on or is hosted by</text>
+</svg>

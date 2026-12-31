@@ -111,8 +111,8 @@ ${project.liveUrl ? '- Live: ' + project.liveUrl : ''}
   if (project.problem) md += `\n## Problem\n\n${project.problem}\n`;
   if (project.role) md += `\n## Role\n\n${project.role}\n`;
   if (project.approach) md += `\n## Approach\n\n${project.approach}\n`;
-  if (project.diagramUrl) {
-    md += `\n## Architecture\n\n![${project.title} architecture](${SITE}${project.diagramUrl})\n`;
+  for (const diagram of project.diagrams ?? []) {
+    md += `\n## ${diagram.heading}\n\n![${diagram.caption}](${SITE}${diagram.url})\n`;
   }
   if (project.projectOutcomes) {
     md += `\n## Outcomes\n\n${project.projectOutcomes.map(o => '- ' + o).join('\n')}\n`;

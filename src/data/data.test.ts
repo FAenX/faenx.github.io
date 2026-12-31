@@ -216,8 +216,13 @@ describe("portfolio data", () => {
           expect(outcome, `project ${project.id} outcome`).not.toMatch(bannedRe);
         }
       }
-      if (project.diagramUrl) {
-        expect(project.diagramUrl, `project ${project.id} diagramUrl`).not.toMatch(bannedRe);
+      for (const diagram of project.diagrams ?? []) {
+        expect(`${diagram.heading} ${diagram.caption}`, `project ${project.id} diagram text`).not.toMatch(bannedRe);
+        if (diagram.url.endsWith(".svg")) {
+          const svg = fs.readFileSync(path.join(process.cwd(), "public", diagram.url), "utf8");
+          const words = [...svg.matchAll(/>([^<>]+)<\//g)].map((m) => m[1]).join(" ");
+          expect(words, `${diagram.url} names no tools`).not.toMatch(bannedRe);
+        }
       }
       for (const cap of project.capabilities) {
         expect(cap, `project ${project.id} capability "${cap}"`).not.toMatch(bannedRe);
@@ -235,17 +240,36 @@ describe("portfolio data", () => {
     }
   });
 
-  it("every project diagramUrl points at a rendered GIF in public/blog/diagrams", () => {
-    const diagramProjects = projects.flatMap((p) => (p.diagramUrl ? [{ id: p.id, url: p.diagramUrl }] : []));
-    expect(diagramProjects.length).toBeGreaterThanOrEqual(2);
-    for (const { id, url } of diagramProjects) {
-      expect(url, `project ${id} diagramUrl format`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.gif$/);
-      const file = path.join(process.cwd(), "public", url);
-      expect(fs.existsSync(file), `project ${id} diagram file exists: ${url}`).toBe(true);
+  it("every project has one to three diagrams that point at rendered files in public/blog/diagrams", () => {
+    for (const project of projects) {
+      const diagrams = project.diagrams ?? [];
+      expect(diagrams.length, `project ${project.id} has diagrams`).toBeGreaterThanOrEqual(1);
+      expect(diagrams.length, `project ${project.id} diagram count`).toBeLessThanOrEqual(3);
+      for (const diagram of diagrams) {
+        expect(diagram.url, `project ${project.id} diagram url format`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.(svg|webp)$/);
+        expect(fs.existsSync(path.join(process.cwd(), "public", diagram.url)), `project ${project.id} diagram file exists: ${diagram.url}`).toBe(true);
+        expect(diagram.heading.length, `project ${project.id} diagram heading`).toBeGreaterThan(2);
+        expect(diagram.caption.length, `project ${project.id} diagram caption`).toBeGreaterThan(40);
+      }
     }
   });
 
-  it("article markdown diagram references point at rendered GIFs", () => {
+  it("every architecture diagram carries no banned text and states its own title and description", () => {
+    const banned = /\b(78%|25\+ services|3 environments|P95|60[–-]80%|2\/week|8\/day|25 minutes)\b/i;
+    for (const project of projects) {
+      for (const diagram of project.diagrams ?? []) {
+        if (!diagram.url.endsWith(".svg")) continue;
+        const svg = fs.readFileSync(path.join(process.cwd(), "public", diagram.url), "utf8");
+        const words = [...svg.matchAll(/>([^<>]+)<\//g)].map((m) => m[1]).join(" ");
+        expect(words, `${diagram.url} banned metrics`).not.toMatch(banned);
+        expect(svg, `${diagram.url} has a title`).toMatch(/<title[^>]*>[^<]{4,}<\/title>/);
+        expect(svg, `${diagram.url} has a description`).toMatch(/<desc[^>]*>[^<]{40,}<\/desc>/);
+        expect(svg, `${diagram.url} loads nothing external`).not.toMatch(/<(script|image|foreignObject|a)\b|href=/);
+      }
+    }
+  });
+
+  it("article markdown diagram references point at rendered animations", () => {
     const blogDir = path.join(process.cwd(), "src/content/blog");
     const articles = fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"));
     const refs: string[] = [];
@@ -257,7 +281,7 @@ describe("portfolio data", () => {
     }
     expect(refs.length).toBeGreaterThanOrEqual(3);
     for (const ref of refs) {
-      expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.gif$/);
+      expect(ref, `article diagram ref format: ${ref}`).toMatch(/^\/blog\/diagrams\/[a-z0-9-]+\.webp$/);
       expect(fs.existsSync(path.join(process.cwd(), "public", ref)), `article diagram exists: ${ref}`).toBe(true);
     }
   });

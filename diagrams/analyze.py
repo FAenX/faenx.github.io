@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verification harness for the diagram GIFs.
+"""Verification harness for the diagram animations (animated WebP).
 
 The render pipeline has no eyes: this script is the eye. Every visual
 quality of the design system (diagrams/src/theme.tsx) is asserted against
@@ -28,12 +28,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'blog' / 'diagrams'
 
-GIFS = [
-    'rusha.gif',
-    'tierraviva.gif',
-    'why-we-deleted-our-metrics-exporter.gif',
-    'your-engineering-records-are-a-production-system.gif',
-    'your-golden-path-is-only-as-good-as-its-exceptions.gif',
+FILES = [
+    'why-we-deleted-our-metrics-exporter.webp',
+    'your-engineering-records-are-a-production-system.webp',
+    'your-golden-path-is-only-as-good-as-its-exceptions.webp',
 ]
 
 # Intended palette (diagrams/src/theme.tsx). Top opaque colors must land
@@ -129,7 +127,7 @@ def analyze(path):
 
 
 def main():
-    args = sys.argv[1:] or GIFS
+    args = sys.argv[1:] or FILES
     results = []
     for name in args:
         p = OUT / name
@@ -139,7 +137,7 @@ def main():
             continue
         results.append(analyze(p))
     if not all(results):
-        print(f"\n{sum(not r for r in results)} of {len(results)} GIFs FAILED analysis")
+        print(f"\n{sum(not r for r in results)} of {len(results)} files FAILED analysis")
         sys.exit(1)
     print("\nAll GIFs passed analysis.")
 

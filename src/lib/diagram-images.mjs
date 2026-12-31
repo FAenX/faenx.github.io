@@ -3,7 +3,7 @@
  * dimensions and lazy loading.
  *
  * Article diagrams are referenced as plain markdown image links
- * (`![alt](/blog/diagrams/<slug>.gif)`), which Astro renders as bare <img>
+ * (`![alt](/blog/diagrams/<slug>.svg)` or `.webp`), which Astro renders as bare <img>
  * tags. A browser cannot reserve space for an image without dimensions, so
  * the diagram shifts the text below it when it loads (layout shift, the CLS
  * metric in docs/web_standards_research.md). This plugin adds the size and
@@ -16,16 +16,17 @@
  * the attributes themselves.
  */
 
-/** URL prefix of the rendered diagram GIFs under public/. */
-const DIAGRAM_PREFIX = '/blog/diagrams/';
+import recordedSizes from './diagram-sizes.json';
 
-/**
- * Rendered size of every diagram composition. Must match CANVAS in
- * diagrams/src/theme.tsx (880x540); that file is excluded from the site's
- * tsconfig, so the value is repeated here rather than imported.
- */
-export const DIAGRAM_WIDTH = 880;
-export const DIAGRAM_HEIGHT = 540;
+/** The width and height attributes for a diagram URL, so the page reserves its box before it loads. */
+export function diagramSize(url) {
+  if (typeof url === 'string' && url.endsWith('.svg')) {
+    const size = recordedSizes[url];
+    if (!size) throw new Error(`no recorded size for ${url}; run node diagrams/arch/render.mts`);
+    return size;
+  }
+  return SCENE_SIZE;
+}
 
 /** @type {import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins'][number]} */
 export const satteriDiagramImages = {
@@ -35,8 +36,9 @@ export const satteriDiagramImages = {
     visit(node, ctx) {
       const src = node.properties?.src;
       if (typeof src !== 'string' || !src.startsWith(DIAGRAM_PREFIX)) return;
-      ctx.setProperty(node, 'width', DIAGRAM_WIDTH);
-      ctx.setProperty(node, 'height', DIAGRAM_HEIGHT);
+      const size = diagramSize(src);
+      ctx.setProperty(node, 'width', size.width);
+      ctx.setProperty(node, 'height', size.height);
       ctx.setProperty(node, 'loading', 'lazy');
       ctx.setProperty(node, 'decoding', 'async');
     },

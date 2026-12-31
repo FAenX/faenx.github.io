@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-diagram" viewBox="0 0 880 539" width="880" height="539" role="img" aria-labelledby="d-title d-desc" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="d-title">Query arrives, no executor running</title>
+<desc id="d-desc">Eight steps from a query arriving with every executor tier at zero to the gauges and the tier returning to zero after 30 idle minutes.</desc>
+<defs><marker id="arrow-sync" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-event" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#4e7a66" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-dep" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#6b7686" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="arrow-flow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M 1 1 L 11 6 L 1 11" fill="#9a7b34" stroke="#9a7b34" stroke-width="1.6" stroke-linejoin="round"/></marker></defs>
+<rect id="title" class="a-pill title-pill" x="24" y="24" width="404" height="32" rx="8" fill="#ffffff"/>
+<text class="a-text a-title" data-on="title" x="36" y="48.96" font-size="18" font-weight="700" fill="#16213a">Query arrives, no executor running</text>
+<path class="a-edge a-flow" data-from="s1" data-to="s2" d="M 174 148.5 L 251 148.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-3" class="a-pill a-edge-label" x="186" y="135.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-3" x="212.5" y="153.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s2" data-to="s3" d="M 401 148.5 L 478 148.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-6" class="a-pill a-edge-label" x="413" y="135.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-6" x="439.5" y="153.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s3" data-to="s4" d="M 628 148.5 L 705 148.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-9" class="a-pill a-edge-label" x="640" y="135.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-9" x="666.5" y="153.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s4" data-to="s5" d="M 780 213 L 780 265.5 L 99 265.5 L 99 318" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-12" class="a-pill a-edge-label" x="413" y="252.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-12" x="439.5" y="270.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s5" data-to="s6" d="M 174 382.5 L 251 382.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-15" class="a-pill a-edge-label" x="186" y="369.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-15" x="212.5" y="387.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s6" data-to="s7" d="M 401 382.5 L 478 382.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-18" class="a-pill a-edge-label" x="413" y="369.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-18" x="439.5" y="387.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<path class="a-edge a-flow" data-from="s7" data-to="s8" d="M 628 382.5 L 705 382.5" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/>
+<rect id="p-21" class="a-pill a-edge-label" x="640" y="369.5" width="53" height="26" rx="13" fill="#ffffff"/>
+<text class="a-text a-edge-label-text" data-on="p-21" x="666.5" y="387.54" font-size="14" font-weight="400" fill="#16213a" text-anchor="middle">then</text>
+<rect id="n-s1" class="a-node" data-kind="service" x="24" y="84" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s1" x="36" y="108.48" font-size="16" font-weight="700" fill="#16213a">1. Query</text>
+<text class="a-text a-node-title" data-on="n-s1" x="36" y="130.48" font-size="16" font-weight="700" fill="#16213a">arrives</text>
+<text class="a-text a-node-sub" data-on="n-s1" x="36" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">no executor is</text>
+<text class="a-text a-node-sub" data-on="n-s1" x="36" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">running; both</text>
+<text class="a-text a-node-sub" data-on="n-s1" x="36" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tiers at zero</text>
+<rect id="n-s2" class="a-node" data-kind="service" x="251" y="84" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s2" x="263" y="108.48" font-size="16" font-weight="700" fill="#16213a">2. Query</text>
+<text class="a-text a-node-title" data-on="n-s2" x="263" y="130.48" font-size="16" font-weight="700" fill="#16213a">classified</text>
+<text class="a-text a-node-sub" data-on="n-s2" x="263" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">small or large,</text>
+<text class="a-text a-node-sub" data-on="n-s2" x="263" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">by queue name</text>
+<text class="a-text a-node-sub" data-on="n-s2" x="263" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">then plan cost</text>
+<rect id="n-s3" class="a-node" data-kind="service" x="478" y="84" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s3" x="490" y="108.48" font-size="16" font-weight="700" fill="#16213a">3. Gauge</text>
+<text class="a-text a-node-title" data-on="n-s3" x="490" y="130.48" font-size="16" font-weight="700" fill="#16213a">published</text>
+<text class="a-text a-node-sub" data-on="n-s3" x="490" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the desired</text>
+<text class="a-text a-node-sub" data-on="n-s3" x="490" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">executor count</text>
+<text class="a-text a-node-sub" data-on="n-s3" x="490" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">for that tier</text>
+<rect id="n-s4" class="a-node" data-kind="service" x="705" y="84" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s4" x="717" y="108.48" font-size="16" font-weight="700" fill="#16213a">4. Autoscaler</text>
+<text class="a-text a-node-title" data-on="n-s4" x="717" y="130.48" font-size="16" font-weight="700" fill="#16213a">reads</text>
+<text class="a-text a-node-sub" data-on="n-s4" x="717" y="156.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the gauge for</text>
+<text class="a-text a-node-sub" data-on="n-s4" x="717" y="175.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">that tier,</text>
+<text class="a-text a-node-sub" data-on="n-s4" x="717" y="194.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">event-driven</text>
+<rect id="n-s5" class="a-node" data-kind="service" x="24" y="318" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s5" x="36" y="342.48" font-size="16" font-weight="700" fill="#16213a">5. Executors</text>
+<text class="a-text a-node-title" data-on="n-s5" x="36" y="364.48" font-size="16" font-weight="700" fill="#16213a">start</text>
+<text class="a-text a-node-sub" data-on="n-s5" x="36" y="390.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">the tier&apos;s</text>
+<text class="a-text a-node-sub" data-on="n-s5" x="36" y="409.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">executor set,</text>
+<text class="a-text a-node-sub" data-on="n-s5" x="36" y="428.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">from zero</text>
+<rect id="n-s6" class="a-node" data-kind="service" x="251" y="318" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s6" x="263" y="342.48" font-size="16" font-weight="700" fill="#16213a">6. Cold-start</text>
+<text class="a-text a-node-title" data-on="n-s6" x="263" y="364.48" font-size="16" font-weight="700" fill="#16213a">guard</text>
+<text class="a-text a-node-sub" data-on="n-s6" x="263" y="390.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">suppresses the</text>
+<text class="a-text a-node-sub" data-on="n-s6" x="263" y="409.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">countdown while</text>
+<text class="a-text a-node-sub" data-on="n-s6" x="263" y="428.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">they start</text>
+<rect id="n-s7" class="a-node" data-kind="service" x="478" y="318" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s7" x="490" y="342.48" font-size="16" font-weight="700" fill="#16213a">7. Query plan</text>
+<text class="a-text a-node-title" data-on="n-s7" x="490" y="364.48" font-size="16" font-weight="700" fill="#16213a">runs</text>
+<text class="a-text a-node-sub" data-on="n-s7" x="490" y="390.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">on the</text>
+<text class="a-text a-node-sub" data-on="n-s7" x="490" y="409.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">executors of</text>
+<text class="a-text a-node-sub" data-on="n-s7" x="490" y="428.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">that tier</text>
+<rect id="n-s8" class="a-node" data-kind="service" x="705" y="318" width="150" height="129" rx="10" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/>
+<text class="a-text a-node-title" data-on="n-s8" x="717" y="342.48" font-size="16" font-weight="700" fill="#16213a">8. Reset to</text>
+<text class="a-text a-node-title" data-on="n-s8" x="717" y="364.48" font-size="16" font-weight="700" fill="#16213a">zero</text>
+<text class="a-text a-node-sub" data-on="n-s8" x="717" y="390.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">tier and gauges</text>
+<text class="a-text a-node-sub" data-on="n-s8" x="717" y="409.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">at zero after</text>
+<text class="a-text a-node-sub" data-on="n-s8" x="717" y="428.48" font-size="14" font-weight="400" fill="rgba(22,33,58,0.70)">30 idle minutes</text>
+<rect id="legend" class="a-pill legend-panel" x="16" y="475" width="848" height="40" rx="10" fill="#ffffff"/>
+<g class="a-legend"><rect x="36" y="484.08" width="22" height="14" rx="4" fill="#dce6fa" stroke="#6b7686" stroke-width="1.25"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="68" y="497" font-size="14" font-weight="400" fill="#16213a">platform component</text>
+<g class="a-legend"><path d="M 250.24 492.08 L 272.24 492.08" fill="none" stroke="#9a7b34" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-flow)"/></g>
+<text class="a-text a-legend-text" data-on="legend" x="282.24" y="497" font-size="14" font-weight="400" fill="#16213a">step or data flow, in order</text>
+</svg>

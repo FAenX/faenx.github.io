@@ -1,0 +1,27 @@
+{
+  "ink": "#16213a",
+  "inkMuted": "rgba(22,33,58,0.70)",
+  "pill": "#ffffff",
+  "surfaces": {
+    "service": "#dce6fa",
+    "tenant": "#ddf3e6",
+    "infra": "#f8d3c4",
+    "external": "#fde9e2",
+    "person": "#ffffff",
+    "store": "#c5d6f0"
+  },
+  "border": "#6b7686",
+  "lines": {
+    "boundary": "#6b7686",
+    "dep": "#6b7686",
+    "event": "#4e7a66",
+    "flow": "#9a7b34",
+    "sync": "#9a7b34"
+  },
+  "backgrounds": [
+    "#0f1412",
+    "#161d1a",
+    "#f6f4ef",
+    "#ffffff"
+  ]
+}
