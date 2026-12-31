@@ -13,6 +13,8 @@ npm run check    # astro check (TypeScript + Astro type checking)
 npm run test     # vitest unit tests
 npm run preview  # preview the built site
 npm run diagrams # render diagram GIFs (Remotion); `npm run diagrams -- <id>` renders one
+npm run check:build # after a build: rendered-HTML rules (image dimensions and alt text, unique titles, meta descriptions)
+npm run lhci      # after a build: Lighthouse CI against three pages with the budgets in lighthouserc.json (needs Chrome)
 ```
 
 ### Diagram pipeline
@@ -44,47 +46,80 @@ produced by the Remotion project in `diagrams/`:
   after every render; a failing GIF does not ship.
 - `diagrams/review.py` — the measured design review (composition, WCAG
   contrast ratios from observed adjacencies, motion curve, loop seam),
-  consumed by the diagram-reviewer agent in `.factory/droids/` before a
+  consumed by the diagram-reviewer agent in `.agents/agents/` before a
   diagram ships.
 - Project diagrams are referenced by `diagramUrl` in `data.ts` (path into
   `/public/blog/diagrams/`); article diagrams by markdown image links in
   `src/content/blog/*.md`. Tests guard that both resolve to real files.
 - `diagrams/` is excluded from the site tsconfig; it has its own toolchain.
 
+### Agent setup (goose and compatible tools)
+
+goose loads this file and `.goosehints` at session start, then the nested
+`.goosehints` files in `cv/`, `diagrams/`, `src/data/`, and `docs/blog/` as
+it works in those directories. Project agents and skills live in `.agents/`
+(tracked):
+
+- `.agents/agents/diagram-reviewer.md`, `profile-factuality-checker.md`,
+  `profile-recruiter-reviewer.md` — reviewer roles. Delegate to one for an
+  independent pass, or load one to adopt the role in the current session.
+- `.agents/skills/diagram-pipeline/` — create or change a diagram end to
+  end, from composition to the reviewer pass and the tests.
+- `.agents/skills/article-revision/` — the editorial pass on a draft in
+  `docs/blog/drafts/` before it moves to `src/content/blog/`.
+
+The Factory copies of the reviewer roles in `.factory/droids/` are
+gitignored. Keep a rubric in step across both locations, or drop the
+Factory copy.
+
 
 ### Project layout
 
 ```
 src/
+  lib/
+    diagram-images.mjs  # Markdown build plugin: dimensions and lazy loading on diagram images
   data/
     data.ts          # content source of truth: identity, experience, projects, domains, publications, certifications
     searchPages.ts   # person page content, expertise pages, static route list
     markdownGen.ts   # generates .md copies, llms.txt, llms-full.txt from the same data
+    data.test.ts     # vitest guards for the rules below; a new rule goes here, not in a reminder
+  content/
+    blog/*.md      # published articles; the canonical version of each
   layouts/
-    Base.astro       # HTML head, SEO meta, JSON-LD, theme script, GA, markdown alternate links
+    Base.astro       # HTML head, SEO meta, JSON-LD, inline theme and consent scripts, GA, markdown alternate links
   components/
-    SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy
+    SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy, scroll-to-top
+    CookieConsent.astro  # consent banner with an inline script; sets the GA consent state
     HomeSections.astro  # homepage sections (hero, projects, about, domains, proof points, publications, contact)
   pages/
     index.astro              # home page
     emmanuel-davidson/index.astro  # about / person page
     projects/[id].astro      # project detail pages
+    blog/index.astro, blog/[slug].astro   # article index and article pages
+    expertise/[slug].astro  # one landing page per domain (slugs from searchPages.ts)
+    privacy.astro            # privacy and cookie policy
     404.astro                # not found
-    index.md.ts              # home page markdown copy endpoint
-    emmanuel-davidson.md.ts  # person page markdown copy endpoint
-    projects/[id].md.ts      # project page markdown copy endpoints
+    index.md.ts, emmanuel-davidson.md.ts, projects/[id].md.ts, blog.md.ts, blog/[slug].md.ts  # markdown copy endpoints
     llms.txt.ts              # llms.txt (llmstxt.org format)
     llms-full.txt.ts         # all pages in one file
     ai.txt.ts                # AI crawler policy
   styles/
     variables.css   # design tokens (earth/ochre palette, light/dark themes)
     reset.css       # CSS reset
-    fonts.css       # ChivoMono font-face declarations
+    fonts.css       # font-face declarations
 public/
   robots.txt, manifest.json, resume.pdf, logo.svg, logo.png, favicon.ico, BingSiteAuth.xml
+  blog/diagrams/*.gif  # rendered diagram GIFs (see Diagram pipeline), referenced from data.ts and articles
 docs/
-  writing.md                         # writing guide: how to write without the AI sound
+  portfolio_contract.md            # portfolio content contract (proof points, first screen, diagrams standard)
+  article_contract.md              # article contract (kernel, structure, revision pass)
+  blog/README.md                   # article backlog and process index; blog/drafts/ and blog/published/
+  writing.md                      # writing guide: how to write without the AI sound
   anti_ai_website_design_directive.md # design directive for the site
+  web_standards_research.md        # UI maintenance and SEO standards, with sources and a site audit
+scripts/
+  check-build.mjs   # post-build guard on the rendered HTML (npm run check:build)
 build/                               # build output (gitignored)
 ```
 
@@ -105,7 +140,7 @@ All content lives in `src/data/data.ts`. The page components, the markdown copie
 - The following metrics were removed because they are unconfirmed: "78% self-service adoption within 6 months", "25+ services", "3 environments in 6 months", "P95 latency target". Do not add them back without explicit confirmation.
 - The following metrics were also removed on 2026-12-13 after the owner could not confirm them: "60–80% networking cost reduction", "deployment frequency 2/week → 8/day", "lead time 2 days → 25 minutes". They were AI-fabricated quantifications of real scale-to-zero work. Proof points (`proofPoints` in `data.ts`) are generalizations grounded in real work per `docs/portfolio_contract.md`; numbers appear only where honest and confirmed, and a unit test guards against these strings returning.
 - Never read, print, or expose `cv/job_site_credentials.md`. It contains sensitive data.
-- The site ships zero JavaScript. All interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by a single inline script in SiteNav.astro. Do not add client-side frameworks.
+- The site ships no JavaScript application code. Interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by an inline script in SiteNav.astro; the consent banner has its own inline script in CookieConsent.astro. The only external script is Google Analytics (gtag.js in Base.astro), which loads under the consent state. Do not add client-side frameworks, script bundles, or further external scripts.
 - CSS Modules are used for component styles. The existing `.module.css` files are reused unchanged by the Astro components. Do not rewrite them unless a style is actually broken.
 - Describe skills, not tools. Tool names appear only in the CV Technologies line and the LinkedIn skills list. Kubernetes and AWS may appear as platform context. Publication titles and certification names are proper names, not tool claims.
 
@@ -171,4 +206,4 @@ The Rusha platform engineering work is documented in work packets under the cont
 
 ## Deployment
 
-The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. The build output is `build/`. Deploys happen only through the GitHub Actions workflow; there is no manual deploy script.
+The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. The build output is `build/`. The workflow runs `npm run test`, `npm run check`, `npm run build`, `npm run check:build`, and Lighthouse CI (`lighthouserc.json`); a failure in any of them stops the deploy. Deploys happen only through the GitHub Actions workflow; there is no manual deploy script.

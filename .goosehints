@@ -1,0 +1,41 @@
+# goose hints for faenx.github.io
+
+`AGENTS.md` at the repo root is the project brief: contracts, rules, the evidence map, and the decision trail. goose loads it together with this file at session start, so it is not repeated here. This file adds what AGENTS.md leaves out: how to verify a change, which project agents and skills exist, and a few rules that hold for every task.
+
+## Verify before you call a change done
+
+- `npm run test` runs the vitest guards in `src/data/data.test.ts` (banned metrics, banned tool names, proof-point shape, `diagramUrl` and article-diagram targets). Run it after any content change. When a mistake should never repeat, the fix is a new guard in that file, not a reminder.
+- `npm run check` then `npm run build` after any change under `src/`. The build also writes the markdown copies, `llms.txt`, and `llms-full.txt` into `build/`; grep there when a content test fails and the cause is not obvious in `src/`.
+- `npm run check:build` after the build. It checks the rendered HTML (image dimensions and alt text, unique titles, meta descriptions) and is part of CI.
+- `python3 diagrams/analyze.py <gif>` after any diagram render. `npm run diagrams` runs render and gate together.
+- Deploys happen only through GitHub Actions on push to `main`. There is no manual deploy; do not add one.
+- Leave changes in the working tree for the owner to review unless asked to commit. Recorded decisions in AGENTS.md show the owner reviews before merge.
+
+## Rules that hold for every task
+
+- `cv/job_site_credentials.md` is off limits. Never read, print, search, or copy it. If a task seems to need it, stop and ask.
+- Site copy lives in `src/data/data.ts` and `src/data/searchPages.ts`. Pages render that data; the markdown copies and `llms.txt` are generated from it. Do not hardcode copy inside `.astro` components.
+- No JavaScript application code. The site's own interactivity is inline script only (`SiteNav.astro`, `CookieConsent.astro`, the consent restore in `Base.astro`). The one external script is Google Analytics in `Base.astro`, behind the consent banner. Do not add client-side frameworks, script bundles, or further external scripts.
+- Never invent a claim, metric, date, quote, or experience. If `data.ts`, `searchPages.ts`, and the AGENTS.md evidence map do not contain it, ask the owner and leave a clearly labeled placeholder.
+- Describe skills, not tools. The test file enforces this; the AGENTS.md rules explain the exceptions.
+- Use `python3`, not `python`. The diagram scripts need Pillow; ffmpeg comes from `ffmpeg-static` in `node_modules`.
+- `diagrams/` is excluded from the site `tsconfig.json`, so `npm run check` does not type-check it. The render is its type check.
+
+## Project agents in `.agents/agents/`
+
+| Agent | Use for |
+|---|---|
+| `diagram-reviewer` | Independent critique of a rendered diagram GIF against the measured report from `diagrams/review.py` and the rubric in its file. Advisory only; it never edits. |
+| `profile-factuality-checker` | Verifying `data.ts`, the CV, and external profiles agree: dates, titles, company names, banned metrics, skills, certifications, TierraViva authorship framing. |
+| `profile-recruiter-reviewer` | Reviewing the public profiles against recruiter and ATS practice, with the portfolio contract's rule on numbers (only confirmed numbers, never the banned metrics). |
+
+Delegate when the task needs an independent pass (`Delegate to diagram-reviewer: review the rusha gif`). Load when the current session should adopt the role (`Load the profile-factuality-checker agent, then audit data.ts`).
+
+## Project skills in `.agents/skills/`
+
+- `diagram-pipeline` creates or changes a diagram end to end: composition, render, gate, measured review, reviewer pass, wiring into `data.ts` or an article, tests.
+- `article-revision` runs the editorial pass on a draft in `docs/blog/drafts/` against `docs/article_contract.md` and `docs/writing.md` before it moves to `src/content/blog/`.
+
+## Known drift to keep in view
+
+- `.factory/droids/` holds the original Factory copies of the three reviewer agents. `.agents/agents/` holds the goose versions. When a rubric changes, change both or delete the Factory copy.

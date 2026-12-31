@@ -49,11 +49,14 @@ CI runs via `.github/workflows/deploy.yml` — on every push to `main`, it build
 
 ```
 src/
-  components/     Shared components (SiteNav.astro, HomeSections.astro)
-  data/           Content source of truth (data.ts, searchPages.ts, markdownGen.ts)
-  layouts/        Base.astro — HTML head, SEO meta, JSON-LD, theme script
-  pages/          Route pages (index, emmanuel-davidson, projects/[id], 404)
+  components/     SiteNav.astro, CookieConsent.astro (inline scripts only), HomeSections.astro
+  content/        blog/*.md — published articles, the canonical version of each
+  data/           Content source of truth (data.ts, searchPages.ts, markdownGen.ts) and its vitest guards (data.test.ts)
+  layouts/        Base.astro — HTML head, SEO meta, JSON-LD, inline consent scripts, GA
+  pages/          Route pages: index, emmanuel-davidson, projects/[id], blog/, expertise/[slug], privacy, 404; plus the markdown, llms.txt and ai.txt endpoints
   styles/         Design tokens (variables.css), reset, fonts
-public/            Static assets (robots.txt, resume.pdf, manifest.json, fonts)
-docs/              Writing guide and design directive
+public/            Static assets (robots.txt, resume.pdf, manifest.json), blog/diagrams/*.gif (rendered by diagrams/)
+diagrams/         Remotion project that renders the diagram GIFs; gated by analyze.py, reviewed by review.py
+docs/              Contracts (portfolio, article), writing guide, design directive, blog backlog
+build/             Build output (gitignored)
 ```

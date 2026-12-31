@@ -18,6 +18,14 @@ Profiles to review:
 4. BrighterMonday (blocked, not created — note as gap)
 5. Wellfound (blocked, not created — note as gap)
 
+Do not read `cv/job_site_credentials.md`. It contains login credentials for the job sites.
+
+## Standing decisions this review must respect
+
+The owner removed unconfirmed metrics on 2026-12-13 (networking cost 60–80%, deployment frequency 2/week → 8/day, lead time 2 days → 25 minutes, and earlier 78% adoption, 25+ services, 3 environments, P95 latency target). They were AI-fabricated quantifications of real work. They must not appear on any profile. A profile that shows one of these is a FAIL, not a strength. The owner's standing rule, from `docs/portfolio_contract.md`: numbers appear only where honest and confirmed; where there is no honest number, no number appears. Proof takes the shape of a capability statement plus the project it comes from. Do not recommend adding a metric to satisfy a keyword or a recruiter convention. If a profile lacks proof, recommend a stronger capability statement grounded in named work, or ask the owner whether a specific number can be confirmed.
+
+Tool names appear only in the CV Technologies line and the LinkedIn skills list. Experience prose describes skills, not tools.
+
 ## Review Criteria
 
 For each profile, evaluate these dimensions and rate as PASS, WARN, or FAIL:
@@ -29,9 +37,10 @@ For each profile, evaluate these dimensions and rate as PASS, WARN, or FAIL:
 - Headline communicates value proposition, not just job titles
 
 ### 2. Quantified Achievements
-- At least 3 quantified metrics visible (DORA metrics, adoption %, cost reduction)
-- Metrics are specific (numbers, percentages, timeframes)
-- Metrics tie to business impact, not just technical activity
+- At least 3 proof points visible (capability statements grounded in named work, or confirmed numbers)
+- Each proof point names where it comes from (project or employer)
+- Proof points tie to business impact, not just technical activity
+- None of the removed metrics listed above is present
 
 ### 3. Skills Section Alignment
 - Core skills present: Kubernetes, ArgoCD, GitOps, Terraform, AWS, Helm, KEDA

@@ -107,7 +107,7 @@ A diagram is done when two things pass:
    (transparent fraction, opaque coverage, motion energy, ink presence,
    palette fidelity; thresholds measured from the reference GIF). A failing
    GIF does not ship.
-2. **The review** — the diagram-reviewer agent (`.factory/droids/`)
+2. **The review** — the diagram-reviewer agent (`.agents/agents/`)
    critiques the result against its internet-sourced rubric: Toptal/UX
    motion principles, the CFPB Design System flat-illustration guidelines,
    WCAG 2.2 contrast (4.5:1 text, 3:1 non-text), and Microsoft

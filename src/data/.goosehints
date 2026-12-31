@@ -1,0 +1,10 @@
+# goose hints for src/data/
+
+Content source of truth for the whole site.
+
+- `data.ts` — identity, experience, projects, domains, publications, certifications, proof points. `searchPages.ts` — person page, expertise pages, static route list. `markdownGen.ts` — builds the markdown copies, `llms.txt`, and `llms-full.txt` from both.
+- Every page, markdown copy, and `llms.txt` file imports from these files. A fact changes in one place here and propagates everywhere. Never patch a generated output in `build/`.
+- `data.test.ts` is the guard rail (22 tests). Read it before editing `data.ts`; it encodes the owner's decisions as assertions: banned metrics, banned tool names in prose and skill lists, proof-point shape, project ownership (Rusha is Rusha-Corp's, not One World Analytics'), Task Master as a Rusha tenant, diagram targets, publication URLs. Run `npm run test` after every edit.
+- Proof points follow `docs/portfolio_contract.md`: a capability statement plus where it comes from, no raw evidence rows, numbers only when confirmed. Do not re-add a removed metric to make a statement stronger.
+- Tool names appear in exactly one place: the technologies line. Elsewhere, describe the skill.
+- Adding a project page: add the project to `data.ts`, the slug to the route list in `searchPages.ts`, and check `src/pages/projects/[id].astro` renders the new fields. Adding an expertise page: the slugs are tested against the canonical four-domain list.

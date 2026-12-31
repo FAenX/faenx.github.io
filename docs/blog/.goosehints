@@ -1,0 +1,10 @@
+# goose hints for docs/blog/
+
+Article drafts and the content backlog. Binding contract: `docs/article_contract.md`. Writing guide: `docs/writing.md`. Process index and backlog: `README.md` in this directory. Where `README.md` overlaps the contract or the guide, they have precedence.
+
+- Diagrams are Remotion metaphor scenes in `diagrams/`, gated by `diagrams/analyze.py`. Follow `docs/article_contract.md` § Diagrams and the `diagram-pipeline` skill.
+- Drafts live in `drafts/YYYY-MM-DD-slug.md`. Published articles live in `src/content/blog/<slug>.md`; that file is the canonical version. After publishing, move the draft to `published/`.
+- A draft starts from a kernel in real work: a failure, decision, or second-order surprise named in the AGENTS.md evidence map or the packet families. If the backlog topic has no kernel yet, say so instead of drafting.
+- Facts come from `src/data/data.ts`, the AGENTS.md evidence map, and the repositories it links. If an article needs a number, date, or quote the owner has not confirmed, leave `[TODO(owner): ...]` and list it in the handoff.
+- Run the `article-revision` skill before an article moves to `src/content/blog/`.
+- The README backlog's numbers ("3.7 billion records", "142 Parties", "eight services", "49 commits ahead") are used as they appear there and in the evidence map; do not derive new numbers from them.

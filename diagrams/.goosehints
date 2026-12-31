@@ -1,0 +1,25 @@
+# goose hints for diagrams/
+
+Remotion project that renders the site's diagram GIFs. Separate toolchain from the Astro site (excluded from the root `tsconfig.json`). The contract is `docs/portfolio_contract.md` § Diagrams; the workflow is the `diagram-pipeline` skill; the independent critique is the `diagram-reviewer` agent in `.agents/agents/`.
+
+## Adding or changing a diagram touches six places
+
+1. `src/<Name>.tsx` — the composition. Build it from the helpers in `src/theme.tsx` (`Scene`, `Headline`, `Label`, `Caption`, `Panel`, `FlowLine`, `Ball`, the `COLORS` palette, `cycle`, `easeInOut`, `easeOutCubic`). All text sits on opaque shapes; the canvas background stays transparent.
+2. `Root.tsx` — register a `<Composition id="..." component={...} durationInFrames={LOOP} fps={30} width={CANVAS.W} height={CANVAS.H} />`. The `id` is the render key.
+3. `render.mts` — add `{ id, gif: path.join(OUT_DIR, '<file>.gif') }` to `DIAGRAMS`. A composition missing from this list never renders.
+4. `analyze.py` and `review.py` — add the gif filename to each `GIFS` list. `render.mts` passes rendered names to `analyze.py` directly, but a default run of either script uses the list.
+5. The reference surface: `diagramUrl` on a project in `src/data/data.ts`, or a markdown image link in `src/content/blog/<slug>.md`. Tests in `src/data/data.test.ts` check both resolve to a file in `public/blog/diagrams/`.
+6. If the palette in `src/theme.tsx` changes, update `PALETTE` in `analyze.py`; its fidelity check reads that list.
+
+## Commands
+
+- `npm run diagrams -- <id>` renders one composition and runs `analyze.py` on it.
+- `npm run diagrams` renders all five current compositions. Slow; run it only when the theme changed.
+- `python3 diagrams/review.py --json build/diagram-review.json [gif ...]` writes the measured report the reviewer reads.
+
+## Rules
+
+- Never route a render through MP4 or Remotion's GIF codec. Both drop alpha; `render.mts` exists because of that.
+- Keep the ffmpeg filter chain (`palettegen=reserve_transparent` + `paletteuse=alpha_threshold`) as written.
+- Do not relax thresholds in `analyze.py` to make a GIF pass. They were measured from the reference GIF. Fix the scene.
+- Scene labels, captions, and headlines carry no invented metrics and no banned strings from the root `AGENTS.md`.

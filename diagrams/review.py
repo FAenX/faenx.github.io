@@ -4,7 +4,7 @@
 Companion to analyze.py: analyze.py is the pass/fail gate wired into the
 render; this script produces the deeper, graded report the
 diagram-reviewer agent critiques from. Every metric traces to a published
-design source (cited in .factory/droids/diagram-reviewer.md):
+design source (cited in .agents/agents/diagram-reviewer.md):
 
   composition  - CFPB Design System illustration guidelines (balance,
                  relative sizing, reduce floating)
