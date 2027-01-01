@@ -1,25 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { displayDate } from '../../lib/dates';
+import ArticleCard from '../../components/ArticleCard.astro';
+import {
+  SITE, domainLabels, domainOrder, getPosts, indexTags, postPath,
+} from '../../lib/blog';
 import styles from '../../pages/Blog.module.css';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date));
-
-const domainLabels: Record<string, string> = {
-  'platform-engineering': 'Platform Engineering',
-  'data-platform-engineering': 'Data Platform Engineering',
-  'agent-systems': 'Agent Systems',
-  'applied-analytics': 'Applied Analytics',
-};
+const posts = await getPosts();
+const tags = indexTags(posts);
+const byDomain = domainOrder.map((domain) => ({ domain, posts: posts.filter((p) => p.data.domain === domain) }));
+const kindCounts = { lesson: posts.filter((p) => p.data.kind === 'lesson').length, guide: posts.filter((p) => p.data.kind === 'guide').length };
+// The most-used tags first; a tag with one article sits at the end.
+const topTags = [...tags.values()].sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label)).slice(0, 12);
 
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "Articles",
   description: "Technical articles on platform engineering, data platforms, agent systems, and applied analytics by Emmanuel K. Davidson.",
-  url: "https://faenx.github.io/blog/",
+  url: `${SITE}/blog/`,
+  blogPost: posts.map((post) => ({ "@type": "BlogPosting", headline: post.data.title, url: `${SITE}${postPath(post)}`, datePublished: post.data.date })),
 };
 ---
 
@@ -30,6 +30,7 @@ const blogSchema = {
   keywords={["platform engineering", "data platforms", "agent systems", "applied analytics", "kubernetes", "gitops"]}
   jsonLd={blogSchema}
   markdownUrl="/blog.md"
+  feed
 >
   <main id="main" class={styles.main}>
     <div class={styles.container}>
@@ -39,22 +40,40 @@ const blogSchema = {
           Field notes from building production platforms, data infrastructure, and agent systems.
           Each piece starts with a specific failure or decision and works backward to the principle.
         </p>
+        <p class={styles.indexIntro}>
+          Follow the <a class={styles.inlineLink} href="/blog/rss.xml">RSS feed</a> or the <a class={styles.inlineLink} href="/blog/feed.json">JSON Feed</a> to read new articles in a feed reader.
+        </p>
       </div>
 
-      <div class={styles.articleList}>
-        {posts.map((post) => (
-          <a class={styles.articleLink} href={`/blog/${post.id}/`}>
-            <article class={styles.articleCard}>
-              <div class={styles.articleMeta}>
-                <time class={styles.articleDate} datetime={post.data.date}>{displayDate(post.data.date)}</time>
-                <span class={styles.domainTag}>{domainLabels[post.data.domain]}</span>
-              </div>
-              <h2 class={styles.articleTitle}>{post.data.title}</h2>
-              <p class={styles.articleDescription}>{post.data.description}</p>
-            </article>
-          </a>
-        ))}
-      </div>
+      <nav class={styles.browse} aria-label="Browse articles">
+        <h2 class={styles.browseTitle}>By domain</h2>
+        <ul class={styles.chipList}>
+          {byDomain.map(({ domain, posts: list }) => (
+            <li><a class={styles.domainTag} href={`#${domain}`}>{domainLabels[domain]} ({list.length})</a></li>
+          ))}
+        </ul>
+        <h2 class={styles.browseTitle}>By kind</h2>
+        <ul class={styles.chipList}>
+          <li><a class={styles.domainTag} href="/blog/guides/">Guides ({kindCounts.guide})</a></li>
+          <li><a class={styles.domainTag} href="/blog/lessons/">Lessons ({kindCounts.lesson})</a></li>
+        </ul>
+        <h2 class={styles.browseTitle}>By topic</h2>
+        <ul class={styles.chipList}>
+          {topTags.map((tag) => (
+            <li><a class={styles.tag} href={`/blog/tags/${tag.slug}/`}>{tag.label} ({tag.posts.length})</a></li>
+          ))}
+          <li><a class={styles.inlineLink} href="/blog/tags/">All topics</a></li>
+        </ul>
+      </nav>
+
+      {byDomain.map(({ domain, posts: list }) => (
+        <section class={styles.domainSection} id={domain} aria-labelledby={`${domain}-title`}>
+          <h2 class={styles.domainTitle} id={`${domain}-title`}>{domainLabels[domain]}</h2>
+          <div class={styles.articleList}>
+            {list.map((post) => <ArticleCard post={post} domain={false} />)}
+          </div>
+        </section>
+      ))}
     </div>
   </main>
 </Base>

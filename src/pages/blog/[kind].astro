@@ -1,0 +1,59 @@
+---
+/**
+ * The articles of one kind: /blog/guides/ and /blog/lessons/. A guide explains
+ * a mechanism the author built; a lesson starts from a failure or decision.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getPosts, kindLabels, type Post } from '../../lib/blog';
+import styles from '../../pages/Blog.module.css';
+
+export function getStaticPaths() {
+  return (['guides', 'lessons'] as const).map((route) => ({
+    params: { kind: route },
+    props: { kind: route === 'guides' ? 'guide' : 'lesson' },
+  }));
+}
+
+const KIND_COPY: Record<Post['data']['kind'], { intro: string; other: string }> = {
+  guide: {
+    intro: 'Guides explain a mechanism the author built, so a reader can design the same thing: who vouches for what, the likely wrong turn, the integration steps, and the limits.',
+    other: '/blog/lessons/',
+  },
+  lesson: {
+    intro: 'Lessons start from a specific failure or decision in real work and work backward to the principle.',
+    other: '/blog/guides/',
+  },
+};
+
+type Kind = Post['data']['kind'];
+const { kind } = Astro.props as { kind: Kind };
+const posts = (await getPosts()).filter((post) => post.data.kind === kind);
+const label = kindLabels[kind];
+const plural = kind === 'guide' ? 'Guides' : 'Lessons';
+const otherKind = kind === 'guide' ? 'Lessons' : 'Guides';
+---
+
+<Base
+  title={`${plural} | Emmanuel K. Davidson`}
+  description={KIND_COPY[kind].intro}
+  path={`/blog/${plural.toLowerCase()}/`}
+  keywords={[label.toLowerCase(), 'platform engineering', 'data platforms']}
+  feed
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <a class={styles.backButton} href="/blog/">Back to Articles</a>
+      <div class={styles.indexHeader}>
+        <h1 class={styles.indexTitle}>{plural}</h1>
+        <p class={styles.indexIntro}>
+          {KIND_COPY[kind].intro}
+          {' '}The other kind is on the <a class={styles.inlineLink} href={KIND_COPY[kind].other}>{otherKind.toLowerCase()}</a> page.
+        </p>
+      </div>
+      <div class={styles.articleList}>
+        {posts.map((post) => <ArticleCard post={post} tags />)}
+      </div>
+    </div>
+  </main>
+</Base>

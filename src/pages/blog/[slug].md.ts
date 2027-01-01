@@ -30,8 +30,8 @@ ${post.data.description}
 - Author: ${info.name} (${SITE}/emmanuel-davidson/)
 - Date: ${post.data.date}
 ${post.data.updated ? `- Updated: ${post.data.updated}\n` : ''}- Domain: ${post.data.domain}
-${post.data.canonicalUrl ? `- Canonical: ${post.data.canonicalUrl}\n` : ''}
-
+- Kind: ${post.data.kind}
+${post.data.tags.length ? `- Topics: ${post.data.tags.join(', ')}\n` : ''}${post.data.canonicalUrl ? `- Canonical: ${post.data.canonicalUrl}\n` : ''}
 ---
 
 ${body}

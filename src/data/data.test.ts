@@ -16,6 +16,18 @@ import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGe
 
 const blogDir = path.join(process.cwd(), "src/content/blog");
 
+/** Tools no site surface may name; the technologies line and LinkedIn skills list are the exceptions (AGENTS.md). */
+const BANNED_TOOL_NAMES = [
+  "Airflow", "Spark", "Delta Lake", "Dremio", "dbt", "KEDA",
+  "Hermes", "NATS", "Slack", "FastAPI", "React", "Next.js",
+  "NestJS", "ArgoCD", "Kaniko", "OpenBao", "ESO",
+  "Keycloak", "Cilium", "Traefik", "cert-manager", "Great Expectations",
+  "Glue", "PostgreSQL", "Helm", "Terraform", "Ansible",
+  "GitHub Actions", "GHCR", "Power BI", "Azure", "Grafana",
+  "Databricks", "D3", "Solidity", "Ollama", "OpenAI",
+  "Trivy", "Redis", "Docker",
+];
+
 describe("portfolio data", () => {
   it("identity is Emmanuel K. Davidson, Platform Engineer & Architect", () => {
     expect(info.name).toBe("Emmanuel K. Davidson");
@@ -97,16 +109,7 @@ describe("portfolio data", () => {
   });
 
   it("every project has 3-6 capability tags with no tool names", () => {
-    const banned = [
-      "Airflow", "Spark", "Delta Lake", "Dremio", "dbt", "KEDA",
-      "Hermes", "NATS", "Slack", "FastAPI", "React", "Next.js",
-      "NestJS", "ArgoCD", "Kaniko", "OpenBao", "ESO",
-      "Keycloak", "Cilium", "Traefik", "cert-manager", "Great Expectations",
-      "Glue", "PostgreSQL", "Helm", "Terraform", "Ansible",
-      "GitHub Actions", "GHCR", "Power BI", "Azure", "Grafana",
-      "Databricks", "D3", "Solidity", "Ollama", "OpenAI",
-      "Trivy", "Redis", "Docker",
-    ];
+    const banned = BANNED_TOOL_NAMES;
     const bannedRe = new RegExp("\\b(" + banned.join("|") + ")\\b", "i");
     // Every rendered figure, project or article, names no tool.
     for (const file of fs.readdirSync(path.join(process.cwd(), "public", "blog", "diagrams")).filter((f) => f.endsWith(".svg"))) {
@@ -192,16 +195,7 @@ describe("portfolio data", () => {
   });
 
   it("no banned tool names in experience, project prose, domain skills, or diagrams", () => {
-    const banned = [
-      "Airflow", "Spark", "Delta Lake", "Dremio", "dbt", "KEDA",
-      "Hermes", "NATS", "Slack", "FastAPI", "React", "Next.js",
-      "NestJS", "ArgoCD", "Kaniko", "OpenBao", "ESO",
-      "Keycloak", "Cilium", "Traefik", "cert-manager", "Great Expectations",
-      "Glue", "PostgreSQL", "Helm", "Terraform", "Ansible",
-      "GitHub Actions", "GHCR", "Power BI", "Azure", "Grafana",
-      "Databricks", "D3", "Solidity", "Ollama", "OpenAI",
-      "Trivy", "Redis", "Docker",
-    ];
+    const banned = BANNED_TOOL_NAMES;
     const bannedRe = new RegExp("\\b(" + banned.join("|") + ")\\b", "i");
 
     // Check experience descriptions
@@ -379,6 +373,20 @@ describe("portfolio data", () => {
     }
     for (const article of fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
       expect(found(fs.readFileSync(path.join(blogDir, article), "utf-8")), article).toEqual([]);
+    }
+  });
+
+  it("article tags are skill names, never tool names, and no article slug takes a blog route", () => {
+    const bannedRe = new RegExp("\\b(" + BANNED_TOOL_NAMES.join("|") + ")\\b", "i");
+    const reserved = ["tags", "guides", "lessons", "index", "rss", "feed"];
+    for (const article of fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
+      const text = fs.readFileSync(path.join(blogDir, article), "utf-8");
+      const tags = /^tags:\s*\[(.*)\]$/m.exec(text)?.[1] ?? "";
+      for (const tag of tags.split(",").map((t) => t.trim().replace(/^"|"$/g, "")).filter(Boolean)) {
+        expect(tag, `${article} tag "${tag}" names no tool`).not.toMatch(bannedRe);
+      }
+      const slug = article.replace(/\.md$/, "");
+      expect(reserved, `${article}: slug ${slug} is reserved for a blog route`).not.toContain(slug);
     }
   });
 

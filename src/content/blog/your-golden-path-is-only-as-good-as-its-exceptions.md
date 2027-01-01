@@ -4,6 +4,7 @@ date: "2026-12-08"
 domain: "platform-engineering"
 description: "Golden-path templates handle most secrets correctly. The rare case, where the standard is dangerous, needs a documented exception, not a new tool."
 keywords: ["platform engineering", "golden path", "secrets management", "kubernetes", "gitops", "contract-driven engineering"]
+tags: ["golden path", "secrets management", "exception handling", "multi-tenancy"]
 draft: false
 ---
 

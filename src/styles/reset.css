@@ -11,6 +11,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor links (table of contents, nav section links) land below the sticky nav, not under it. */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

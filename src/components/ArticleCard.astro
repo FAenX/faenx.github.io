@@ -1,0 +1,42 @@
+---
+/**
+ * One article as a card: date, kind, domain, title, description, reading time,
+ * and optionally its tags. Used by the article index, the kind lists and the
+ * tag pages, so every list shows an article the same way.
+ *
+ * The title is the card's link. The card itself is not a link, because the
+ * kind and tag chips are links too, and HTML forbids a link inside a link.
+ */
+import type { Post } from '../lib/blog';
+import { domainLabels, kindLabels, kindPath, postPath, readingMinutes, slugifyTag, tagPath } from '../lib/blog';
+import { displayDate } from '../lib/dates';
+import styles from '../pages/Blog.module.css';
+
+interface Props {
+  post: Post;
+  /** Show the domain tag. Off inside a domain's own section, where it would repeat the heading. */
+  domain?: boolean;
+  /** Show the article's tags as links to the tag pages. */
+  tags?: boolean;
+}
+
+const { post, domain = true, tags = false } = Astro.props;
+---
+
+<article class={styles.articleCard}>
+  <div class={styles.articleMeta}>
+    <time class={styles.articleDate} datetime={post.data.date}>{displayDate(post.data.date)}</time>
+    <a class={`${styles.domainTag} ${styles.kindTag}`} href={kindPath(post.data.kind)}>{kindLabels[post.data.kind]}</a>
+    {domain && <span class={styles.domainTag}>{domainLabels[post.data.domain]}</span>}
+    <span class={styles.readingTime}>{readingMinutes(post)} min read</span>
+  </div>
+  <h3 class={styles.articleTitle}><a class={styles.articleLink} href={postPath(post)}>{post.data.title}</a></h3>
+  <p class={styles.articleDescription}>{post.data.description}</p>
+  {tags && post.data.tags.length > 0 && (
+    <ul class={styles.tagList}>
+      {post.data.tags.map((tag) => (
+        <li><a class={styles.tag} href={tagPath(slugifyTag(tag))}>{tag}</a></li>
+      ))}
+    </ul>
+  )}
+</article>

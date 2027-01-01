@@ -4,6 +4,7 @@ date: "2026-12-10"
 domain: "data-platform-engineering"
 description: "A metrics exporter counted running jobs to decide scaling. With zero executors, all jobs were pending. The system was stuck. The fix was deleting the exporter."
 keywords: ["data platform engineering", "elastic scaling", "kubernetes", "prometheus", "dremio", "autoscaling", "scale-to-zero"]
+tags: ["elastic scaling", "autoscaling", "scale-to-zero", "metrics pipeline"]
 updated: "2026-12-31"
 draft: false
 ---

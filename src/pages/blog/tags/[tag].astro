@@ -1,0 +1,40 @@
+---
+/** One topic: the articles that carry the tag, at /blog/tags/<tag>/. */
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { getPosts, indexTags, slugifyTag, tagPath } from '../../../lib/blog';
+import styles from '../../Blog.module.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...indexTags(posts).values()].map((tag) => ({ params: { tag: tag.slug }, props: { label: tag.label } }));
+}
+
+const { label } = Astro.props;
+const slug = slugifyTag(label);
+const posts = (await getPosts()).filter((post) => post.data.tags.some((tag) => slugifyTag(tag) === slug));
+---
+
+<Base
+  title={`${label} | Articles | Emmanuel K. Davidson`}
+  description={`Articles on ${label} by Emmanuel K. Davidson.`}
+  path={tagPath(slug)}
+  keywords={[label.toLowerCase(), 'platform engineering', 'data platforms']}
+  feed
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <a class={styles.backButton} href="/blog/">Back to Articles</a>
+      <a class={styles.backButton} href="/blog/tags/">All topics</a>
+      <div class={styles.indexHeader}>
+        <h1 class={styles.indexTitle}>{label}</h1>
+        <p class={styles.indexIntro}>
+          {posts.length === 1 ? 'One article covers this topic so far.' : `${posts.length} articles cover this topic.`}
+        </p>
+      </div>
+      <div class={styles.articleList}>
+        {posts.map((post) => <ArticleCard post={post} />)}
+      </div>
+    </div>
+  </main>
+</Base>

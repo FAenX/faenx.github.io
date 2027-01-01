@@ -4,6 +4,7 @@ date: "2026-12-13"
 domain: "platform-engineering"
 description: "Locks pinned to versions that no longer exist, evidence at paths nobody resolves. Records rot and need validation, integrity, identity and garbage collection."
 keywords: ["platform engineering", "process architecture", "record validation", "ai-assisted development", "contract engineering", "data integrity"]
+tags: ["process architecture", "record validation", "data integrity", "ai-assisted development"]
 draft: false
 ---
 

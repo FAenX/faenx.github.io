@@ -1,0 +1,43 @@
+---
+/**
+ * The topic index: every tag across the published articles, with how many
+ * articles carry it. A tag is a skill name from the article's own subject,
+ * never a tool name.
+ */
+import Base from '../../../layouts/Base.astro';
+import { getPosts, indexTags, tagPath } from '../../../lib/blog';
+import styles from '../../../pages/Blog.module.css';
+
+const posts = await getPosts();
+const tags = [...indexTags(posts).values()].sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label));
+---
+
+<Base
+  title="Topics | Articles | Emmanuel K. Davidson"
+  description="Every topic across the articles, from elastic scaling to enterprise sign-in, with the articles that cover each."
+  path="/blog/tags/"
+  keywords={["platform engineering", "data platforms", "topics"]}
+  feed
+>
+  <main id="main" class={styles.main}>
+    <div class={styles.container}>
+      <a class={styles.backButton} href="/blog/">Back to Articles</a>
+      <div class={styles.indexHeader}>
+        <h1 class={styles.indexTitle}>Topics</h1>
+        <p class={styles.indexIntro}>
+          Each topic lists the articles that cover it. An article can appear under several topics.
+        </p>
+      </div>
+      <ul class={styles.topicIndex}>
+        {tags.map((tag) => (
+          <li>
+            <a class={styles.topicEntry} href={tagPath(tag.slug)}>
+              <span class={styles.topicName}>{tag.label}</span>
+              <span class={styles.topicCount}>{tag.posts.length} {tag.posts.length === 1 ? 'article' : 'articles'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Base>

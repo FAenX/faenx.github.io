@@ -5,6 +5,7 @@ domain: "data-platform-engineering"
 kind: "guide"
 description: "How to add one column without breaking earlier rows, consumers or access rules: the nine areas a data platform changes and the order that keeps it safe."
 keywords: ["schema change", "adding a column", "backfill", "data migration", "data quality", "access control", "data platform engineering"]
+tags: ["schema change", "backfill", "data migration", "data quality", "access control"]
 draft: false
 ---
 

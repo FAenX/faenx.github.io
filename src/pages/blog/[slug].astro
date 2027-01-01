@@ -3,12 +3,17 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { info } from '../../data/data';
 import { displayDate } from '../../lib/dates';
+import {
+  readingDuration, readingMinutes, wordCount, domainLabels, kindLabels, neighbours, relatedPosts,
+  slugifyTag, tagPath, type Post,
+} from '../../lib/blog';
 
 const PERSON_PATH = '/emmanuel-davidson/';
 import styles from '../../pages/Blog.module.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.localeCompare(a.data.date));
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -16,7 +21,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const SITE = 'https://faenx.github.io';
 const blogPath = `/blog/${post.id}/`;
@@ -24,12 +29,18 @@ const canonicalUrl = post.data.canonicalUrl ?? `${SITE}${blogPath}`;
 const shareUrl = encodeURIComponent(canonicalUrl);
 const shareTitle = encodeURIComponent(post.data.title);
 
-const domainLabels: Record<string, string> = {
-  'platform-engineering': 'Platform Engineering',
-  'data-platform-engineering': 'Data Platform Engineering',
-  'agent-systems': 'Agent Systems',
-  'applied-analytics': 'Applied Analytics',
-};
+// Table of contents: the article's own sections and subsections.
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const { newer, older } = neighbours(post, posts);
+const related = relatedPosts(post, posts);
+
+void domainLabels; // replaced by the import below
+
+const domainLabel = domainLabels[post.data.domain];
+const kindLabel = kindLabels[post.data.kind];
 
 const blogPostSchema = {
   "@context": "https://schema.org",
@@ -46,8 +57,13 @@ const blogPostSchema = {
     jobTitle: info.title,
     sameAs: info.links.map((l) => l.href),
   },
+  publisher: { "@type": "Person", name: info.name, url: SITE },
   url: canonicalUrl,
-  keywords: post.data.keywords.join(', '),
+  keywords: [...post.data.tags, ...post.data.keywords].join(', '),
+  articleSection: domainLabel,
+  wordCount: wordCount(post),
+  timeRequired: readingDuration(post),
+  inLanguage: "en",
   mainEntityOfPage: {
     "@type": "WebPage",
     "@id": `${SITE}${blogPath}`,
@@ -69,61 +85,166 @@ const breadcrumbSchema = {
   title={`${post.data.title} | Emmanuel K. Davidson`}
   description={post.data.description}
   path={blogPath}
-  keywords={post.data.keywords}
+  keywords={[...post.data.keywords, ...post.data.tags]}
   jsonLd={[blogPostSchema, breadcrumbSchema]}
   markdownUrl={`/blog/${post.id}.md`}
   ogType="article"
+  feed
   image={{ url: `/blog/social/${post.id}.png`, width: 1200, height: 630, alt: `${post.data.title}. Article by ${info.name}.` }}
   article={{ publishedTime: post.data.date, authorUrl: `${SITE}${PERSON_PATH}`, modifiedTime: post.data.updated }}
 >
   <main id="main" class={styles.main}>
     <div class={styles.container}>
       <a class={styles.backButton} href="/blog/">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
         Back to Articles
       </a>
 
-      <header class={styles.articleHeader}>
-        <p class={styles.articleCategory}>{domainLabels[post.data.domain]}</p>
-        <h1 class={styles.articleH1}>{post.data.title}</h1>
-        <p class={styles.byline}>
-          <a class={styles.bylineName} href={PERSON_PATH}>{info.name}</a>
-          <span class={styles.bylineMeta}>
-            <span>{info.title}</span>
-            <time datetime={post.data.date}>{displayDate(post.data.date)}</time>
-            {post.data.updated && <span>Updated <time datetime={post.data.updated}>{displayDate(post.data.updated)}</time></span>}
-          </span>
-        </p>
-      </header>
+      <div class={styles.articleLayout}>
+        {toc.length >= 3 && (
+          <aside class={styles.toc}>
+            <nav aria-label="On this page">
+              <h2 class={styles.tocTitle}>On this page</h2>
+              <ol class={styles.tocList}>
+                {toc.map((heading) => (
+                  <li class={heading.depth === 3 ? styles.tocSub : ''}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+        )}
 
-      <div class={styles.articleBody}>
-        <Content />
-      </div>
+        <div class={styles.articleColumn}>
+          <header class={styles.articleHeader}>
+            <p class={styles.articleCategory}>
+              <a class={styles.categoryLink} href={post.data.kind === 'guide' ? '/blog/guides/' : '/blog/lessons/'}>{kindLabel}</a>
+              {' '}· {domainLabel}
+            </p>
+            <h1 class={styles.articleH1}>{post.data.title}</h1>
+            <p class={styles.byline}>
+              <a class={styles.bylineName} href={PERSON_PATH}>{info.name}</a>
+              <span class={styles.bylineMeta}>
+                <span>{info.title}</span>
+                <time datetime={post.data.date}>{displayDate(post.data.date)}</time>
+                <span>{readingMinutes(post)} min read</span>
+                {post.data.updated && <span>Updated <time datetime={post.data.updated}>{displayDate(post.data.updated)}</time></span>}
+              </span>
+            </p>
+            {post.data.tags.length > 0 && (
+              <ul class={styles.tagList}>
+                {post.data.tags.map((tag) => (
+                  <li><a class={styles.tag} href={tagPath(slugifyTag(tag))}>{tag}</a></li>
+                ))}
+              </ul>
+            )}
+          </header>
 
-      <div class={styles.shareRow}>
-        <span class={styles.shareLabel}>Share</span>
-        <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://x.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`} target="_blank" rel="noopener noreferrer">X</a>
-        <span class={styles.shareUrl} title="Click to select, then copy">{canonicalUrl}</span>
-      </div>
+          <div class={styles.articleBody}>
+            <Content />
+          </div>
 
-      {post.data.canonicalUrl && (
-        <p class={styles.crossPost}>
-          This article was originally published on <a href={post.data.canonicalUrl} rel="canonical">Medium</a> and <a href={info.linkedin}>LinkedIn</a>.
-        </p>
-      )}
+          <div class={styles.shareRow}>
+            <span class={styles.shareLabel}>Share</span>
+            <button class={`${styles.button} ${styles.buttonPrimary} copy-link`} type="button" data-url={canonicalUrl}>Copy link</button>
+            <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://x.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`} target="_blank" rel="noopener noreferrer">X</a>
+            <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://bsky.app/intent/post?text=${shareTitle}%20${shareUrl}`} target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`https://news.ycombinator.com/submitlink?u=${shareUrl}&t=${shareTitle}`} target="_blank" rel="noopener noreferrer">Hacker News</a>
+            <a class={`${styles.button} ${styles.buttonOutline} ${styles.shareButton}`} href={`mailto:?subject=${shareTitle}&body=${shareUrl}`}>Email</a>
+          </div>
 
-      <div class={styles.nextSteps}>
-        <h2 class={styles.nextStepsTitle}>Want to talk?</h2>
-        <p class={styles.nextStepsText}>I'm open to platform engineering, data platform, and agent systems roles.</p>
-        <div class={styles.nextStepsActions}>
-          <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
-          <a class={`${styles.button} ${styles.buttonOutline}`} href="/blog/">More articles</a>
+          {post.data.canonicalUrl && (
+            <p class={styles.crossPost}>
+              This article was originally published on <a href={post.data.canonicalUrl} rel="canonical">Medium</a> and
+              <a href={post.data.linkedinUrl ?? info.linkedin} rel="noopener noreferrer">LinkedIn</a>.
+            </p>
+          )}
+
+          <div class={styles.authorBox}>
+            <p class={styles.authorLabel}>Written by</p>
+            <p class={styles.authorName}><a href={PERSON_PATH}>{info.name}</a></p>
+            <p class={styles.authorAbout}>{info.about}</p>
+            <ul class={styles.authorLinks}>
+              <li><a href={PERSON_PATH}>About</a></li>
+              <li><a href={info.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href={info.medium} target="_blank" rel="noopener noreferrer">Medium</a></li>
+            </ul>
+          </div>
+
+          {(newer || older) && (
+            <nav class={styles.pager} aria-label="Adjacent articles">
+              {older && (
+                <a class={styles.pagerLink} href={`/blog/${older.id}/`}>
+                  <span class={styles.pagerDirection}>Older</span>
+                  <span class={styles.pagerTitle}>{older.data.title}</span>
+                </a>
+              )}
+              {newer && (
+                <a class={styles.pagerLink} href={`/blog/${newer.id}/`}>
+                  <span class={styles.pagerDirection}>Newer</span>
+                  <span class={styles.pagerTitle}>{newer.data.title}</span>
+                </a>
+              )}
+            </nav>
+          )}
+
+          {related.length > 0 && (
+            <section class={styles.related} aria-labelledby="related-title">
+              <h2 class={styles.relatedTitle} id="related-title">Related articles</h2>
+              <ul class={styles.relatedList}>
+                {related.map((other: Post) => (
+                  <li>
+                    <a class={styles.relatedLink} href={`/blog/${other.id}/`}>
+                      <span class={styles.relatedKind}>{kindLabels[other.data.kind]} · {domainLabels[other.data.domain]}</span>
+                      <span class={styles.relatedName}>{other.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div class={styles.nextSteps}>
+            <h2 class={styles.nextStepsTitle}>Want to talk?</h2>
+            <p class={styles.nextStepsText}>I'm open to platform engineering, data platform, and agent systems roles.</p>
+            <div class={styles.nextStepsActions}>
+              <a class={`${styles.button} ${styles.buttonPrimary}`} href={info.linkedin} target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a>
+              <a class={`${styles.button} ${styles.buttonOutline}`} href="/blog/">More articles</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </main>
 </Base>
+
+<!-- Copy buttons (this link, a code block). Inline script only; it loads nothing. -->
+<script is:inline>
+  (function () {
+    function copy(text, button) {
+      var original = button.getAttribute('data-label') || button.textContent;
+      button.setAttribute('data-label', original);
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = original; }, 1500);
+      }).catch(function () {
+        button.textContent = 'Press Ctrl+C';
+      });
+    }
+    document.addEventListener('click', function (event) {
+      var target = event.target.closest('.copy-link, .copy-code');
+      if (!target) return;
+      if (target.classList.contains('copy-link')) {
+        copy(target.getAttribute('data-url'), target);
+      } else {
+        var code = target.parentElement.querySelector('pre');
+        if (code) copy(code.innerText, target);
+      }
+    });
+  })();
+</script>

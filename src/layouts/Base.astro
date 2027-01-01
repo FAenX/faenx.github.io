@@ -17,9 +17,11 @@ export interface Props {
   image?: { url: string; width: number; height: number; alt: string };
   /** Article tags for Open Graph; `publishedTime` is an ISO date. */
   article?: { publishedTime: string; authorUrl: string; modifiedTime?: string };
+  /** RSS and JSON Feed autodiscovery for pages that carry articles. */
+  feed?: boolean;
 }
 
-const { title, description, path, keywords, jsonLd, markdownUrl, ogType, image, article } = Astro.props;
+const { title, description, path, keywords, jsonLd, markdownUrl, ogType, image, article, feed } = Astro.props;
 const SITE = 'https://faenx.github.io';
 // Every page shares one card unless it passes its own (articles pass theirs).
 // Rendered by `npm run social` into public/social/ and public/blog/social/.
@@ -74,6 +76,10 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     )}
     {markdownUrl && (
       <link rel="alternate" type="text/markdown" href={markdownUrl} />
+    )}
+    {feed && (
+      <link rel="alternate" type="application/rss+xml" title="Articles by Emmanuel K. Davidson" href="/blog/rss.xml" />
+      <link rel="alternate" type="application/feed+json" title="Articles by Emmanuel K. Davidson (JSON Feed)" href="/blog/feed.json" />
     )}
 
     <meta name="theme-color" content="#0f1412" />

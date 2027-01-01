@@ -9,6 +9,8 @@
  *     (errors; a missing dimension is a layout shift waiting to happen)
  *   - images other than the first on a page carry loading="lazy" (warning)
  *   - a unique, non-empty <title> and a meta description (errors)
+ *   - /blog/rss.xml and /blog/feed.json exist and list one entry per published
+ *     article, and every article page links to both as alternates (errors)
  *
  * Usage: npm run check:build   (after npm run build)
  * Exits 1 when any error is found. Warnings never fail the build.
@@ -59,7 +61,45 @@ for (const file of files) {
   });
 }
 
-for (const w of warnings) console.log(`warning: ${w}`);
-for (const e of errors) console.error(`error: ${e}`);
+/**
+ * Feeds: one entry per published article in each feed, and autodiscovery on
+ * every article page. `published` counts the non-draft articles in src/content.
+ */
+function checkFeeds(errors) {
+  const src = path.join(ROOT, 'src/content/blog');
+  const published = fs.readdirSync(src).filter((f) => f.endsWith('.md'))
+    .filter((f) => !/^draft:\s*true$/m.test(fs.readFileSync(path.join(src, f), 'utf8'))).length;
+
+  const rssPath = path.join(BUILD, 'blog/rss.xml');
+  const jsonPath = path.join(BUILD, 'blog/feed.json');
+  if (!fs.existsSync(rssPath) || !fs.existsSync(jsonPath)) {
+    errors.push('blog/rss.xml or blog/feed.json: missing feed');
+    return;
+  }
+  const rss = fs.readFileSync(rssPath, 'utf8');
+  const items = (rss.match(/<item>/g) ?? []).length;
+  if (items !== published) errors.push(`blog/rss.xml: ${items} items for ${published} published articles`);
+  if (/<&(?!amp;|lt;|gt;|quot;|apos;)/.test(rss)) errors.push('blog/rss.xml: unescaped ampersand');
+  let json;
+  try {
+    json = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  } catch (e) {
+    errors.push(`blog/feed.json: not valid JSON (${e.message})`);
+    return;
+  }
+  if (json.version !== 'https://jsonfeed.org/version/1.1') errors.push('blog/feed.json: not a JSON Feed 1.1 document');
+  if (json.items?.length !== published) errors.push(`blog/feed.json: ${json.items?.length} items for ${published} published articles`);
+
+  for (const slug of fs.readdirSync(src).map((f) => f.replace(/\.md$/, ''))) {
+    const page = path.join(BUILD, 'blog', slug, 'index.html');
+    if (!fs.existsSync(page)) continue;
+    const html = fs.readFileSync(page, 'utf8');
+    for (const href of ['/blog/rss.xml', '/blog/feed.json']) {
+      if (!html.includes(`href="${href}"`)) errors.push(`blog/${slug}/index.html: missing feed alternate ${href}`);
+    }
+  }
+}
+
+checkFeeds(errors);
 console.log(`\ncheck:build: ${files.length} pages, ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);
