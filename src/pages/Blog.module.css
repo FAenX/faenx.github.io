@@ -450,6 +450,127 @@
   color: var(--accent);
 }
 
+/* Comments: read from the article's GitHub issue at build time. */
+.comments {
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.commentsTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+
+.commentsNote {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  margin-bottom: var(--space-4);
+}
+
+.commentList {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-8) 0 0;
+}
+
+.comment {
+  padding: var(--space-5);
+  border: 1px solid var(--hairline);
+}
+
+.comment + .comment {
+  margin-top: var(--space-4);
+}
+
+.commentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+  margin-bottom: var(--space-2);
+}
+
+.commentMeta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.commentMeta a:hover {
+  text-decoration: underline;
+}
+
+/* The rendered comment (markdown to HTML at build time; see src/lib/comments.ts
+   for what a comment may contain). Images and headings never appear here. */
+.commentBody {
+  overflow-wrap: anywhere;
+}
+
+.commentBody :global(p),
+.commentBody :global(ul),
+.commentBody :global(ol),
+.commentBody :global(blockquote),
+.commentBody :global(pre) {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.commentBody > :global(:last-child) {
+  margin-bottom: 0;
+}
+
+.commentBody :global(.comment-heading) {
+  font-weight: 600;
+}
+
+.commentBody :global(a) {
+  color: var(--accent);
+}
+
+.commentBody :global(ul),
+.commentBody :global(ol) {
+  padding-left: 20px;
+}
+
+.commentBody :global(blockquote) {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.commentBody :global(pre) {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-elevated);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.commentBody :global(code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.commentBody :global(table) {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.commentBody :global(th),
+.commentBody :global(td) {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--hairline);
+  text-align: left;
+}
+
 .articleCard {
   padding: var(--space-6);
   background-color: var(--bg-alt);

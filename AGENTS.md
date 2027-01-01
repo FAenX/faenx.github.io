@@ -86,6 +86,7 @@ src/
     Base.astro       # HTML head, SEO meta, JSON-LD, inline theme and consent scripts, GA, markdown alternate links
   components/
     ArticleCard.astro  # one article as a card (title link, kind and domain chips, reading time, optional tags); shared by every article list
+    ArticleComments.astro  # the article's comments and like count as read from GitHub at build time, with the link to comment on GitHub
     SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy, scroll-to-top
     CookieConsent.astro  # consent banner with an inline script; sets the GA consent state
     HomeSections.astro  # homepage sections (hero, projects, about, domains, proof points, publications, contact)
@@ -98,6 +99,7 @@ src/
     blog/rss.xml.ts, blog/feed.json.ts   # RSS 2.0 and JSON Feed 1.1, one entry per published article
     lib/blog.ts          # shared article helpers: labels, reading time, tag slugs, related and adjacent articles
     lib/code-copy.mjs   # markdown plugin: a Copy button beside each code block (handled by the inline script on the article page)
+    lib/comments.ts   # article comments and likes, read at build time from the article's public GitHub issue (matched by the article URL in the issue body) and rendered to HTML under the safety rules in `renderComment`; no browser-side code or requests
     expertise/[slug].astro  # one landing page per domain (slugs from searchPages.ts)
     privacy.astro            # privacy and cookie policy
     404.astro                # not found
@@ -180,7 +182,8 @@ Content and design decisions are recorded in the contract-engineering store at `
 
 | Decision | Spec | Commit | Why |
 |---|---|---|---|
-| Blog phase 1: RSS and JSON feeds, domain, kind and topic pages, table of contents, reading time, share and copy buttons, author box, previous, next and related articles. Tags are a new `tags` frontmatter field with skill names only; comments and likes are deferred to a later decision | `2027-01-01-blog-feeds-topics-contents-sharing-no-third-party-scripts.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner accepted the implemented change on 2027-01-01. No new packages, external scripts, cookies or requests were added; the only new script is inline, for the copy buttons, so the privacy page and the Lighthouse budgets are unchanged |
+| Comments and likes are public GitHub issues in this repository, one per article, read at build time and shown with a link to comment on GitHub; a nightly run of the deploy workflow republishes new comments. No comment service, script, cookie or browser request; the privacy page states where comments live | `2027-01-01-blog-comments-as-github-issues-read-at-build-time.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner chose to proceed with the build-time GitHub option over a live comment widget on 2027-01-01, keeping the no-script, no-cookie rule and the Lighthouse budgets. Commenters sign in to GitHub; avatars are not shown |
+| Blog phase 1: RSS and JSON feeds, domain, kind and topic pages, table of contents, reading time, share and copy buttons, author box, previous, next and related articles. Tags are a new `tags` frontmatter field with skill names only; comments and likes are a later decision | `2027-01-01-blog-feeds-topics-contents-sharing-no-third-party-scripts.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner accepted the implemented change on 2027-01-01. No new packages, external scripts, cookies or requests were added; the only new script is inline, for the copy buttons, so the privacy page and the Lighthouse budgets are unchanged |
 | Guides are the default article kind; topics centre on architecture, infrastructure and enterprise systems | `2026-12-31-guide-is-the-default-article-kind-architecture-infrastructure-enterprise-topics.md` | `eb16fbe` | Owner approved the first guide's style ("Architecting Enterprise Sign-In and Authorization") and asked that future articles follow it |
 | Evidence-only proof points: unconfirmed metrics (60–80% networking cost, DORA 2/week → 8/day, lead time 2 days → 25 minutes) removed from site, CV, and LinkedIn; section 03 now links every claim to a public source | `2026-12-13-evidence-only-proof-points-remove-unconfirmed-metrics-link-every-claim.md` | `2278d19` | Owner could not confirm the metrics; they were AI-fabricated quantifications of real scale-to-zero work. Only checkable claims remain. |
 | Proof points reworked to generalized capability statements (case-study shape per professional portfolio patterns); portfolio and article contracts added | `2026-12-13-blog-article-domain-level-lessons-from-the-contract-engineering-record-work.md` | `f6e42d1` | Owner direction: generalizations based on specifics, not raw evidence rows. Contracts codify researched professional patterns so future sessions follow them. |
@@ -211,4 +214,4 @@ The Rusha platform engineering work is documented in work packets under the cont
 
 ## Deployment
 
-The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. The build output is `build/`. The workflow runs `npm run test`, `npm run check`, `npm run build`, `npm run check:build`, and Lighthouse CI (`lighthouserc.json`); a failure in any of them stops the deploy. Deploys happen only through the GitHub Actions workflow; there is no manual deploy script.
+The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on push to `main`, and once a night (`schedule` in the same workflow) so comments added on GitHub since the last push appear on the articles; `src/lib/comments.ts` reads them at build time, with the workflow's `GITHUB_TOKEN` for the API limit. The build output is `build/`. The workflow runs `npm run test`, `npm run check`, `npm run build`, `npm run check:build`, and Lighthouse CI (`lighthouserc.json`); a failure in any of them stops the deploy. Deploys happen only through the GitHub Actions workflow; there is no manual deploy script.

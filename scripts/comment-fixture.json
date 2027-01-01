@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "number": 9001,
+      "html_url": "https://github.com/FAenX/faenx.github.io/issues/9001",
+      "title": "Comments: Why We Deleted Our Metrics Exporter",
+      "body": "Comments for \"Why We Deleted Our Metrics Exporter\"\n\nhttps://faenx.github.io/blog/why-we-deleted-our-metrics-exporter/",
+      "comments": 3,
+      "reactions": { "plus_one": 4, "heart": 1 }
+    }
+  ],
+  "comments": {
+    "9001": [
+      {
+        "user": { "login": "sample-reader", "html_url": "https://github.com/sample-reader" },
+        "created_at": "2027-01-02T08:15:00Z",
+        "html_url": "https://github.com/FAenX/faenx.github.io/issues/9001#issuecomment-1",
+        "body": "We hit the same stall with **zero replicas** and a queue-depth metric.\n\nWhat decided the 30 minute idle window? [Our runbook](https://example.com/runbook) uses five."
+      },
+      {
+        "user": { "login": "hostile-input", "html_url": "https://github.com/hostile-input" },
+        "created_at": "2027-01-02T09:00:00Z",
+        "html_url": "https://github.com/FAenX/faenx.github.io/issues/9001#issuecomment-2",
+        "body": "<script>alert('xss')</script><img src=x onerror=alert(1)>\n\n# A heading\n\n[bad link](javascript:alert(1)) and [data](data:text/html,hi) and [ok](https://example.org)\n\n![tracker](https://tracker.example/pixel.png)"
+      },
+      {
+        "user": null,
+        "created_at": "2027-01-02T10:30:00Z",
+        "html_url": "https://github.com/FAenX/faenx.github.io/issues/9001#issuecomment-3",
+        "body": "```\nqueue_depth > 0 for 60s\n```\n\n> Quoting the article: *fail fast*."
+      }
+    ]
+  }
+}

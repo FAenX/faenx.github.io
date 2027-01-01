@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArticleComments from '../../components/ArticleComments.astro';
+import { discussions } from '../../lib/comments';
 import { info } from '../../data/data';
 import { displayDate } from '../../lib/dates';
 import {
@@ -36,6 +38,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const { newer, older } = neighbours(post, posts);
 const related = relatedPosts(post, posts);
+const discussion = (await discussions()).get(post.id);
 
 void domainLabels; // replaced by the import below
 
@@ -208,6 +211,8 @@ const breadcrumbSchema = {
               </ul>
             </section>
           )}
+
+          <ArticleComments title={post.data.title} url={`${SITE}${blogPath}`} discussion={discussion} />
 
           <div class={styles.nextSteps}>
             <h2 class={styles.nextStepsTitle}>Want to talk?</h2>

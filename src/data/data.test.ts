@@ -13,6 +13,7 @@ import {
   type Project,
 } from "./data";
 import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGen";
+import { slugOf, newIssueUrl, COMMENTS_REPO, renderComment, loadDiscussions } from "../lib/comments";
 
 const blogDir = path.join(process.cwd(), "src/content/blog");
 
@@ -390,8 +391,71 @@ describe("portfolio data", () => {
     }
   });
 
-  it("proof points are generalized capability statements grounded in real work", () => {
-    expect(proofPoints.length).toBeGreaterThanOrEqual(4);
+  it("a comment issue is matched to its article by the article URL in its body, and the privacy page covers comments", () => {
+    expect(slugOf("Comments for a post\nhttps://faenx.github.io/blog/why-we-deleted-our-metrics-exporter/")).toBe("why-we-deleted-our-metrics-exporter");
+    expect(slugOf("https://faenx.github.io/blog/")).toBeNull();
+    expect(slugOf("https://medium.com/@x/some-post")).toBeNull();
+    const link = new URL(newIssueUrl('A Title', 'https://faenx.github.io/blog/a-title/'));
+    expect(link.origin + link.pathname).toBe(`https://github.com/${COMMENTS_REPO}/issues/new`);
+    expect(link.searchParams.get('body')).toContain('https://faenx.github.io/blog/a-title/');
+    const privacy = fs.readFileSync(path.join(process.cwd(), 'src/pages/privacy.astro'), 'utf-8');
+    expect(privacy).toContain('Comments and likes');
+    expect(privacy).toContain(COMMENTS_REPO);
+  });
+
+  it("a comment is rendered to HTML with raw HTML, unsafe links and images removed, and no headings", async () => {
+    const hostile = [
+      "<script>alert(1)</script><img src=x onerror=alert(1)>",
+      "**bold** and <b>raw bold</b>",
+      "# Heading in a comment",
+      "[bad](javascript:alert(1)) [data](data:text/html,hi) [ok](https://example.org/page?a=1&b=2) [path](/blog/) [mail](mailto:a@b.c)",
+      "![tracker](https://tracker.example/pixel.png)",
+      "<https://auto.link>",
+      "- [ ] task",
+      "| a | b |\n|---|---|\n| 1 | 2 |",
+      "```\nif (x < 1) { go(); }\n```",
+      "> quoted *text*",
+    ].join("\n\n");
+    const html = await renderComment(hostile);
+    const lower = html.toLowerCase();
+    for (const forbidden of ["<script", "onerror", "<img", "javascript:", "data:text", "tracker.example", "<b>", "<h1", "<h2", "<h3"]) {
+      expect(lower, `rendered comment contains ${forbidden}`).not.toContain(forbidden);
+    }
+    // Markdown that is safe keeps its meaning.
+    expect(html).toContain("<strong>bold</strong>");
+    expect(html).toContain('class="comment-heading"');
+    expect(html).toContain("Heading in a comment");
+    expect(html).toContain('<span>bad</span>');
+    expect(html).toContain('<a href="https://example.org/page?a=1&amp;b=2" rel="nofollow noopener noreferrer">ok</a>');
+    expect(html).toContain('<a href="mailto:a@b.c"');
+    expect(html).toContain('<a href="https://auto.link"');
+    expect(html).toContain("contains-task-list");
+    expect(html).toContain("<table>");
+    expect(html).toContain("<pre><code>if (x &lt; 1)");
+    expect(html).toContain("<blockquote>");
+  });
+
+  it("the comment fixture loads into the discussion shape the page renders (same path as the live API)", async () => {
+    process.env.COMMENTS_FIXTURE = path.join(process.cwd(), "scripts/comment-fixture.json");
+    try {
+      const discussions = await loadDiscussions();
+      const discussion = discussions.get("why-we-deleted-our-metrics-exporter");
+      expect(discussion, "the fixture issue matches its article by the article URL in its body").toBeDefined();
+      expect(discussions.size).toBe(1);
+      expect(discussion!.likes).toBe(4);
+      expect(discussion!.issueNumber).toBe(9001);
+      expect(discussion!.comments.map((c) => c.author)).toEqual(["sample-reader", "hostile-input", "[deleted]"]);
+      expect(discussion!.comments[0].html).toContain("<strong>zero replicas</strong>");
+      const hostile = discussion!.comments[1].html.toLowerCase();
+      expect(hostile).not.toContain("<script");
+      expect(hostile).not.toContain("javascript:");
+      expect(hostile).not.toContain("<img");
+    } finally {
+      delete process.env.COMMENTS_FIXTURE;
+    }
+  });
+
+  it("proof points are generalized capability statements grounded in real work", () => {    expect(proofPoints.length).toBeGreaterThanOrEqual(4);
     const groundingRe = /Rusha-Corp|One World Analytics|platforms/i;
     for (const row of proofPoints) {
       expect(

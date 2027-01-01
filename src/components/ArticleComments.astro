@@ -1,0 +1,48 @@
+---
+/**
+ * The comments and likes of one article, as the build read them from the
+ * article's public GitHub issue (see src/lib/comments.ts). No script, no
+ * request from the browser: the links go to GitHub, where a comment is added.
+ */
+import type { ArticleDiscussion } from '../lib/comments';
+import { newIssueUrl } from '../lib/comments';
+import { displayDate } from '../lib/dates';
+import styles from '../pages/Blog.module.css';
+
+interface Props {
+  title: string;
+  /** The canonical article URL, which identifies the issue. */
+  url: string;
+  discussion: ArticleDiscussion | undefined;
+}
+
+const { title, url, discussion } = Astro.props;
+const count = discussion?.comments.length ?? 0;
+const likes = discussion?.likes ?? 0;
+---
+
+<section class={styles.comments} aria-labelledby="comments-title">
+  <h2 class={styles.commentsTitle} id="comments-title">Comments{count > 0 && ` (${count})`}</h2>
+  <p class={styles.commentsNote}>
+    Comments and likes for this article live in a public issue on GitHub.
+    {' '}
+    {likes > 0 && <span>{likes} {likes === 1 ? 'person has' : 'people have'} given it a thumbs-up there.{' '}</span>}
+    To add one, you sign in to GitHub.
+  </p>
+  <a class={`${styles.button} ${styles.buttonOutline}`} href={discussion?.issueUrl ?? newIssueUrl(title, url)} rel="noopener noreferrer">
+    {discussion ? 'Comment on GitHub' : 'Start the discussion on GitHub'}
+  </a>
+  {count > 0 && (
+    <ol class={styles.commentList}>
+      {discussion!.comments.map((comment) => (
+        <li class={styles.comment}>
+          <p class={styles.commentMeta}>
+            <a href={comment.authorUrl} rel="noopener noreferrer">{comment.author}</a>
+            <time datetime={comment.date}>{displayDate(comment.date)}</time>
+          </p>
+          <div class={styles.commentBody}><Fragment set:html={comment.html} /></div>
+        </li>
+      ))}
+    </ol>
+  )}
+</section>

@@ -7,6 +7,7 @@
 - `npm run test` runs the vitest guards in `src/data/data.test.ts` (banned metrics, banned tool names, proof-point shape, `diagrams` on projects and article-diagram targets, SVG text checks). Run it after any content change. When a mistake should never repeat, the fix is a new guard in that file, not a reminder.
 - `npm run check` then `npm run build` after any change under `src/`. The build also writes the markdown copies, `llms.txt`, and `llms-full.txt` into `build/`; grep there when a content test fails and the cause is not obvious in `src/`.
 - `npm run check:build` after the build. It checks the rendered HTML (image dimensions and alt text, unique titles, meta descriptions) and is part of CI.
+- To see the comments section with data before an article has a real issue: `COMMENTS_FIXTURE=scripts/comment-fixture.json npm run build`. The fixture holds one issue and three comments (one hostile) in the GitHub API's shape; the build reads it instead of the network. The renderer's safety rules are tested against hostile input in `src/data/data.test.ts`. CI never sets the variable, so a fixture build is never deployed.
 - `npm run diagrams:arch` renders the architecture figures (projects and articles) and runs `diagrams/check_arch.py`.
 - Deploys happen only through GitHub Actions on push to `main`. There is no manual deploy; do not add one.
 - Leave changes in the working tree for the owner to review unless asked to commit. Recorded decisions in AGENTS.md show the owner reviews before merge.

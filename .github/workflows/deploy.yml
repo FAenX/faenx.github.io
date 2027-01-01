@@ -4,6 +4,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # Article comments are read from GitHub at build time (src/lib/comments.ts),
+  # so a nightly run republishes the site with comments added since the last push.
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +48,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Raises the GitHub API read limit for the build-time comment fetch.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Rendered-HTML rules: image dimensions and alt text, unique titles,
       # meta descriptions (docs/web_standards_research.md).
