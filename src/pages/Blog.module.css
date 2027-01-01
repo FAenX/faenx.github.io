@@ -121,6 +121,93 @@
   text-decoration: underline;
 }
 
+/* Index: the starting article, browse chips, then one section per domain. */
+.featured {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  border: 1px solid var(--accent);
+  background-color: var(--bg-alt);
+}
+
+.featuredLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.featuredTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.featuredLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featuredLink:hover {
+  color: var(--accent);
+}
+
+.featuredDescription {
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  line-height: 1.7;
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+}
+
+.featuredMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+}
+
+.seriesLine,
+.seriesParts {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.seriesParts {
+  padding-left: 20px;
+}
+
+.seriesParts a {
+  color: var(--accent);
+}
+
+/* "Was this useful?" */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.feedbackQuestion {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.feedbackThanks {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
 /* Index: browse chips, then one section per domain. */
 .browse {
   margin-bottom: var(--space-10);
@@ -590,6 +677,7 @@
 }
 
 .articleDate {
+  white-space: nowrap;
   color: var(--text-dim);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -864,6 +952,40 @@
 
 .buttonPrimary:hover {
   background-color: var(--accent-dark);
+}
+
+/* Paper: the article and its figures, without the page around it. */
+@media print {
+  .backButton,
+  .toc,
+  .shareRow,
+  .crossPost,
+  .authorLinks,
+  .pager,
+  .related,
+  .feedback,
+  .nextSteps,
+  .comments,
+  .browse {
+    display: none !important;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .container {
+    border: none;
+    max-width: none;
+  }
+
+  .articleLayout {
+    display: block;
+  }
+
+  :global(.copy-code) {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {

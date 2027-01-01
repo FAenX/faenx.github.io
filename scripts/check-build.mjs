@@ -9,6 +9,10 @@
  *     (errors; a missing dimension is a layout shift waiting to happen)
  *   - images other than the first on a page carry loading="lazy" (warning)
  *   - a unique, non-empty <title> and a meta description (errors)
+ *   - every page carries the site footer (error)
+ *   - the sitemap gives article pages their own date and other pages none (errors)
+ *   - every internal link (href="/..." or src="/...") resolves to a built page
+ *     or file (errors; a renamed route would otherwise break silently)
  *   - /blog/rss.xml and /blog/feed.json exist and list one entry per published
  *     article, and every article page links to both as alternates (errors)
  *
@@ -51,6 +55,8 @@ for (const file of files) {
 
   if (!/<meta\s+name="description"\s+content="[^"]+"/.test(html)) errors.push(`${rel}: missing meta description`);
 
+  if (!html.includes('id="site-footer"')) errors.push(`${rel}: missing the site footer`);
+
   const imgs = html.match(/<img\b[^>]*>/g) ?? [];
   imgs.forEach((tag, i) => {
     const where = `${rel}: ${tag.slice(0, 80)}`;
@@ -59,6 +65,57 @@ for (const file of files) {
     if (!/\bheight="\d+"/.test(tag)) errors.push(`${where}: missing height`);
     if (i > 0 && !/loading="lazy"/.test(tag)) warnings.push(`${where}: below the first image but not loading="lazy"`);
   });
+}
+
+/**
+ * Sitemap dates: an article page carries its `updated` or `date` from the
+ * frontmatter as lastmod; every other page carries no lastmod at all.
+ */
+function checkSitemapDates(errors) {
+  const sitemapFile = fs.readdirSync(BUILD).find((f) => /^sitemap-\d+\.xml$/.test(f));
+  if (!sitemapFile) { errors.push('sitemap: not found under build/'); return; }
+  const xml = fs.readFileSync(path.join(BUILD, sitemapFile), 'utf8');
+  const articles = fs.readdirSync(path.join(ROOT, 'src/content/blog')).filter((f) => f.endsWith('.md'));
+  const seen = new Set();
+  for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]*)<\/lastmod>)?/g)) {
+    const [, loc, lastmod] = m;
+    // Only an article's own page counts; /blog/guides/ and /blog/tags/ are lists.
+    const candidate = loc.match(/\/blog\/([^/]+)\/$/)?.[1];
+    const slug = candidate && articles.includes(`${candidate}.md`) ? candidate : undefined;
+    if (slug) seen.add(slug);
+    if (!slug) { if (lastmod) errors.push(`sitemap: ${loc} has a lastmod (${lastmod}); only articles carry one`); continue; }
+    const fm = fs.readFileSync(path.join(ROOT, 'src/content/blog', `${slug}.md`), 'utf8');
+    const expected = /^updated:\s*"?(\d{4}-\d{2}-\d{2})/m.exec(fm)?.[1] ?? /^date:\s*"?(\d{4}-\d{2}-\d{2})/m.exec(fm)?.[1];
+    if (!lastmod || new Date(lastmod).toISOString() !== new Date(`${expected}T00:00:00Z`).toISOString()) errors.push(`sitemap: ${loc} lastmod ${lastmod ?? 'missing'} (expected ${expected})`);
+  }
+  for (const a of articles) {
+    const slug = a.replace(/\.md$/, '');
+    if (!seen.has(slug)) errors.push(`sitemap: article ${slug} missing`);
+  }
+}
+
+/**
+ * Internal links: every href or src that starts with a single "/" must point at
+ * a built page (a directory's index.html), a built file, or a route the site
+ * serves from elsewhere (none today). Anchors and query strings are ignored.
+ */
+function checkInternalLinks(errors) {
+  const seen = new Set();
+  for (const file of htmlFiles(BUILD)) {
+    const html = fs.readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/\b(?:href|src)="(\/[^"#?]*)/g)) {
+      const target = m[1];
+      const key = `${path.relative(BUILD, file)} -> ${target}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const abs = path.join(BUILD, decodeURIComponent(target));
+      const isDir = fs.existsSync(abs) && fs.statSync(abs).isDirectory();
+      const ok = isDir
+        ? fs.existsSync(path.join(abs, 'index.html'))
+        : fs.existsSync(abs) || fs.existsSync(`${abs}.html`);
+      if (!ok) errors.push(`broken internal link: ${key}`);
+    }
+  }
 }
 
 /**
@@ -101,5 +158,9 @@ function checkFeeds(errors) {
 }
 
 checkFeeds(errors);
+checkInternalLinks(errors);
+checkSitemapDates(errors);
+
+/** The footer is the one place on every page that offers the feeds and the contact link. */
 console.log(`\ncheck:build: ${files.length} pages, ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);

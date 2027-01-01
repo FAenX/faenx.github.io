@@ -56,11 +56,15 @@ async function main() {
   await render(path.resolve(ROOT, 'public/social/default.png'), { kicker: info.title, title: info.name, author: firstSentence, line: info.title, site: 'faenx.github.io' });
   console.log('  public/social/default.png');
 
+  const manifest: Record<string, { title: string; date: string }> = {};
   for (const file of fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md')).sort()) {
     const fm = frontmatter(path.join(ARTICLES, file));
     if (fm.draft === true) continue;
     const slug = file.replace(/\.md$/, '');
     const out = path.resolve(ROOT, 'public/blog/social', `${slug}.png`);
+    // The card carries the title as it was rendered. The manifest records it
+    // so a test can tell when a card is stale (a retitled article).
+    manifest[slug] = { title: String(fm.title), date: String(fm.date ?? '') };
     await render(out, {
       kicker: DOMAIN_LABELS[String(fm.domain)] ?? 'Article',
       title: String(fm.title),
@@ -70,6 +74,8 @@ async function main() {
     });
     console.log(`  public/blog/social/${slug}.png`);
   }
+  fs.writeFileSync(path.resolve(ROOT, 'public/blog/social/manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  console.log('  public/blog/social/manifest.json');
 }
 
 main().catch((error) => {

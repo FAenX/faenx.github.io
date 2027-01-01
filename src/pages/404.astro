@@ -1,6 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import styles from '../pages/SearchPages.module.css';
+import blogStyles from '../pages/Blog.module.css';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getPosts } from '../lib/blog';
+
+// The newest guides, as a way onward from a dead link.
+const guides = (await getPosts()).filter((post) => post.data.kind === 'guide').slice(0, 3);
 ---
 
 <Base
@@ -19,7 +25,16 @@ import styles from '../pages/SearchPages.module.css';
       <div class={styles.cta}>
         <a class={`${styles.button} ${styles.buttonPrimary}`} href="/">Back home</a>
         <a class={`${styles.button} ${styles.buttonSecondary}`} href="/#projects">Browse projects</a>
+        <a class={`${styles.button} ${styles.buttonSecondary}`} href="/blog/">All articles</a>
       </div>
+      {guides.length > 0 && (
+        <section class={blogStyles.domainSection} aria-labelledby="not-found-guides">
+          <h2 class={blogStyles.domainTitle} id="not-found-guides">Or start with a guide</h2>
+          <div class={blogStyles.articleList}>
+            {guides.map((post) => <ArticleCard post={post} domain={false} />)}
+          </div>
+        </section>
+      )}
     </section>
   </main>
 </Base>

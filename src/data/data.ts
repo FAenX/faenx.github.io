@@ -314,6 +314,20 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    title: "Architecting Enterprise Sign-In and Authorization",
+    description:
+      "How to architect enterprise sign-in through the identity provider a customer already runs, and how a role change reaches an application with no manual step.",
+    url: "https://faenx.github.io/blog/architecting-enterprise-sign-in-and-authorization/",
+    date: "2026-12-31",
+  },
+  {
+    title: "Adding One Column: Why a Schema Change Touches Nine Areas of a Data Platform",
+    description:
+      "How to add one column without breaking earlier rows, consumers or access rules: the nine areas a data platform changes and the order that keeps it safe.",
+    url: "https://faenx.github.io/blog/adding-one-column-why-a-schema-change-touches-nine-areas/",
+    date: "2026-12-31",
+  },
+  {
     title: "Your Engineering Records Are a Production System",
     description:
       "Process records rot like production data: locks pinned to dead refs, evidence referenced by paths nobody resolves, ownership recorded as a bare string. They need the same architecture: validation, integrity, identity, and garbage collection.",

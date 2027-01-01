@@ -7,7 +7,7 @@ import { info } from '../../data/data';
 import { displayDate } from '../../lib/dates';
 import {
   readingDuration, readingMinutes, wordCount, domainLabels, kindLabels, neighbours, relatedPosts,
-  slugifyTag, tagPath, type Post,
+  slugifyTag, tagPath, seriesParts, type Post,
 } from '../../lib/blog';
 
 const PERSON_PATH = '/emmanuel-davidson/';
@@ -38,6 +38,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const { newer, older } = neighbours(post, posts);
 const related = relatedPosts(post, posts);
+const parts = seriesParts(post, posts);
 const discussion = (await discussions()).get(post.id);
 
 void domainLabels; // replaced by the import below
@@ -138,6 +139,18 @@ const breadcrumbSchema = {
                 {post.data.updated && <span>Updated <time datetime={post.data.updated}>{displayDate(post.data.updated)}</time></span>}
               </span>
             </p>
+            {post.data.series && (
+              <p class={styles.seriesLine}>
+                Part {post.data.series.order} of {post.data.series.name}
+              </p>
+            )}
+            {parts.length > 0 && (
+              <ul class={styles.seriesParts}>
+                {parts.map((part: Post) => (
+                  <li><a href={`/blog/${part.id}/`}>Part {part.data.series!.order}: {part.data.title}</a></li>
+                ))}
+              </ul>
+            )}
             {post.data.tags.length > 0 && (
               <ul class={styles.tagList}>
                 {post.data.tags.map((tag) => (
@@ -214,6 +227,13 @@ const breadcrumbSchema = {
 
           <ArticleComments title={post.data.title} url={`${SITE}${blogPath}`} discussion={discussion} />
 
+          <p class={styles.feedback} id="feedback" data-article={post.id}>
+            <span class={styles.feedbackQuestion}>Was this useful?</span>
+            <button class={`${styles.button} ${styles.buttonOutline} ${styles.feedbackButton}`} type="button" data-answer="yes">Yes</button>
+            <button class={`${styles.button} ${styles.buttonOutline} ${styles.feedbackButton}`} type="button" data-answer="no">Could be clearer</button>
+            <span class={`${styles.feedbackThanks} feedback-thanks`} hidden>Thank you.</span>
+          </p>
+
           <div class={styles.nextSteps}>
             <h2 class={styles.nextStepsTitle}>Want to talk?</h2>
             <p class={styles.nextStepsText}>I'm open to platform engineering, data platform, and agent systems roles.</p>
@@ -241,6 +261,24 @@ const breadcrumbSchema = {
         button.textContent = 'Press Ctrl+C';
       });
     }
+    // "Was this useful?": one analytics event under the visitor's consent
+    // (GA is already blocked for anyone who declined; no storage here).
+    document.addEventListener('click', function (event) {
+      var feedback = event.target.closest('[data-answer]');
+      if (feedback) {
+        var block = document.getElementById('feedback');
+        if (window.gtag && localStorage.getItem('cookie-consent') !== 'denied') {
+          window.gtag('event', 'article_feedback', {
+            article: block.getAttribute('data-article'),
+            answer: feedback.getAttribute('data-answer'),
+          });
+        }
+        block.querySelectorAll('[data-answer]').forEach(function (b) { b.hidden = true; });
+        block.querySelector('.feedback-thanks').hidden = false;
+        return;
+      }
+    });
+
     document.addEventListener('click', function (event) {
       var target = event.target.closest('.copy-link, .copy-code');
       if (!target) return;

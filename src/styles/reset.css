@@ -106,3 +106,14 @@ ul, ol {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Paper: the page without its navigation, consent banner and footer. */
+@media print {
+  #site-nav,
+  #cookie-banner,
+  #site-footer,
+  .skip-link,
+  #scroll-top {
+    display: none !important;
+  }
+}

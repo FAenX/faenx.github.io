@@ -225,3 +225,15 @@
 .archDiagram {
   max-width: none;
 }
+
+/* Articles that link to this project (cards). */
+.projectArticles {
+  margin-top: var(--space-10);
+}
+
+.projectArticleList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+  text-align: left;
+}

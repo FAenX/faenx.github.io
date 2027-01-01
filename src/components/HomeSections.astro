@@ -1,6 +1,11 @@
 ---
 import { info, projects, domains, proofPoints, publications, certifications } from '../data/data';
 import { personPage } from '../data/searchPages';
+import ArticleCard from './ArticleCard.astro';
+import { getPosts } from '../lib/blog';
+
+// The three newest articles on this site, as cards, ahead of the full list.
+const latestArticles = (await getPosts()).slice(0, 3);
 import styles from '../components/HomeSections.module.css';
 
 const featuredProjects = projects;
@@ -207,6 +212,9 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
     <p class={styles.sectionLabel}>{sectionNum(6)}/Publications</p>
     <h2 class={styles.sectionTitle}>Publications.</h2>
     <p class={styles.sectionIntro}>Technical writing on Kubernetes, data engineering, agent systems, and API design.</p>
+    <div class={styles.latestArticles}>
+      {latestArticles.map((post) => <ArticleCard post={post} domain={false} tags />)}
+    </div>
     <ul class={styles.pubPlainList}>
       {sortedPublications.map((pub) => (
         <li class={styles.pubPlainItem}>
@@ -215,6 +223,7 @@ const sectionNum = (n: number) => String(n).padStart(2, '0');
         </li>
       ))}
     </ul>
+    <p class={styles.sectionIntro}><a class={styles.pubAllLink} href="/blog/">All articles</a>, with topics and feeds.</p>
   </section>
 
   {/* 07 — Contact */}

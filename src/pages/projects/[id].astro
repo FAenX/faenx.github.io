@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { projects, info } from '../../data/data';
 import { diagramSize } from '../../lib/diagram-images.mjs';
 import styles from '../../pages/ProjectDetail.module.css';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getPosts, postsAboutProject } from '../../lib/blog';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -18,6 +20,7 @@ if (!project) {
 }
 
 const projectPath = `/projects/${project.id}/`;
+const articles = postsAboutProject(project.id, await getPosts());
 const metaDesc = project.metaDescription ?? project.description;
 const isLivePlatform = project.id === 'tierraviva' || project.id === 'rusha';
 const liveLabel = isLivePlatform ? 'Visit platform' : 'Live Demo';
@@ -141,6 +144,15 @@ const breadcrumbSchema = {
           )}
         </div>
       </div>
+
+      {articles.length > 0 && (
+        <section class={styles.projectArticles} aria-labelledby="project-articles-title">
+          <h2 class={styles.nextStepsTitle} id="project-articles-title">Articles about this project</h2>
+          <div class={styles.projectArticleList}>
+            {articles.map((post) => <ArticleCard post={post} domain={false} />)}
+          </div>
+        </section>
+      )}
 
       <div class={styles.nextSteps}>
         <h2 class={styles.nextStepsTitle}>Want to talk?</h2>

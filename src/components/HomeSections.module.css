@@ -715,3 +715,20 @@
     right: 16px;
   }
 }
+
+/* Latest articles (cards) ahead of the publications list. */
+.latestArticles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.pubAllLink {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pubAllLink:hover {
+  text-decoration: underline;
+}

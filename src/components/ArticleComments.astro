@@ -27,9 +27,9 @@ const likes = discussion?.likes ?? 0;
     Comments and likes for this article live in a public issue on GitHub.
     {' '}
     {likes > 0 && <span>{likes} {likes === 1 ? 'person has' : 'people have'} given it a thumbs-up there.{' '}</span>}
-    To add one, you sign in to GitHub.
+    To add one, you sign in to GitHub. The link opens in a new tab, so this page stays open.
   </p>
-  <a class={`${styles.button} ${styles.buttonOutline}`} href={discussion?.issueUrl ?? newIssueUrl(title, url)} rel="noopener noreferrer">
+  <a class={`${styles.button} ${styles.buttonOutline}`} href={discussion?.issueUrl ?? newIssueUrl(title, url)} target="_blank" rel="noopener noreferrer">
     {discussion ? 'Comment on GitHub' : 'Start the discussion on GitHub'}
   </a>
   {count > 0 && (

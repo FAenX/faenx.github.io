@@ -14,6 +14,7 @@ import {
 } from "./data";
 import { homeMarkdown, personMarkdown, llmsTxt, llmsFullTxt } from "./markdownGen";
 import { slugOf, newIssueUrl, COMMENTS_REPO, renderComment, loadDiscussions } from "../lib/comments";
+import { publishedArticleFiles } from "../lib/articles-files";
 
 const blogDir = path.join(process.cwd(), "src/content/blog");
 
@@ -452,6 +453,26 @@ describe("portfolio data", () => {
       expect(hostile).not.toContain("<img");
     } finally {
       delete process.env.COMMENTS_FIXTURE;
+    }
+  });
+
+  it("every published article is listed in publications with its own URL and date (the home page and person page read that list)", () => {
+    const articles = publishedArticleFiles();
+    expect(articles.length).toBeGreaterThanOrEqual(5);
+    for (const article of articles) {
+      const pub = publications.find((p) => p.url === `https://faenx.github.io/blog/${article.id}/`);
+      expect(pub, `publications has no entry for ${article.id}`).toBeDefined();
+      expect(pub!.title).toBe(article.title);
+      expect(pub!.date, `publication date of ${article.id}`).toBe(article.date);
+    }
+  });
+
+  it("exactly one published article is the starting point, and every link-preview card matches its article's title", () => {
+    const featured = publishedArticleFiles().filter((a) => a.featured);
+    expect(featured.map((a) => a.id)).toEqual(["architecting-enterprise-sign-in-and-authorization"]);
+    const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/blog/social/manifest.json"), "utf-8")) as Record<string, { title: string }>;
+    for (const article of publishedArticleFiles()) {
+      expect(manifest[article.id]?.title, `run npm run social: stale card for ${article.id}`).toBe(article.title);
     }
   });
 

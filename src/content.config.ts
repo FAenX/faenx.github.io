@@ -24,6 +24,10 @@ const blog = defineCollection({
     linkedinUrl: z.string().regex(/^https:\/\/(www\.)?linkedin\.com\//, 'a LinkedIn post URL').optional(),
     /** ISO date of the last substantive change. Shown in the byline and emitted as dateModified; leave unset until the article is changed. */
     updated: z.string().optional(),
+    /** The article the index offers as the starting point. At most one published article sets it. */
+    featured: z.boolean().default(false),
+    /** A named series the article belongs to, with its position. Rendered as "Part N of <name>" with links to the other parts. */
+    series: z.object({ name: z.string(), order: z.number().int().positive() }).optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -1,3 +1,4 @@
+import { publishedArticleFiles } from '../lib/articles-files';
 import { info, projects, domains, proofPoints, publications, certifications, experiences, education } from './data';
 import { personPage, crawlProjects, expertisePages } from './searchPages';
 
@@ -15,6 +16,12 @@ ${info.name} builds and operates cloud-native platforms, data infrastructure, an
 - GitHub: ${info.links.find(l => l.name === 'GitHub')?.href}
 - Medium: ${info.medium}
 - Certifications: ${topCerts.map(c => c.title.split(':')[0].split(' — ')[0]).join(', ')}
+
+## Latest articles
+
+${publishedArticleFiles().slice(0, 3).map((a) => `- [${a.title}](https://faenx.github.io/blog/${a.id}/) — ${a.description} (${a.date})`).join('\n')}
+
+All articles: https://faenx.github.io/blog/ · RSS: https://faenx.github.io/blog/rss.xml
 
 ## Domains of expertise
 

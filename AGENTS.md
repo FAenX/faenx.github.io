@@ -39,7 +39,7 @@ The site has two diagram kinds, with the full contract in
   mechanism the article describes, with the real parts named as the article
   names them. The spec is `diagrams/arch/articles.mts`, rendered and gated by
   `npm run diagrams:arch` (`diagrams/check_arch.py`), wired as a markdown
-  image link in `src/content/blog/*.md`. The article is the figure's record.
+  image link in `src/content/blog/*.md`. The article is the figure's record. Article frontmatter also carries `featured` (exactly one published article, the index's "Start here"), `tags` (skill names shown as topic links), and an optional `series` (name and order). A print stylesheet keeps the article and its figures and hides the page around them.
 
 Every figure gets a diagram-reviewer agent pass (`.agents/agents/`) before
 shipping. Project figures are listed in a project's `diagrams` array in `data.ts`
@@ -89,7 +89,8 @@ src/
     ArticleComments.astro  # the article's comments and like count as read from GitHub at build time, with the link to comment on GitHub
     SiteNav.astro    # sticky nav with inline script for theme toggle, mobile menu, scroll-spy, scroll-to-top
     CookieConsent.astro  # consent banner with an inline script; sets the GA consent state
-    HomeSections.astro  # homepage sections (hero, projects, about, domains, proof points, publications, contact)
+    HomeSections.astro  # homepage sections (hero, projects, about, domains, proof points, publications, contact); publications opens with the three newest articles as cards
+    SiteFooter.astro  # footer on every page: RSS, JSON Feed, topics, LinkedIn, privacy
   pages/
     index.astro              # home page
     emmanuel-davidson/index.astro  # about / person page
@@ -97,7 +98,8 @@ src/
     blog/index.astro, blog/[slug].astro   # article index (domain sections, kind and topic links) and article pages (contents, tags, share and copy, author box, previous/next, related)
     blog/[kind].astro, blog/tags/index.astro, blog/tags/[tag].astro   # /blog/guides/ and /blog/lessons/, the topic index and one page per tag
     blog/rss.xml.ts, blog/feed.json.ts   # RSS 2.0 and JSON Feed 1.1, one entry per published article
-    lib/blog.ts          # shared article helpers: labels, reading time, tag slugs, related and adjacent articles
+    lib/blog.ts          # shared article helpers: labels, reading time, tag slugs, related and adjacent articles, the featured article, series parts, articles that link to a project
+    lib/articles-files.ts # the articles read from their files (frontmatter), for the markdown copies and tests that run without the content collection
     lib/code-copy.mjs   # markdown plugin: a Copy button beside each code block (handled by the inline script on the article page)
     lib/comments.ts   # article comments and likes, read at build time from the article's public GitHub issue (matched by the article URL in the issue body) and rendered to HTML under the safety rules in `renderComment`; no browser-side code or requests
     expertise/[slug].astro  # one landing page per domain (slugs from searchPages.ts)
@@ -145,7 +147,7 @@ All content lives in `src/data/data.ts`. The page components, the markdown copie
 - The following metrics were removed because they are unconfirmed: "78% self-service adoption within 6 months", "25+ services", "3 environments in 6 months", "P95 latency target". Do not add them back without explicit confirmation.
 - The following metrics were also removed on 2026-12-13 after the owner could not confirm them: "60–80% networking cost reduction", "deployment frequency 2/week → 8/day", "lead time 2 days → 25 minutes". They were AI-fabricated quantifications of real scale-to-zero work. Proof points (`proofPoints` in `data.ts`) are generalizations grounded in real work per `docs/portfolio_contract.md`; numbers appear only where honest and confirmed, and a unit test guards against these strings returning.
 - Never read, print, or expose `cv/job_site_credentials.md`. It contains sensitive data.
-- The site ships no JavaScript application code. Interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by an inline script in SiteNav.astro; the consent banner has its own inline script in CookieConsent.astro; the article page has one inline script for the copy buttons (link and code blocks). The only external script is Google Analytics (gtag.js in Base.astro), which loads under the consent state. Do not add client-side frameworks, script bundles, or further external scripts.
+- The site ships no JavaScript application code. Interactivity (theme toggle, mobile menu, scroll-spy, scroll-to-top) is handled by an inline script in SiteNav.astro; the consent banner has its own inline script in CookieConsent.astro; the article page has one inline script for the copy buttons (link and code blocks) and the "Was this useful?" buttons, which send one analytics event under the visitor's consent. The only external script is Google Analytics (gtag.js in Base.astro), which loads under the consent state. Do not add client-side frameworks, script bundles, or further external scripts.
 - CSS Modules are used for component styles. The existing `.module.css` files are reused unchanged by the Astro components. Do not rewrite them unless a style is actually broken.
 - Describe skills, not tools. Tool names appear only in the CV Technologies line and the LinkedIn skills list. Kubernetes and AWS may appear as platform context. Publication titles and certification names are proper names, not tool claims.
 
@@ -182,6 +184,7 @@ Content and design decisions are recorded in the contract-engineering store at `
 
 | Decision | Spec | Commit | Why |
 |---|---|---|---|
+| Comments stay on GitHub for now: the "Comment on GitHub" link opens in a new tab so the article stays open. Signing in with GitHub on the blog itself, with a comment form on the page, is deferred to a later iteration (it needs a GitHub OAuth app and a hosted endpoint) | `2027-01-01-comments-stay-on-github-sign-in-on-the-blog-deferred.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner chose on 2027-01-01 to keep the no-endpoint setup and to architect sign-in in a later iteration |
 | Comments and likes are public GitHub issues in this repository, one per article, read at build time and shown with a link to comment on GitHub; a nightly run of the deploy workflow republishes new comments. No comment service, script, cookie or browser request; the privacy page states where comments live | `2027-01-01-blog-comments-as-github-issues-read-at-build-time.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner chose to proceed with the build-time GitHub option over a live comment widget on 2027-01-01, keeping the no-script, no-cookie rule and the Lighthouse budgets. Commenters sign in to GitHub; avatars are not shown |
 | Blog phase 1: RSS and JSON feeds, domain, kind and topic pages, table of contents, reading time, share and copy buttons, author box, previous, next and related articles. Tags are a new `tags` frontmatter field with skill names only; comments and likes are a later decision | `2027-01-01-blog-feeds-topics-contents-sharing-no-third-party-scripts.md` (not yet written to the CE store; store absent on the authoring machine) | (this commit) | Owner accepted the implemented change on 2027-01-01. No new packages, external scripts, cookies or requests were added; the only new script is inline, for the copy buttons, so the privacy page and the Lighthouse budgets are unchanged |
 | Guides are the default article kind; topics centre on architecture, infrastructure and enterprise systems | `2026-12-31-guide-is-the-default-article-kind-architecture-infrastructure-enterprise-topics.md` | `eb16fbe` | Owner approved the first guide's style ("Architecting Enterprise Sign-In and Authorization") and asked that future articles follow it |

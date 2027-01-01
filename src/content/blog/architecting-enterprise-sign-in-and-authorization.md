@@ -6,6 +6,7 @@ kind: "guide"
 description: "How to architect enterprise sign-in through the identity provider a customer already runs, and how a role change reaches an application with no manual step."
 keywords: ["OpenID Connect", "enterprise sign-in", "identity brokering", "authorization design", "role mapping", "single sign-out", "platform engineering"]
 tags: ["enterprise sign-in", "identity brokering", "authorization design", "role mapping", "single sign-out"]
+featured: true
 draft: false
 ---
 

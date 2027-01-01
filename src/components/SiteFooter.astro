@@ -1,0 +1,21 @@
+---
+/**
+ * The site footer, on every page: who the site is for, how to follow the
+ * writing (the two feeds and the topic index), and how to make contact.
+ * Links only; it loads nothing.
+ */
+import { info } from '../data/data';
+import styles from './SiteFooter.module.css';
+---
+
+<footer class={styles.footer} id="site-footer">
+  <div class={styles.inner}>
+    <span>© {new Date().getFullYear()} {info.name}</span>
+    <a href="/blog/rss.xml">RSS</a>
+    <a href="/blog/feed.json">JSON Feed</a>
+    <a href="/blog/tags/">Topics</a>
+    <a href={info.linkedin} rel="noopener noreferrer">LinkedIn</a>
+    <span class={styles.spacer}></span>
+    <a href="/privacy/">Privacy and cookies</a>
+  </div>
+</footer>

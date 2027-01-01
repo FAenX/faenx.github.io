@@ -1,0 +1,22 @@
+{
+  "adding-one-column-why-a-schema-change-touches-nine-areas": {
+    "title": "Adding One Column: Why a Schema Change Touches Nine Areas of a Data Platform",
+    "date": "2026-12-31"
+  },
+  "architecting-enterprise-sign-in-and-authorization": {
+    "title": "Architecting Enterprise Sign-In and Authorization",
+    "date": "2026-12-31"
+  },
+  "why-we-deleted-our-metrics-exporter": {
+    "title": "Why We Deleted Our Metrics Exporter",
+    "date": "2026-12-10"
+  },
+  "your-engineering-records-are-a-production-system": {
+    "title": "Your Engineering Records Are a Production System",
+    "date": "2026-12-13"
+  },
+  "your-golden-path-is-only-as-good-as-its-exceptions": {
+    "title": "Your Golden Path Is Only as Good as Its Exceptions",
+    "date": "2026-12-08"
+  }
+}

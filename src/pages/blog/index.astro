@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import {
-  SITE, domainLabels, domainOrder, getPosts, indexTags, postPath,
+  SITE, domainLabels, domainOrder, featuredPost, getPosts, indexTags, kindLabels, postPath, readingMinutes,
 } from '../../lib/blog';
 import styles from '../../pages/Blog.module.css';
 
 const posts = await getPosts();
+const featured = featuredPost(posts);
 const tags = indexTags(posts);
 const byDomain = domainOrder.map((domain) => ({ domain, posts: posts.filter((p) => p.data.domain === domain) }));
 const kindCounts = { lesson: posts.filter((p) => p.data.kind === 'lesson').length, guide: posts.filter((p) => p.data.kind === 'guide').length };
@@ -44,6 +45,19 @@ const blogSchema = {
           Follow the <a class={styles.inlineLink} href="/blog/rss.xml">RSS feed</a> or the <a class={styles.inlineLink} href="/blog/feed.json">JSON Feed</a> to read new articles in a feed reader.
         </p>
       </div>
+
+      {featured && (
+        <section class={styles.featured} aria-labelledby="featured-title">
+          <p class={styles.featuredLabel}>Start here</p>
+          <h2 class={styles.featuredTitle} id="featured-title">
+            <a class={styles.featuredLink} href={postPath(featured)}>{featured.data.title}</a>
+          </h2>
+          <p class={styles.featuredDescription}>{featured.data.description}</p>
+          <p class={styles.featuredMeta}>
+            {kindLabels[featured.data.kind]} · {domainLabels[featured.data.domain]} · {readingMinutes(featured)} min read
+          </p>
+        </section>
+      )}
 
       <nav class={styles.browse} aria-label="Browse articles">
         <h2 class={styles.browseTitle}>By domain</h2>

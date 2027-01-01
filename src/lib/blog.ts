@@ -132,6 +132,26 @@ export function relatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
     .map((r) => r.post);
 }
 
+/** The article marked `featured` in frontmatter, or none. */
+export function featuredPost(posts: Post[]): Post | undefined {
+  return posts.find((post) => post.data.featured);
+}
+
+/** Articles whose text links to a project page, newest first. */
+export function postsAboutProject(projectId: string, posts: Post[]): Post[] {
+  const link = `/projects/${projectId}/`;
+  return posts.filter((post) => (post.body ?? '').includes(link));
+}
+
+/** The other parts of an article's series, in order. */
+export function seriesParts(post: Post, posts: Post[]): Post[] {
+  const name = post.data.series?.name;
+  if (!name) return [];
+  return posts
+    .filter((other) => other.id !== post.id && other.data.series?.name === name)
+    .sort((a, b) => (a.data.series!.order) - (b.data.series!.order));
+}
+
 /** The articles immediately before and after `post` in the date order of `posts`. */
 export function neighbours(post: Post, posts: Post[]): { newer: Post | undefined; older: Post | undefined } {
   const i = posts.findIndex((p) => p.id === post.id);
